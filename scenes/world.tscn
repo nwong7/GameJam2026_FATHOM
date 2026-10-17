@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://scenes/UI/inventory.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
+[ext_resource type="Script" uid="uid://b7ckeniksyg10" path="res://scripts/FishingQTE/target.gd" id="4_71j4m"]
+[ext_resource type="Script" uid="uid://cdfheg1k583t4" path="res://scripts/FishingQTE/moving_bar.gd" id="4_k0juu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -29,6 +31,12 @@ animations = [{
 [node name="World" type="Node2D" unique_id=1143285489]
 script = ExtResource("1_rwgxs")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1756776729]
+visible = false
+
+[node name="Inventory" parent="CanvasLayer" unique_id=440037583 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=822850259]
 position = Vector2(570.00006, 460.00003)
 scale = Vector2(0.31961498, 0.28487724)
@@ -37,10 +45,61 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.7770747
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1756776729]
-visible = false
-
-[node name="Inventory" parent="CanvasLayer" unique_id=440037583 instance=ExtResource("1_nnsk1")]
-unique_name_in_owner = true
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=990950126]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=892400786]
+
+[node name="QTE" type="Control" parent="CanvasLayer2" unique_id=1274295219]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -482.2
+offset_top = -200.0
+offset_right = -442.20007
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="CanvasLayer2/QTE" unique_id=888993139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+
+[node name="Target" type="ColorRect" parent="CanvasLayer2/QTE" unique_id=1148623567]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -31.502502
+offset_right = 20.0
+offset_bottom = 31.502502
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27894732, 0.65215045, 0.42322505, 1)
+script = ExtResource("4_71j4m")
+
+[node name="MovingBar" type="ColorRect" parent="CanvasLayer2/QTE" unique_id=1438635955]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.99997
+offset_top = -200.0
+offset_right = 20.00003
+offset_bottom = -191.77502
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.80863005, 0, 0.33045813, 1)
+script = ExtResource("4_k0juu")
