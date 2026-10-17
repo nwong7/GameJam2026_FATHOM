@@ -3,9 +3,9 @@ extends Control
 @onready var text_length = $RichTextLabel.text.length()
 
 var dialog = [ # ENTER YOUR LINES OF DIALOGUE HERE!!!
-	'Are ebbs and flows obsidian abyssal mirrored in the sky?',
-	'Can you fathom what the fathoms blackened chasms have to hide beneath the brine?',
-	'DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN'
+	"Are ebbs and flows obsidian abyssal mirrored in the sky?",
+	"Can you fathom what the fathoms' blackened chasms have to hide beneath the brine?",
+	"[shake rate=20.0 level=10]DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN[/shake]"
 ]
 
 var dialog_index = 0
@@ -42,7 +42,7 @@ func load_dialog():
 		if text_length == 0:
 			text_length = 1
 		
-		var dialogue_duration = text_length / characters_per_second
+		var dialogue_duration = float(text_length) / characters_per_second
 
 		active_tween = create_tween()
 		active_tween.tween_property($RichTextLabel, "visible_characters", text_length, dialogue_duration) \
