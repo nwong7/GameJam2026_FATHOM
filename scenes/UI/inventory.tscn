@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dbs1b2gs44kkj"]
 
-[ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_7c7qg"]
 [ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://scripts/UI/inventory.gd" id="1_lvvmf"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_egg3t"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://assets/sprites/UI/frame.png" id="3_qjyq4"]
 [ext_resource type="Texture2D" uid="uid://bgpt6qc10sxpu" path="res://assets/sprites/fish/ugly_fish_Chadlizabeth.png" id="4_kpdmy"]
 [ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://assets/audio/8bit/beepbeep.mp3" id="4_krngk"]
 [ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://assets/audio/8bit/crunch1.mp3" id="5_kpdmy"]
@@ -21,7 +21,7 @@ layout_mode = 0
 offset_right = 1151.0
 offset_bottom = 648.0
 theme = ExtResource("2_egg3t")
-texture = ExtResource("1_7c7qg")
+texture = ExtResource("3_qjyq4")
 patch_margin_left = 10
 patch_margin_top = 10
 patch_margin_right = 10

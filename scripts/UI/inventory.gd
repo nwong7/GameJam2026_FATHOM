@@ -11,8 +11,11 @@ extends Control
 @onready var preferences: Label = $InventoryRect/VBoxContainer/Preferences
 
 @onready var player: Player = %Player
+@onready var item_selector: Control = $"../Item Selector/NinePatchRect/Icon"
+
 
 var item_array: Array = []
+var equipped_item: Item
 
 signal new_item_added(new_item: Item)
 signal item_removed(item_to_remove: Item)
@@ -95,8 +98,8 @@ func _on_item_list_item_selected(index: int) -> void:
 
 
 func _on_item_list_item_activated(index: int) -> void:
-	#incomplete
-	#needs to update bait_selector
+	equipped_item = item_array[index]
+	item_selector.texture = equipped_item.icon
 	_play($"Audio/Equip")
 	visible = false
 

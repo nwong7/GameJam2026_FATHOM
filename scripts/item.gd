@@ -20,6 +20,7 @@ enum FlavorTags {
 	Rich,
 	Flaky,
 	Metallic,
+	Smoky,
 	Rancid,
 	Meaty,
 	Innocent,
