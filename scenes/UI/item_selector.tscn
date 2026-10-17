@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dwwfcd2tekfod"]
 
-[ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_wwacr"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://assets/sprites/UI/frame.png" id="1_6vnsk"]
 
-[node name="Bait Selector" type="Control" unique_id=1768466551]
+[node name="Item Selector" type="Control" unique_id=1768466551]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,12 +16,7 @@ offset_left = 776.0
 offset_top = 41.0
 offset_right = 903.0
 offset_bottom = 168.0
-
-[node name="Empty Slot" type="TextureRect" parent="NinePatchRect" unique_id=1663092299]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("1_wwacr")
+texture = ExtResource("1_6vnsk")
 
 [node name="Icon" type="TextureRect" parent="NinePatchRect" unique_id=377656338]
 layout_mode = 0
