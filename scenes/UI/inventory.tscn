@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dbs1b2gs44kkj"]
+
+[ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_7c7qg"]
+[ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://scripts/UI/inventory.gd" id="1_lvvmf"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_egg3t"]
+
+[node name="Inventory" type="Control" unique_id=440037583]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lvvmf")
+
+[node name="InventoryRect" type="NinePatchRect" parent="." unique_id=1952705404]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+theme = ExtResource("2_egg3t")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="ItemList" type="ItemList" parent="InventoryRect" unique_id=1409661123]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 543.0
+offset_bottom = 648.0
+theme = ExtResource("2_egg3t")
+allow_search = false
+max_columns = 4
+same_column_width = true
+icon_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryRect" unique_id=1407499842]
+layout_mode = 0
+offset_left = 547.0
+offset_right = 1153.0
+offset_bottom = 648.0
+theme = ExtResource("2_egg3t")
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=1992113407]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+texture = ExtResource("1_7c7qg")
+stretch_mode = 3
+
+[node name="Title" type="Label" parent="InventoryRect/VBoxContainer" unique_id=178072569]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="InventoryRect/VBoxContainer" unique_id=1263674404]
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+fit_content = true
+
+[connection signal="new_item_added" from="." to="." method="_on_new_item_added"]
+[connection signal="item_selected" from="InventoryRect/ItemList" to="." method="_on_item_list_item_selected"]

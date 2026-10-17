@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b70psmjrxwfid"]
+
+[ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://scenes/UI/inventory.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
+[ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
+atlas = ExtResource("2_4wyf3")
+region = Rect2(0, 0, 3584, 3584)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71j4m"]
+atlas = ExtResource("2_4wyf3")
+region = Rect2(0, 3584, 3584, 3584)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rsqv4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0juu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71j4m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[node name="World" type="Node2D" unique_id=1143285489]
+script = ExtResource("1_rwgxs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=822850259]
+position = Vector2(570.00006, 460.00003)
+scale = Vector2(0.31961498, 0.28487724)
+sprite_frames = SubResource("SpriteFrames_rsqv4")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.7770747
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1756776729]
+visible = false
+
+[node name="Inventory" parent="CanvasLayer" unique_id=440037583 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=990950126]
