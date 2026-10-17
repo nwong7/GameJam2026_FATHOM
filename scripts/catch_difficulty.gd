@@ -1,8 +1,5 @@
-extends Node
+class_name CatchDiffCalc
 
-#this is a temp file
-
-#the function below will be moved to a better place once the minigame is setup
 
 func get_catch_difficulty(fish:Item, bait:Item) -> int:
 	var difficulty:int = 50
@@ -25,11 +22,11 @@ func get_catch_difficulty(fish:Item, bait:Item) -> int:
 	
 	#these reductions compound
 	var reduction = 5
-	
-	for preference in fish.preferences:
-		for bait_flavor in bait.tastes:
-			if preference == bait_flavor:
-				difficulty -= reduction
-				reduction *= 2
+	if bait:
+		for preference in fish.preferences:
+			for bait_flavor in bait.tastes:
+				if preference == bait_flavor:
+					difficulty -= reduction
+					reduction *= 2
 	
 	return difficulty

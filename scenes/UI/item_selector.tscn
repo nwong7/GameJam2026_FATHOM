@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwwfcd2tekfod"]
 
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://assets/sprites/UI/frame.png" id="1_6vnsk"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_xet8a"]
 
 [node name="Item Selector" type="Control" unique_id=1768466551]
 layout_mode = 3
@@ -23,3 +24,12 @@ layout_mode = 0
 offset_right = 128.0
 offset_bottom = 128.0
 expand_mode = 1
+
+[node name="Label" type="Label" parent="NinePatchRect/Icon" unique_id=2090640577]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 134.0
+offset_right = 114.0
+offset_bottom = 159.0
+theme = ExtResource("2_xet8a")
+text = "Bait"

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b7ckeniksyg10" path="res://scripts/FishingQTE/target.gd" id="1_yg247"]
 [ext_resource type="Script" uid="uid://cdfheg1k583t4" path="res://scripts/FishingQTE/moving_bar.gd" id="2_kck2w"]
+[ext_resource type="AudioStream" uid="uid://bf1g0l77h7uog" path="res://assets/audio/8bit/boop.mp3" id="3_kck2w"]
+[ext_resource type="AudioStream" uid="uid://bak1qhxl87bw4" path="res://assets/audio/8bit/crunch4.mp3" id="4_53qxe"]
 
 [node name="HardikFishing" type="Node2D" unique_id=2089692518]
 
@@ -38,7 +40,7 @@ anchor_bottom = 0.5
 offset_left = -20.0
 offset_top = -31.502502
 offset_right = 20.0
-offset_bottom = 31.502502
+offset_bottom = 28.497498
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.27894732, 0.65215045, 0.42322505, 1)
@@ -59,3 +61,25 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.80863005, 0, 0.33045813, 1)
 script = ExtResource("2_kck2w")
+
+[node name="Audio" type="Node" parent="." unique_id=1607599923]
+
+[node name="Success" type="AudioStreamPlayer" parent="Audio" unique_id=359063392]
+stream = ExtResource("3_kck2w")
+bus = &"SFX"
+
+[node name="Fail" type="AudioStreamPlayer" parent="Audio" unique_id=472339524]
+stream = ExtResource("4_53qxe")
+bus = &"SFX"
+
+[node name="WaitTime" type="Timer" parent="." unique_id=1022743616]
+wait_time = 0.5
+one_shot = true
+
+[node name="ShortDelay" type="Timer" parent="." unique_id=652610495]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="begin" from="QTE/MovingBar" to="QTE/MovingBar" method="_on_begin"]
+[connection signal="timeout" from="WaitTime" to="QTE/MovingBar" method="_on_wait_time_timeout"]
+[connection signal="timeout" from="ShortDelay" to="QTE/MovingBar" method="_on_short_delay_timeout"]

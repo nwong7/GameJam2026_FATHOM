@@ -4,9 +4,12 @@
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://scenes/player.tscn" id="2_k0juu"]
+[ext_resource type="PackedScene" uid="uid://ba6ubpiblmm01" path="res://scenes/sparkle.tscn" id="4_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://scenes/UI/mood_bar.tscn" id="4_qfnet"]
 [ext_resource type="AudioStream" uid="uid://1s08gu0x8fyx" path="res://assets/audio/8bit/temp_track.mp3" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://dwwfcd2tekfod" path="res://scenes/UI/item_selector.tscn" id="5_i7141"]
+[ext_resource type="PackedScene" uid="uid://cuuii52e2l2u4" path="res://scenes/hardik_fishing.tscn" id="5_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://psq4yf5lo8p8" path="res://scenes/fishing_mechanic.tscn" id="6_e3hyu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -46,7 +49,16 @@ unique_name_in_owner = true
 position = Vector2(573, 187)
 scale = Vector2(0.99999994, 1)
 
+[node name="Sparkle" parent="." unique_id=4798281 instance=ExtResource("4_4mrxx")]
+position = Vector2(585, 481)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1756776729]
+
+[node name="HardikFishing" parent="CanvasLayer" unique_id=2089692518 instance=ExtResource("5_w7kh3")]
+position = Vector2(94, -76)
+
+[node name="ReelingGame" parent="CanvasLayer" unique_id=347514151 instance=ExtResource("6_e3hyu")]
+position = Vector2(115, -70)
 
 [node name="Mood Bar" parent="CanvasLayer" unique_id=1205025232 instance=ExtResource("4_qfnet")]
 
@@ -58,5 +70,7 @@ visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=990950126]
 stream = ExtResource("5_71j4m")
+volume_db = -10.0
 autoplay = true
 bus = &"Music"
+parameters/looping = true

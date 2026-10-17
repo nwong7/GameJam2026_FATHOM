@@ -15,10 +15,10 @@ extends Control
 
 
 var item_array: Array = []
-var equipped_item: Item
+var equipped_index: int = -1
 
 signal new_item_added(new_item: Item)
-signal item_removed(item_to_remove: Item)
+signal item_removed(index_to_remove: int)
 
 func _ready() -> void:
 	icon.texture = null
@@ -41,13 +41,13 @@ func eat() -> void:
 		#only items of type Fish can be eaten
 		if item_array[index_to_eat].type == Item.ItemType.Fish:
 			player.emit_signal("mood_change", -item_array[index_to_eat].happiness)
-			_on_item_removed(item_array[index_to_eat])
+			_on_item_removed(index_to_eat)
 			_play($"Audio/Chomp")
 
 
 func _on_new_item_added(new_item: Item) -> void:
 	#add the new item to the array
-	item_array.push_front(new_item)
+	item_array.push_back(new_item)
 	
 	#add the new item to the UI
 	var new_index = item_list.add_item(new_item.name, new_item.icon)
@@ -56,15 +56,19 @@ func _on_new_item_added(new_item: Item) -> void:
 	item_list.set_item_tooltip_enabled(new_index, false)
 
 
-func _on_item_removed(item_to_remove: Item) -> void:
-	var index_to_remove = 0
-	for item in item_array:
-		if item == item_to_remove:
-			item_array.remove_at(index_to_remove)
-			item_list.remove_item(index_to_remove)
-			return
+func _on_item_removed(index_to_remove: int) -> void:
+		print(index_to_remove)
+		item_array.remove_at(index_to_remove)
+		item_list.remove_item(index_to_remove)
 			
-		index_to_remove += 1
+		if index_to_remove > equipped_index:
+			equipped_index += 1
+		elif index_to_remove < equipped_index:
+			equipped_index -= 1
+		else:
+			item_selector.texture = null
+			equipped_index = -1
+	
 
 func _on_item_list_item_selected(index: int) -> void:
 	var selected_item:Item = item_array[index]
@@ -98,8 +102,8 @@ func _on_item_list_item_selected(index: int) -> void:
 
 
 func _on_item_list_item_activated(index: int) -> void:
-	equipped_item = item_array[index]
-	item_selector.texture = equipped_item.icon
+	equipped_index = index
+	item_selector.texture = item_array[equipped_index].icon
 	_play($"Audio/Equip")
 	visible = false
 

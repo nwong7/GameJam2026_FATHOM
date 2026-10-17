@@ -22,13 +22,15 @@ var _sunlit_value:float = 0
 var mood: float = 0
 var previous_mood_value:float = _sunlit_value
 var next_mood_value:float = _twilight_value
+var is_fishing:bool = false
 
 func _ready() -> void:
 	_on_mood_change(0)
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
-		_on_mood_change(2)
+	pass
+	#if Input.is_action_just_pressed("ui_accept"):
+		#_on_mood_change(2)
 
 #idea is to have the bar empty at the start of each
 #mood stage and then fill up to the next
