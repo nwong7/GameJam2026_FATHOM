@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://psq4yf5lo8p8"]
 
 [ext_resource type="Texture2D" uid="uid://ybldqbitycqt" path="res://assets/sprites/fishing_mech/back_bar.png" id="1_kj8xp"]
+[ext_resource type="Script" uid="uid://begikloy8o1wn" path="res://scenes/inside_bar.gd" id="2_rtlm8"]
 [ext_resource type="Texture2D" uid="uid://dlfb25qd6clfw" path="res://assets/sprites/fishing_mech/game_bar.png" id="2_sdupj"]
 [ext_resource type="Texture2D" uid="uid://dakcs6lcjfbmp" path="res://assets/sprites/fishing_mech/fishy.png" id="3_rtlm8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nuk3x"]
-size = Vector2(28, 337)
+size = Vector2(28, 339)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a83gu"]
-size = Vector2(22, 115)
+size = Vector2(22, 121)
 
 [node name="Node2D" type="Node2D" unique_id=347514151]
 
@@ -17,22 +18,23 @@ position = Vector2(300, 300)
 texture = ExtResource("1_kj8xp")
 
 [node name="GrooveJoint2D" type="GrooveJoint2D" parent="outside" unique_id=1885132884]
-position = Vector2(0, -120)
+position = Vector2(0, -90)
 node_a = NodePath("../StaticBody2D")
 node_b = NodePath("../RigidBody2D")
-length = 250.0
-initial_offset = 145.0
+length = 205.0
+initial_offset = 95.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="outside" unique_id=1002339063]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="outside/StaticBody2D" unique_id=1589561720]
-position = Vector2(0, 0.5)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_nuk3x")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="outside" unique_id=755961627]
+script = ExtResource("2_rtlm8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="outside/RigidBody2D" unique_id=466018805]
-position = Vector2(0, -1.5)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_a83gu")
 
 [node name="inside" type="Sprite2D" parent="outside/RigidBody2D" unique_id=272798168]
