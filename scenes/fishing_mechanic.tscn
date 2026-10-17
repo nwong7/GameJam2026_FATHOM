@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://psq4yf5lo8p8"]
 
+[ext_resource type="Script" uid="uid://b40jy8qpyvyi2" path="res://scripts/FishingQTE/fish_main.gd" id="1_h57pm"]
 [ext_resource type="Texture2D" uid="uid://ybldqbitycqt" path="res://assets/sprites/fishing_mech/back_bar.png" id="1_kj8xp"]
-[ext_resource type="Script" uid="uid://begikloy8o1wn" path="res://scenes/inside_bar.gd" id="2_rtlm8"]
 [ext_resource type="Texture2D" uid="uid://dlfb25qd6clfw" path="res://assets/sprites/fishing_mech/game_bar.png" id="2_sdupj"]
 [ext_resource type="Texture2D" uid="uid://dakcs6lcjfbmp" path="res://assets/sprites/fishing_mech/fishy.png" id="3_rtlm8"]
+[ext_resource type="Script" uid="uid://begikloy8o1wn" path="res://scripts/FishingQTE/inside_bar.gd" id="3_ufnxn"]
+[ext_resource type="Texture2D" uid="uid://bprd1a3rmyupf" path="res://assets/sprites/fishing_mech/progress_background.png" id="6_hiyim"]
+[ext_resource type="Script" uid="uid://bt0go7vnti7md" path="res://scripts/FishingQTE/fish.gd" id="6_ufnxn"]
+[ext_resource type="Texture2D" uid="uid://ceeagp7xqewb7" path="res://assets/sprites/fishing_mech/progress_bar.png" id="7_qg26m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nuk3x"]
 size = Vector2(28, 339)
@@ -11,7 +15,11 @@ size = Vector2(28, 339)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a83gu"]
 size = Vector2(22, 121)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65mf3"]
+size = Vector2(28, 29)
+
 [node name="Node2D" type="Node2D" unique_id=347514151]
+script = ExtResource("1_h57pm")
 
 [node name="outside" type="Sprite2D" parent="." unique_id=273664537]
 position = Vector2(300, 300)
@@ -31,7 +39,7 @@ position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_nuk3x")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="outside" unique_id=755961627]
-script = ExtResource("2_rtlm8")
+script = ExtResource("3_ufnxn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="outside/RigidBody2D" unique_id=466018805]
 position = Vector2(0, 1.5)
@@ -44,3 +52,31 @@ texture = ExtResource("2_sdupj")
 [node name="fish" type="Sprite2D" parent="." unique_id=1976442840]
 position = Vector2(300, 300)
 texture = ExtResource("3_rtlm8")
+script = ExtResource("6_ufnxn")
+
+[node name="Area2D" type="Area2D" parent="fish" unique_id=174253851]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fish/Area2D" unique_id=1131676625]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_65mf3")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=441146652]
+unique_name_in_owner = true
+offset_left = 323.0
+offset_top = 121.0
+offset_right = 339.0
+offset_bottom = 479.0
+value = 25.0
+fill_mode = 3
+texture_under = ExtResource("6_hiyim")
+texture_progress = ExtResource("7_qg26m")
+texture_progress_offset = Vector2(2, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=428357694]
+wait_time = 0.2
+autostart = true
+
+[connection signal="body_entered" from="fish/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="fish/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="fish" method="_on_timer_timeout"]
