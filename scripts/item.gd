@@ -26,6 +26,8 @@ enum FlavorTags {
 	Innocent,
 	Wicked,
 	Familiar,
+	Chewy,
+	Plain
 }
 
 @export var name: String

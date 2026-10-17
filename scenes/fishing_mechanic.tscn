@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://b40jy8qpyvyi2" path="res://scripts/FishingQTE/fish_main.gd" id="1_h57pm"]
 [ext_resource type="Texture2D" uid="uid://ybldqbitycqt" path="res://assets/sprites/fishing_mech/back_bar.png" id="1_kj8xp"]
 [ext_resource type="Texture2D" uid="uid://dlfb25qd6clfw" path="res://assets/sprites/fishing_mech/game_bar.png" id="2_sdupj"]
-[ext_resource type="Script" uid="uid://begikloy8o1wn" path="res://scripts/inside_bar.gd" id="3_ufnxn"]
+[ext_resource type="Script" uid="uid://begikloy8o1wn" path="res://scripts/FishingQTE/inside_bar.gd" id="3_ufnxn"]
+[ext_resource type="Texture2D" uid="uid://c5mxphk2fvbub" path="res://assets/sprites/fishing_mech/violeta.png" id="5_ufnxn"]
 [ext_resource type="Texture2D" uid="uid://bprd1a3rmyupf" path="res://assets/sprites/fishing_mech/progress_background.png" id="6_hiyim"]
 [ext_resource type="Texture2D" uid="uid://bgpt6qc10sxpu" path="res://assets/sprites/fish/ugly_fish_Chadlizabeth.png" id="6_qg26m"]
 [ext_resource type="Script" uid="uid://bt0go7vnti7md" path="res://scripts/FishingQTE/fish.gd" id="6_ufnxn"]
@@ -19,7 +20,7 @@ size = Vector2(28, 339)
 size = Vector2(22, 121)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65mf3"]
-size = Vector2(28, 29)
+size = Vector2(400, 342.8578)
 
 [node name="Node2D" type="Node2D" unique_id=347514151]
 script = ExtResource("1_h57pm")
@@ -54,6 +55,13 @@ texture = ExtResource("2_sdupj")
 
 [node name="fish" type="Sprite2D" parent="." unique_id=1976442840]
 position = Vector2(300, 300)
+<<<<<<< HEAD
+=======
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("5_ufnxn")
+vframes = 2
+frame = 1
+>>>>>>> 622c6a5472d4add31d64a2804af5b718bb2bca7c
 script = ExtResource("6_ufnxn")
 
 [node name="icon" type="NinePatchRect" parent="fish" unique_id=1447491564]
@@ -66,7 +74,7 @@ texture = ExtResource("6_qg26m")
 [node name="Area2D" type="Area2D" parent="fish" unique_id=174253851]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="fish/Area2D" unique_id=1131676625]
-position = Vector2(0, 0.5)
+position = Vector2(0, 14.285156)
 shape = SubResource("RectangleShape2D_65mf3")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=441146652]
