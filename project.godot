@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://assets/": "orange",
+"res://dialogue/": "purple",
 "res://resources/": "red",
 "res://scenes/": "green",
 "res://scripts/": "pink"

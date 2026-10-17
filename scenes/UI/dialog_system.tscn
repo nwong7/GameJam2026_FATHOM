@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://tdtaq6xpl8gf"]
 
-[ext_resource type="Script" uid="uid://cgxrg15t1388x" path="res://scripts/UI/dialog_border.gd" id="1_ljext"]
+[ext_resource type="Script" uid="uid://b58uk3xttdie3" path="res://scripts/UI/dialog/dialog_system.gd" id="1_lax1a"]
+[ext_resource type="Script" uid="uid://cgxrg15t1388x" path="res://scripts/UI/dialog/dialog_border.gd" id="1_ljext"]
 [ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://assets/sprites/UI/dialogue_box.png" id="1_wj1mg"]
-[ext_resource type="Script" uid="uid://bo24f73tib3bs" path="res://scripts/UI/dialog_box.gd" id="2_7go8u"]
+[ext_resource type="Script" uid="uid://bo24f73tib3bs" path="res://scripts/UI/dialog/dialog_box.gd" id="2_7go8u"]
 [ext_resource type="Texture2D" uid="uid://c8lxmudh0pki6" path="res://assets/sprites/UI/dialogue_back.png" id="2_c3s1x"]
 [ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://assets/fonts/dogicapixel.ttf" id="3_x35nv"]
 [ext_resource type="Texture2D" uid="uid://ylghuv4jyip1" path="res://assets/sprites/UI/dialogue_next_indicator.png" id="4_x35nv"]
+[ext_resource type="Script" uid="uid://c3p2beaew6tx6" path="res://scripts/UI/dialog/dialog_manager.gd" id="8_wul1y"]
 
 [sub_resource type="Animation" id="Animation_7go8u"]
 resource_name = "IDLE"
@@ -44,6 +46,8 @@ _data = {
 &"RESET": SubResource("Animation_ljext")
 }
 
+[sub_resource type="PackedScene" id="PackedScene_r17m6"]
+
 [node name="DialogSystem" type="Control" unique_id=1267979249]
 layout_mode = 3
 anchors_preset = 15
@@ -52,6 +56,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.99964756, 0.99964756)
+script = ExtResource("1_lax1a")
 
 [node name="DialogBorder" type="Control" parent="." unique_id=1917379653]
 layout_mode = 1
@@ -120,3 +125,7 @@ texture = ExtResource("4_x35nv")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DialogBox/DialogueNextIndicator" unique_id=1122886172]
 libraries/ = SubResource("AnimationLibrary_lax1a")
 autoplay = &"IDLE"
+
+[node name="DialogManager" type="CanvasLayer" parent="." unique_id=828018440]
+script = ExtResource("8_wul1y")
+dialog_system_scene = SubResource("PackedScene_r17m6")

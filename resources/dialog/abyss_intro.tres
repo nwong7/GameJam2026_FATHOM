@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://dgne1mo2epn00"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://assets/sprites/UI/dialogue_box.png" id="1_6phk8"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="1_ttvb5"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="2_6phk8"]
+
+[sub_resource type="Resource" id="Resource_lax1a"]
+script = ExtResource("1_ttvb5")
+text = "\"BAre bebbs band bflows obsidian abyssal mirrored in the sky?\""
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_wul1y"]
+script = ExtResource("1_ttvb5")
+text = "\"Can you fathom what the fathoms' blackened chasms have to hide beneath the brine?\""
+characters_per_second = 25.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_ugmkt"]
+script = ExtResource("1_ttvb5")
+text = "\"DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN\""
+characters_per_second = 90.0
+use_shake = true
+shake_rate = 25.0
+shake_level = 20.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("2_6phk8")
+lines = Array[ExtResource("1_ttvb5")]([SubResource("Resource_lax1a"), SubResource("Resource_wul1y"), SubResource("Resource_ugmkt")])
+border_texture = ExtResource("1_6phk8")
