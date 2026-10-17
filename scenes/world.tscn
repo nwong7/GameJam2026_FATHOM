@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://scenes/UI/inventory.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://tdtaq6xpl8gf" path="res://scenes/UI/dialog_system.tscn" id="4_k0juu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -44,3 +45,10 @@ visible = false
 unique_name_in_owner = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=990950126]
+
+[node name="DialogSystem" parent="." unique_id=1267979249 instance=ExtResource("4_k0juu")]
+offset_left = 566.0
+offset_top = 648.0
+offset_right = 566.0
+offset_bottom = 648.0
+scale = Vector2(0.92328507, 0.92328507)
