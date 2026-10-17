@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_7c7qg"]
 [ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://scripts/UI/inventory.gd" id="1_lvvmf"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_egg3t"]
+[ext_resource type="Texture2D" uid="uid://bgpt6qc10sxpu" path="res://assets/sprites/fish/ugly_fish_Chadlizabeth.png" id="4_kpdmy"]
+[ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://assets/audio/8bit/beepbeep.mp3" id="4_krngk"]
+[ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://assets/audio/8bit/crunch1.mp3" id="5_kpdmy"]
 
 [node name="Inventory" type="Control" unique_id=440037583]
 layout_mode = 3
@@ -18,6 +21,7 @@ layout_mode = 0
 offset_right = 1151.0
 offset_bottom = 648.0
 theme = ExtResource("2_egg3t")
+texture = ExtResource("1_7c7qg")
 patch_margin_left = 10
 patch_margin_top = 10
 patch_margin_right = 10
@@ -33,31 +37,76 @@ allow_search = false
 max_columns = 4
 same_column_width = true
 icon_mode = 0
+fixed_icon_size = Vector2i(120, 120)
+
+[node name="Rarity" type="Label" parent="InventoryRect" unique_id=1749116700]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 10.0
+offset_right = 698.0
+offset_bottom = 45.0
+theme = ExtResource("2_egg3t")
+text = "***"
+vertical_alignment = 1
+
+[node name="Size" type="Label" parent="InventoryRect" unique_id=1024303630]
+layout_mode = 0
+offset_left = 978.0
+offset_top = 15.0
+offset_right = 1101.0
+offset_bottom = 40.0
+theme = ExtResource("2_egg3t")
+text = "40'"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="InventoryRect" unique_id=1407499842]
 layout_mode = 0
 offset_left = 547.0
 offset_right = 1153.0
-offset_bottom = 648.0
+offset_bottom = 649.0
 theme = ExtResource("2_egg3t")
-alignment = 1
 
 [node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=1992113407]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
-texture = ExtResource("1_7c7qg")
+texture = ExtResource("4_kpdmy")
 stretch_mode = 3
 
 [node name="Title" type="Label" parent="InventoryRect/VBoxContainer" unique_id=178072569]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
-text = "Title"
+text = "Test"
 horizontal_alignment = 1
 
 [node name="Description" type="RichTextLabel" parent="InventoryRect/VBoxContainer" unique_id=1263674404]
 layout_mode = 2
-text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+text = "lorsem"
 fit_content = true
 
+[node name="Flavors" type="Label" parent="InventoryRect/VBoxContainer" unique_id=503578949]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 20
+text = "Flavors:"
+
+[node name="Preferences" type="Label" parent="InventoryRect/VBoxContainer" unique_id=2005209013]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 20
+text = "Preferences:"
+
+[node name="Audio" type="Node" parent="." unique_id=1424354302]
+
+[node name="Chomp" type="AudioStreamPlayer" parent="Audio" unique_id=419626118]
+stream = ExtResource("5_kpdmy")
+bus = &"SFX"
+
+[node name="Equip" type="AudioStreamPlayer" parent="Audio" unique_id=1585010533]
+stream = ExtResource("4_krngk")
+bus = &"SFX"
+
+[connection signal="item_removed" from="." to="." method="_on_item_removed"]
 [connection signal="new_item_added" from="." to="." method="_on_new_item_added"]
+[connection signal="item_activated" from="InventoryRect/ItemList" to="." method="_on_item_list_item_activated"]
 [connection signal="item_selected" from="InventoryRect/ItemList" to="." method="_on_item_list_item_selected"]
