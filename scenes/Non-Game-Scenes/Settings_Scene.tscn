@@ -1,10 +1,12 @@
-[gd_scene load_steps=11 format=3 uid="uid://dnohkebong3wa"]
+[gd_scene load_steps=15 format=3 uid="uid://dnohkebong3wa"]
 
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="1_vr8sl"]
 [ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://assets/fonts/dogicapixelbold.ttf" id="2_4hvr3"]
-[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://assets/sprites/NG-Scene/Square_UI_BG.png" id="3_4hvr3"]
+[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://assets/NG-Scene/Square_UI_BG.png" id="3_4hvr3"]
+[ext_resource type="Script" uid="uid://bnauy8mr6lvr7" path="res://scenes/Non-Game-Scenes/ControlVol.gd" id="4_qgb2d"]
 [ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://assets/fonts/dogicapixel.ttf" id="4_v28st"]
-[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://assets/sprites/NG-Scene/Rect_UI_BG.png" id="5_48jx4"]
+[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://assets/NG-Scene/Rect_UI_BG.png" id="5_48jx4"]
+[ext_resource type="Script" uid="uid://7y7cr622c6bq" path="res://scripts/NG-Scenes/Audio-Stuff/incdec_vol.gd" id="5_rln8k"]
 [ext_resource type="Script" uid="uid://4nng3u3f5iih" path="res://scripts/NG-Scenes/PHold_Back.gd" id="5_rrjrp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nglej"]
@@ -28,6 +30,12 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrjrp"]
+size = Vector2(106, 173)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rln8k"]
+size = Vector2(132, 194)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48jx4"]
 size = Vector2(1202, 460)
@@ -61,8 +69,10 @@ position = Vector2(70, 256)
 scale = Vector2(28, 17)
 texture = ExtResource("3_4hvr3")
 
-[node name="Volume" type="Node2D" parent="Settting"]
+[node name="Volume" type="Node2D" parent="Settting" node_paths=PackedStringArray("lNode")]
 position = Vector2(165, -140)
+script = ExtResource("4_qgb2d")
+lNode = NodePath("Indicators")
 
 [node name="VolumeText" type="Label" parent="Settting/Volume"]
 offset_left = -1334.0001
@@ -150,8 +160,11 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Increase" type="Area2D" parent="Settting/Volume"]
+[node name="Increase" type="Area2D" parent="Settting/Volume" node_paths=PackedStringArray("control")]
 position = Vector2(20, -6)
+script = ExtResource("5_rln8k")
+back = false
+control = NodePath("..")
 
 [node name="Label3" type="Label" parent="Settting/Volume/Increase"]
 offset_left = 911.0
@@ -164,8 +177,14 @@ theme_override_font_sizes/font_size = 15
 text = ">
 "
 
-[node name="Decrease" type="Area2D" parent="Settting/Volume"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Volume/Increase"]
+position = Vector2(981, -232.5)
+shape = SubResource("RectangleShape2D_rrjrp")
+
+[node name="Decrease" type="Area2D" parent="Settting/Volume" node_paths=PackedStringArray("control")]
 position = Vector2(-61, 11)
+script = ExtResource("5_rln8k")
+control = NodePath("..")
 
 [node name="Label2" type="Label" parent="Settting/Volume/Decrease"]
 offset_left = -393.00003
@@ -177,6 +196,10 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "<
 "
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Volume/Decrease"]
+position = Vector2(-310, -263)
+shape = SubResource("RectangleShape2D_rln8k")
 
 [node name="VFX" type="Node2D" parent="Settting"]
 position = Vector2(25, 498)

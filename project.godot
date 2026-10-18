@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Fathom"
 run/main_scene="uid://b6kjaldhr7sd"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="uid://bgpt6qc10sxpu"
 
 [audio]
@@ -29,6 +29,7 @@ ItemDatabase="*uid://dmge53a642ui0"
 SignalBus="*uid://daijt1ibworij"
 ScenePHoldManager="*res://scripts/NG-Scenes/ScenePHold_Manager.gd"
 CatchDifficulty="*uid://vknso0ak5mmt"
+MusicManager="*res://scripts/NG-Scenes/Audio-Stuff/MusicManager.gd"
 
 [display]
 

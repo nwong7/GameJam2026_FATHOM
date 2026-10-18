@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b6kjaldhr7sd"]
+[gd_scene load_steps=11 format=3 uid="uid://b6kjaldhr7sd"]
 
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="1_stapb"]
 [ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://assets/fonts/dogicapixelbold.ttf" id="2_ruji0"]
@@ -23,7 +23,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wxe1w")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
 "speed": 5.0
 }]
@@ -34,16 +34,16 @@ size = Vector2(2774, 756)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tpw0q"]
 size = Vector2(2802, 745)
 
-[node name="IntroScene" type="Node2D" unique_id=1837968271]
+[node name="IntroScene" type="Node2D"]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=547205761]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-2.4997559, 0)
 scale = Vector2(1.7128907, 1)
 sprite_frames = SubResource("SpriteFrames_tpw0q")
 autoplay = "default"
 frame_progress = 0.6493414
 
-[node name="Label" type="Label" parent="." unique_id=1968841769]
+[node name="Label" type="Label" parent="."]
 offset_left = -1760.9999
 offset_top = -1491.0
 offset_right = -1638.9999
@@ -54,20 +54,20 @@ theme_override_font_sizes/font_size = 20
 text = "FATHOM"
 metadata/_edit_use_anchors_ = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1288479767]
+[node name="Area2D" type="Area2D" parent="."]
 position = Vector2(0.00024414063, 0)
 script = ExtResource("3_nglej")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1335029872]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(6, -8)
 shape = SubResource("RectangleShape2D_wxe1w")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=825629050]
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
 position = Vector2(2.9999998, -5.9999995)
 scale = Vector2(7, 5)
 texture = ExtResource("3_ruji0")
 
-[node name="Label" type="Label" parent="Area2D" unique_id=1277968907]
+[node name="Label" type="Label" parent="Area2D"]
 offset_left = -685.0
 offset_top = -122.00001
 offset_right = -640.0
@@ -78,20 +78,20 @@ theme_override_font_sizes/font_size = 9
 text = "START"
 metadata/_edit_use_anchors_ = true
 
-[node name="Area2D2" type="Area2D" parent="." unique_id=2046505620]
+[node name="Area2D2" type="Area2D" parent="."]
 position = Vector2(0.00024414063, 949)
 script = ExtResource("5_wxe1w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=509384002]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
 position = Vector2(9.999817, -7.5)
 shape = SubResource("RectangleShape2D_tpw0q")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D2" unique_id=377358743]
+[node name="Sprite2D" type="Sprite2D" parent="Area2D2"]
 position = Vector2(2.9999998, -5.9999995)
 scale = Vector2(7, 5)
 texture = ExtResource("3_ruji0")
 
-[node name="Label" type="Label" parent="Area2D2" unique_id=589986311]
+[node name="Label" type="Label" parent="Area2D2"]
 offset_left = -1048.0
 offset_top = -115.00001
 offset_right = -978.0
@@ -102,7 +102,7 @@ theme_override_font_sizes/font_size = 9
 text = "SETTINGS"
 metadata/_edit_use_anchors_ = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1520894552]
+[node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0.00024414063, 0)
 zoom = Vector2(0.2, 0.2)
 
