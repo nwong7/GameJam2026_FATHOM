@@ -22,7 +22,11 @@ func _process(delta:float) -> void:
 	#for testing
 	#adds a fish to inventory
 	if Input.is_action_just_pressed("ui_accept"):
-		inventory.emit_signal("new_item_added", ItemDatabase.item_database[2])
+		inventory.emit_signal("new_item_added", (ItemDatabase.normal_common_item_database 
+			+ ItemDatabase.normal_rare_item_database + ItemDatabase.normal_epic_item_database 
+			+ ItemDatabase.creepy_common_item_database + ItemDatabase.creepy_rare_item_database 
+			+ ItemDatabase.creepy_epic_item_database)[2])
+
 	
 	#right-click or press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
