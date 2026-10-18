@@ -18,9 +18,11 @@ const CAST_LIMIT: int = 20
 var _epic_rarity_chance: float = 10
 var _rare_rarity_chance: float = 30
 
+var ending_triggered: bool = false
+
 func _ready() -> void:
 	inventory.visible = false
-
+	player.mood_change.connect(_on_player_mood_change)
 
 func _process(delta:float) -> void:
 	#for testing
@@ -104,5 +106,16 @@ func count_cast() -> void:
 	print("Fishing casts: ", cast_count)
 	
 	if cast_count == CAST_LIMIT:
-		get_tree().change_scene_to_file(
-			"res://scenes/ending.tscn")
+		_trigger_ending("res://scenes/ending_bad.tscn")
+
+func _on_player_mood_change(_value: float) -> void:
+	if player.mood >= 100:
+		_trigger_ending("res://scenes/ending_insane.tscn")
+
+
+func _trigger_ending(scene_path: String) -> void:
+	if ending_triggered:
+		return
+	ending_triggered = true
+	sparkle_spawn_timer.stop()
+	get_tree().change_scene_to_file(scene_path)
