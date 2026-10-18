@@ -4,7 +4,8 @@ var move_distance = 50
 var move_time = 1.0
 
 @onready var bar = $"../outside"
-@onready var icon: NinePatchRect = $icon
+@onready var icon: NinePatchRect = $NinePatchRect
+
 
 func _ready() -> void:
 	randomize()

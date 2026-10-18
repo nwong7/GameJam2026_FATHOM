@@ -2,7 +2,7 @@ class_name ReelingGameMain
 extends Node2D
 
 @onready var inventory: Inventory = %Inventory
-@onready var icon: NinePatchRect = $fish/icon
+@onready var icon: NinePatchRect = $fish/NinePatchRect
 
 
 var is_active:float = false
