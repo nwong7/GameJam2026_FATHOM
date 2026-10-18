@@ -2,7 +2,6 @@ class_name Main
 extends Node2D
 
 @onready var inventory: Inventory = %Inventory
-@onready var music: AudioStreamPlayer = $Music
 @onready var player: Player = %Player
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
 
@@ -17,7 +16,6 @@ var _rare_rarity_chance: float = 30
 
 func _ready() -> void:
 	inventory.visible = false
-	music.play()
 
 
 func _process(delta:float) -> void:
