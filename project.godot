@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Fathom"
-run/main_scene="uid://b70psmjrxwfid"
+run/main_scene="uid://b6kjaldhr7sd"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="uid://bgpt6qc10sxpu"
 
