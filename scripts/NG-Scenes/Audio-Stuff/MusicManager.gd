@@ -5,7 +5,7 @@ var cur_scene
 var current_music 
 var music_positions = {}
 var music_scene = {
-	"temp": ["world", "IntroScene"],
+	"temp": ["World", "IntroScene"],
 }
 var music = {
 	"temp": preload("res://assets/audio/8bit/temp_track.ogg"),
