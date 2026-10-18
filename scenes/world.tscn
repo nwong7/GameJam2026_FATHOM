@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b70psmjrxwfid"]
+[gd_scene format=3 uid="uid://b70psmjrxwfid"]
 
 [ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://scenes/UI/inventory.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
@@ -27,15 +27,15 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_71j4m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 2.0
 }]
 
-[node name="World" type="Node2D"]
+[node name="World" type="Node2D" unique_id=1432664055]
 script = ExtResource("1_rwgxs")
 
-[node name="Background" type="AnimatedSprite2D" parent="."]
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=1965179562]
 position = Vector2(575.5, 460.00003)
 scale = Vector2(0.33175224, 0.28487724)
 sprite_frames = SubResource("SpriteFrames_rsqv4")
@@ -43,38 +43,52 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.15088724
 
-[node name="Rod" parent="." instance=ExtResource("4_e3hyu")]
+[node name="Rod" parent="." unique_id=1650900660 instance=ExtResource("4_e3hyu")]
 position = Vector2(648, 158)
 scale = Vector2(2.4792998, 2.4792998)
 
-[node name="Player" parent="." instance=ExtResource("2_k0juu")]
+[node name="Player" parent="." unique_id=1294152956 instance=ExtResource("2_k0juu")]
 unique_name_in_owner = true
 position = Vector2(573, 187)
 scale = Vector2(0.99999994, 1)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270456923]
 
-[node name="HardikFishing" parent="CanvasLayer" instance=ExtResource("5_w7kh3")]
+[node name="HardikFishing" parent="CanvasLayer" unique_id=214884881 instance=ExtResource("5_w7kh3")]
 position = Vector2(94, -76)
 
-[node name="ReelingGame" parent="CanvasLayer" instance=ExtResource("6_e3hyu")]
+[node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
 position = Vector2(115, -70)
 
-[node name="Mood Bar" parent="CanvasLayer" instance=ExtResource("4_qfnet")]
+[node name="Mood Bar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
 
-[node name="Item Selector" parent="CanvasLayer" instance=ExtResource("5_i7141")]
+[node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
 
-[node name="Inventory" parent="CanvasLayer" instance=ExtResource("1_nnsk1")]
+[node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
 unique_name_in_owner = true
 visible = false
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=25183685]
 volume_db = -10.0
 autoplay = true
 bus = &"Music"
 
-[node name="SparkleSpawnTimer" type="Timer" parent="."]
+[node name="SparkleSpawnTimer" type="Timer" parent="." unique_id=604227280]
 wait_time = 5.0
 autostart = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2052587089]
+offset_left = 997.0
+offset_top = 595.0
+offset_right = 1138.0
+offset_bottom = 635.0
+text = "Press 'E' to Open Inventory"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1712609485]
+offset_left = 998.0
+offset_top = 566.0
+offset_right = 1136.0
+offset_bottom = 592.0
+text = "Click to Cast"
 
 [connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]

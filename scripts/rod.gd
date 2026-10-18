@@ -35,6 +35,7 @@ func _process(delta: float) -> void:
 			
 			$Audio/Splash.global_position = cursor
 			_play($Audio/Splash)
+			get_tree().current_scene.count_cast()
 			
 	if string_end_point.global_position == target:
 		print("stop")

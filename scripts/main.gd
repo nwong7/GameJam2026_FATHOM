@@ -11,6 +11,10 @@ var casting_bound_bottom:float = 615
 var casting_bound_left:float = 40
 var casting_bound_right:float = 1120
 
+# Keep track of casts
+var cast_count: int = 0
+const CAST_LIMIT: int = 20
+
 var _epic_rarity_chance: float = 10
 var _rare_rarity_chance: float = 30
 
@@ -94,3 +98,11 @@ func generate() -> void:
 func _on_sparkle_spawn_timer_timeout() -> void:
 	generate()
 	sparkle_spawn_timer.wait_time = randf_range(1, 4)
+	
+func count_cast() -> void:
+	cast_count += 1
+	print("Fishing casts: ", cast_count)
+	
+	if cast_count == CAST_LIMIT:
+		get_tree().change_scene_to_file(
+			"res://scenes/ending.tscn")
