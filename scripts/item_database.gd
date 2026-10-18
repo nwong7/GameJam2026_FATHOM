@@ -10,10 +10,11 @@ var items: Array[Item] = [
 		Item.ItemType.Fish,
 		Item.ItemRarity.Common,
 		30,
-		8.0,
+		3.0,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Sweet]
 	),
+	
 	Item.new(
 		"Cod",
 		"A bottom-dwelling fish, with a more mild flavor.",
@@ -21,10 +22,23 @@ var items: Array[Item] = [
 		Item.ItemType.Fish,
 		Item.ItemRarity.Common,
 		40,
-		7.0,
+		3.0,
 		[Item.FlavorTags.Meaty, Item.FlavorTags.Chewy],
 		[Item.FlavorTags.Plain]
 	),
+	
+	Item.new(
+		"Tilapia",
+		"Freshwater fish that prefers shallow streams.",
+		null,
+		Item.ItemType.Fish,
+		Item.ItemRarity.Common,
+		40,
+		4.0,
+		[Item.FlavorTags.Salty],
+		[Item.FlavorTags.Sweet]
+	),
+	
 	Item.new(
 		"Chadlizabeth",
 		"A sickly and mysterious looking fish.",
