@@ -105,7 +105,7 @@ func count_cast() -> void:
 	cast_count += 1
 	print("Fishing casts: ", cast_count)
 	
-	if cast_count == CAST_LIMIT:
+	if (cast_count == CAST_LIMIT and player.mood < 100):
 		_trigger_ending("res://scenes/ending_bad.tscn")
 
 func _on_player_mood_change(_value: float) -> void:
