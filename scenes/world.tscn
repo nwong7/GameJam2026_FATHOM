@@ -3,10 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://scenes/UI/inventory.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
-[ext_resource type="PackedScene" uid="uid://tdtaq6xpl8gf" path="res://scenes/UI/dialog_system.tscn" id="4_k0juu"]
-[ext_resource type="Script" uid="uid://d25yvixleckt8" path="res://scripts/UI/dialog/dialog_test_trigger.gd" id="5_i7141"]
-[ext_resource type="Resource" uid="uid://dgne1mo2epn00" path="res://resources/dialog/abyss_intro.tres" id="6_4mrxx"]
-[ext_resource type="PackedScene" uid="uid://dvic4vstwgw2" path="res://scenes/UI/dialog_manager.tscn" id="7_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://scenes/player.tscn" id="2_k0juu"]
+[ext_resource type="PackedScene" uid="uid://ba6ubpiblmm01" path="res://scenes/sparkle.tscn" id="4_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://scenes/UI/mood_bar.tscn" id="4_qfnet"]
+[ext_resource type="AudioStream" uid="uid://1s08gu0x8fyx" path="res://assets/audio/8bit/temp_track.mp3" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://dwwfcd2tekfod" path="res://scenes/UI/item_selector.tscn" id="5_i7141"]
+[ext_resource type="PackedScene" uid="uid://cuuii52e2l2u4" path="res://scenes/hardik_fishing.tscn" id="5_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://psq4yf5lo8p8" path="res://scenes/fishing_mechanic.tscn" id="6_e3hyu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -33,33 +36,41 @@ animations = [{
 [node name="World" type="Node2D" unique_id=1143285489]
 script = ExtResource("1_rwgxs")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=822850259]
-position = Vector2(570.00006, 460.00003)
-scale = Vector2(0.31961498, 0.28487724)
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=822850259]
+position = Vector2(575.5, 460.00003)
+scale = Vector2(0.33175224, 0.28487724)
 sprite_frames = SubResource("SpriteFrames_rsqv4")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.7770747
+frame_progress = 0.15088724
+
+[node name="Player" parent="." unique_id=171214798 instance=ExtResource("2_k0juu")]
+unique_name_in_owner = true
+position = Vector2(573, 187)
+scale = Vector2(0.99999994, 1)
+
+[node name="Sparkle" parent="." unique_id=4798281 instance=ExtResource("4_4mrxx")]
+position = Vector2(585, 481)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1756776729]
-visible = false
+
+[node name="HardikFishing" parent="CanvasLayer" unique_id=2089692518 instance=ExtResource("5_w7kh3")]
+position = Vector2(94, -76)
+
+[node name="ReelingGame" parent="CanvasLayer" unique_id=347514151 instance=ExtResource("6_e3hyu")]
+position = Vector2(115, -70)
+
+[node name="Mood Bar" parent="CanvasLayer" unique_id=1205025232 instance=ExtResource("4_qfnet")]
+
+[node name="Item Selector" parent="CanvasLayer" unique_id=1768466551 instance=ExtResource("5_i7141")]
 
 [node name="Inventory" parent="CanvasLayer" unique_id=440037583 instance=ExtResource("1_nnsk1")]
 unique_name_in_owner = true
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=990950126]
-
-[node name="DialogSystem" parent="." unique_id=1267979249 instance=ExtResource("4_k0juu")]
 visible = false
-offset_left = 566.0
-offset_top = 648.0
-offset_right = 566.0
-offset_bottom = 648.0
-scale = Vector2(0.92328507, 0.92328507)
 
-[node name="DialogTestTrigger" type="Node2D" parent="." unique_id=1317454520 node_paths=PackedStringArray("dialog_manager")]
-script = ExtResource("5_i7141")
-dialog_manager = NodePath("../DialogManager")
-dialogue_definition = ExtResource("6_4mrxx")
-
-[node name="DialogManager" parent="." unique_id=1631786219 instance=ExtResource("7_7r4gi")]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=990950126]
+stream = ExtResource("5_71j4m")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true

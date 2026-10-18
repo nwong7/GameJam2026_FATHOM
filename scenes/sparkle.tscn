@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ba6ubpiblmm01"]
+
+[ext_resource type="Texture2D" uid="uid://cognlxgm6hlmh" path="res://assets/sprites/sparkles/temp/pixil-frame-0.png" id="1_c28pj"]
+[ext_resource type="Script" uid="uid://dhnqw031kgyde" path="res://scripts/sparkle.gd" id="1_iextf"]
+[ext_resource type="Texture2D" uid="uid://bnx8q3l5400yc" path="res://assets/sprites/sparkles/temp/pixil-frame-1.png" id="2_iextf"]
+[ext_resource type="Texture2D" uid="uid://o614chphjnfr" path="res://assets/sprites/sparkles/temp/pixil-frame-2.png" id="3_cyhng"]
+[ext_resource type="Texture2D" uid="uid://d2bh64lb7l3e2" path="res://assets/sprites/sparkles/temp/pixil-frame-3.png" id="4_2bblp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wv43"]
+atlas = ExtResource("1_c28pj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0g5p"]
+atlas = ExtResource("2_iextf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8svl"]
+atlas = ExtResource("3_cyhng")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrxtj"]
+atlas = ExtResource("4_2bblp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cquhs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wv43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0g5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8svl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrxtj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Sparkle" type="Node2D" unique_id=4798281]
+scale = Vector2(2, 2)
+script = ExtResource("1_iextf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1726592353]
+sprite_frames = SubResource("SpriteFrames_cquhs")
+autoplay = "default"
