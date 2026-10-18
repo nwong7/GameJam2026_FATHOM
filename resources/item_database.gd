@@ -2,7 +2,7 @@ extends Node
 
 const UGLY_FISH_CHADLIZABETH = preload("uid://bgpt6qc10sxpu")
 
-var items: Array[Item] = [
+var item_database: Array[Item] = [
 	Item.new(
 		"Salmon",
 		"A normal, fresh salmon.",

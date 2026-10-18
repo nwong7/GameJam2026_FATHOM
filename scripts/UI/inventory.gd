@@ -86,19 +86,19 @@ func _on_item_list_item_selected(index: int) -> void:
 	
 	match selected_item.rarity:
 		Item.ItemRarity.Common:
-			rarity.text = "*"
+			rarity.text = "*··"
 		Item.ItemRarity.Rare:
-			rarity.text = "**"
+			rarity.text = "**·"
 		Item.ItemRarity.Epic:
 			rarity.text = "***"
 	
 	flavors.text = "Flavors:  "
 	for flavor in selected_item.tastes:
-		flavors.text += Item.FlavorTags.keys()[flavor]
+		flavors.text += Item.FlavorTags.keys()[flavor] + " "
 	
 	preferences.text = "Prefers:  "
 	for flavor in selected_item.preferences:
-		preferences.text += Item.FlavorTags.keys()[flavor]
+		preferences.text += Item.FlavorTags.keys()[flavor] + " "
 
 
 func _on_item_list_item_activated(index: int) -> void:

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b6802bt1nn03"]
+
+[ext_resource type="Texture2D" uid="uid://draulpml5fpnj" path="res://assets/sprites/rod.png" id="1_7w65j"]
+[ext_resource type="Script" uid="uid://cg6rxlkldv2dk" path="res://scripts/rod.gd" id="1_vf8jx"]
+
+[node name="Rod" type="Node2D" unique_id=1413753815]
+script = ExtResource("1_vf8jx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1818117825]
+texture = ExtResource("1_7w65j")
+
+[node name="StringSpawnPoint" type="Node2D" parent="." unique_id=1148612550]
+position = Vector2(16, -16)
+
+[node name="StringEndPoint" type="Node2D" parent="." unique_id=619628445]
+position = Vector2(16, -16)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1554590824]
+rotation = 1.9523557
+width = 1.0
+texture_mode = 1

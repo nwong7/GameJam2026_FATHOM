@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://scenes/player.tscn" id="2_k0juu"]
 [ext_resource type="PackedScene" uid="uid://ba6ubpiblmm01" path="res://scenes/sparkle.tscn" id="4_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://b6802bt1nn03" path="res://scenes/rod.tscn" id="4_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://scenes/UI/mood_bar.tscn" id="4_qfnet"]
 [ext_resource type="AudioStream" uid="uid://1s08gu0x8fyx" path="res://assets/audio/8bit/temp_track.mp3" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://dwwfcd2tekfod" path="res://scenes/UI/item_selector.tscn" id="5_i7141"]
@@ -43,6 +44,10 @@ sprite_frames = SubResource("SpriteFrames_rsqv4")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.15088724
+
+[node name="Rod" parent="." unique_id=1413753815 instance=ExtResource("4_e3hyu")]
+position = Vector2(648, 158)
+scale = Vector2(2.4792998, 2.4792998)
 
 [node name="Player" parent="." unique_id=171214798 instance=ExtResource("2_k0juu")]
 unique_name_in_owner = true
