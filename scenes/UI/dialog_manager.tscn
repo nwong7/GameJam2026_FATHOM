@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dvic4vstwgw2"]
+
+[ext_resource type="Script" uid="uid://c3p2beaew6tx6" path="res://scripts/UI/dialog/dialog_manager.gd" id="1_5akau"]
+[ext_resource type="PackedScene" uid="uid://tdtaq6xpl8gf" path="res://scenes/UI/dialog_system.tscn" id="2_1ek0c"]
+
+[node name="DialogManager" type="CanvasLayer" unique_id=1631786219]
+script = ExtResource("1_5akau")
+dialog_system_scene = ExtResource("2_1ek0c")
