@@ -17,7 +17,7 @@ func start_dialogue(definition: DialogueDefinition) -> bool:
 	if is_instance_valid(active_dialogue):
 		push_warning("DialogManager: A dialogue is already active.")
 		return false
-	
+
 	active_dialogue = null
 	active_dialogue_id = &""
 	
@@ -44,11 +44,14 @@ func start_dialogue(definition: DialogueDefinition) -> bool:
 	active_dialogue_id = definition.dialogue_id
 
 	instance.dialogue_finished.connect(
-		_on_dialogue_finished.bind(active_dialogue_id),
+		_on_dialogue_finished.bind(instance, definition.dialogue_id),
 		CONNECT_ONE_SHOT
 	)
 	
 	add_child(instance)
+	#print("Manager instance: ", get_instance_id())
+	#print("Starting resource: ", definition.resource_path)
+	#print("New UI instance: ", instance.get_instance_id())
 	instance.start_dialogue(definition)
 	
 	return true

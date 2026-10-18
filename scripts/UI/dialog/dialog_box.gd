@@ -34,6 +34,14 @@ func load_dialog():
 		active_tween.kill()
 
 	if dialog_index < dialog.size():
+		#print(
+		#	"OLD DIALOG BOX WRITING TEXT | NODE: ",
+		#	get_path(),
+		#	" | LABEL ID: ",
+		#	$RichTextLabel.get_instance_id(),
+		#	" | LINE: ",
+		#	dialog_index
+		#)
 		$RichTextLabel.text = dialog[dialog_index]
 		$RichTextLabel.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 		$RichTextLabel.visible_characters = 0

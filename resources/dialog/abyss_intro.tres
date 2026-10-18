@@ -6,18 +6,18 @@
 
 [sub_resource type="Resource" id="Resource_lax1a"]
 script = ExtResource("1_ttvb5")
-text = "\"BAre bebbs band bflows obsidian abyssal mirrored in the sky?\""
+text = "$$$ \"Are ebbs and flows obsidian abyssal mirrored in the sky?\""
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_wul1y"]
 script = ExtResource("1_ttvb5")
-text = "\"Can you fathom what the fathoms' blackened chasms have to hide beneath the brine?\""
+text = "$$$ \"Can you fathom what the fathoms' blackened chasms have to hide beneath the brine?\""
 characters_per_second = 25.0
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_ugmkt"]
 script = ExtResource("1_ttvb5")
-text = "\"DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN\""
+text = "$$$ \"DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN DROWN\""
 characters_per_second = 90.0
 use_shake = true
 shake_rate = 25.0
@@ -26,5 +26,6 @@ metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [resource]
 script = ExtResource("2_6phk8")
+dialogue_id = &"\"abyss_intro\""
 lines = Array[ExtResource("1_ttvb5")]([SubResource("Resource_lax1a"), SubResource("Resource_wul1y"), SubResource("Resource_ugmkt")])
 border_texture = ExtResource("1_6phk8")

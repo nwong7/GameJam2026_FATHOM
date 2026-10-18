@@ -50,16 +50,16 @@ unique_name_in_owner = true
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=990950126]
 
 [node name="DialogSystem" parent="." unique_id=1267979249 instance=ExtResource("4_k0juu")]
+visible = false
 offset_left = 566.0
 offset_top = 648.0
 offset_right = 566.0
 offset_bottom = 648.0
 scale = Vector2(0.92328507, 0.92328507)
 
-[node name="DialogTestTrigger" type="Node2D" parent="." unique_id=1317454520 node_paths=PackedStringArray("dialogue_manager")]
+[node name="DialogTestTrigger" type="Node2D" parent="." unique_id=1317454520 node_paths=PackedStringArray("dialog_manager")]
 script = ExtResource("5_i7141")
-dialogue_manager = NodePath("../DialogManager")
-dialogue_to_test = ExtResource("6_4mrxx")
+dialog_manager = NodePath("../DialogManager")
+dialogue_definition = ExtResource("6_4mrxx")
 
 [node name="DialogManager" parent="." unique_id=1631786219 instance=ExtResource("7_7r4gi")]
-dialog_system_scene = ExtResource("4_k0juu")

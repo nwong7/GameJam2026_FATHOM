@@ -1,27 +1,42 @@
-
 extends Node
+class_name DialogTestTrigger
 
-@export var dialogue_manager: DialogManager
-@export var dialogue_to_test: DialogueDefinition
+@export var dialog_manager: DialogManager
+@export var dialogue_definition: DialogueDefinition
 
 
+func _ready() -> void:
+	if dialog_manager == null:
+		push_error("DialogTestTrigger: DialogManager is not assigned.")
+	if dialogue_definition == null:
+		push_error("DialogTestTrigger: DialogeDefinition is not assigned.")
+	
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey \
-	and event.pressed \
-	and not event.echo \
-	and event.keycode == KEY_P:
+	if event.is_action_pressed("test_dialogue"):
+		#print("Attempting to start test dialogue")
+		play_test_dialogue()
 
-		if dialogue_manager == null:
-			push_warning("Assign a DialogManager first.")
-			return
+func play_test_dialogue() -> void:
+	#print("TEST 1: play_test_dialogue() entered")
+	#print("TEST 2: Manager reference = ", dialog_manager)
+	#print("TEST 3: Resource reference = ", dialogue_definition)
 
-		if dialogue_to_test == null:
-			push_warning("Assign a DialogueDefinition first.")
-			return
+	if not is_instance_valid(dialog_manager):
+		push_error("DialogTestTrigger: Manager reference is invalid.")
+		return
 
-		var started := dialogue_manager.start_dialogue(
-			dialogue_to_test
+	if dialogue_definition == null:
+		push_error("DialogTestTrigger: No dialogue resource is assigned.")
+		return
+
+	#print("TEST 4: Calling DialogManager.start_dialogue()")
+
+
+	var started: bool = dialog_manager.start_dialogue(
+			dialogue_definition
 		)
 
-		if started:
-			print("Started dialogue: ", dialogue_to_test.dialogue_id)
+	#print("TEST 5: start_dialogue returned ", started)
+
+	#if not started:
+		#print("DialogTestTrigger: Dialogue did not start.")

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://b58uk3xttdie3" path="res://scripts/UI/dialog/dialog_system.gd" id="1_lax1a"]
 [ext_resource type="Script" uid="uid://cgxrg15t1388x" path="res://scripts/UI/dialog/dialog_border.gd" id="1_ljext"]
 [ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://assets/sprites/UI/dialogue_box.png" id="1_wj1mg"]
-[ext_resource type="Script" uid="uid://bo24f73tib3bs" path="res://scripts/UI/dialog/dialog_box.gd" id="2_7go8u"]
 [ext_resource type="Texture2D" uid="uid://c8lxmudh0pki6" path="res://assets/sprites/UI/dialogue_back.png" id="2_c3s1x"]
 [ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://assets/fonts/dogicapixel.ttf" id="3_x35nv"]
 [ext_resource type="Texture2D" uid="uid://ylghuv4jyip1" path="res://assets/sprites/UI/dialogue_next_indicator.png" id="4_x35nv"]
@@ -92,7 +91,6 @@ offset_left = -451.77277
 offset_top = -334.88965
 offset_right = 483.22723
 offset_bottom = -34.88965
-script = ExtResource("2_7go8u")
 metadata/_edit_group_ = true
 
 [node name="TextureRect" type="TextureRect" parent="DialogBox" unique_id=1378345949]
@@ -115,7 +113,6 @@ theme_override_constants/line_separation = 15
 theme_override_fonts/normal_font = ExtResource("3_x35nv")
 theme_override_font_sizes/normal_font_size = 45
 bbcode_enabled = true
-text = "Can you fathom what the fathoms' blackened chasms have to hide beneath the brine? Drown drown drown drown drown drown drown drown drown"
 
 [node name="DialogueNextIndicator" type="Sprite2D" parent="DialogBox" unique_id=1244498364]
 position = Vector2(906.31946, 243.08568)
