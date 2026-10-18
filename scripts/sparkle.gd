@@ -13,10 +13,14 @@ var mouse_tollerance:float = 15
 func _ready() -> void:
 	lifetime.wait_time = randf_range(2, 8)
 	
-	if item.rarity == Item.ItemRarity.Rare:
+	if item.type == Item.ItemType.Evidence:
+		sprite.play("evidence")
+		lifetime.wait_time = 20000
+	
+	elif item.rarity == Item.ItemRarity.Rare:
 		sprite.play("rare")
 	
-	if item.rarity == Item.ItemRarity.Epic:
+	elif item.rarity == Item.ItemRarity.Epic:
 		sprite.play("epic")
 
 
@@ -26,6 +30,7 @@ func _process(delta: float) -> void:
 		if global_position.distance_to(cursor) <= mouse_tollerance:
 			hardik_fishing.emit_signal("begin", item)
 			rod.can_cast = false
+			queue_free()
 
 
 func _on_lifetime_timeout() -> void:

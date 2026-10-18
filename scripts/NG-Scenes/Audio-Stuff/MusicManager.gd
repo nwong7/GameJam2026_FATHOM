@@ -8,7 +8,10 @@ var music_scene = {
 	"temp": ["World", "IntroScene"],
 }
 var music = {
-	"temp": preload("res://assets/audio/8bit/temp_track.ogg"),
+	"temp": preload("uid://dsqtd743ywk8p"),
+	"sunlit": preload("uid://do3hga5owmxji"),
+	"midnight": preload("uid://dhrsiwxbkcha7"),
+	"abyss": preload("uid://bkvon5irckhe7")
 }
 var chosen_music 
 var base_deb = -6

@@ -5,8 +5,8 @@ extends Control
 @onready var icon: TextureRect = $InventoryRect/VBoxContainer/Icon
 @onready var title: Label = $InventoryRect/VBoxContainer/Title
 @onready var description: RichTextLabel = $InventoryRect/VBoxContainer/Description
-@onready var size_label: Label = $InventoryRect/Size
-@onready var rarity: Label = $InventoryRect/Rarity
+@onready var size_label: Label = $InventoryRect/VBoxContainer/PanelContainer/Size
+@onready var rarity: Label = $InventoryRect/VBoxContainer/PanelContainer/Rarity
 @onready var flavors: Label = $InventoryRect/VBoxContainer/Flavors
 @onready var preferences: Label = $InventoryRect/VBoxContainer/Preferences
 

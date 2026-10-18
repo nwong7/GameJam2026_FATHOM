@@ -9,9 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://bds8np2yxta00" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-1.png" id="7_hyxm5"]
 [ext_resource type="Texture2D" uid="uid://dgkxae0tulbrh" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-2.png" id="8_ekku6"]
 [ext_resource type="Texture2D" uid="uid://7jybe0qarlqs" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-3.png" id="9_pn2ki"]
+[ext_resource type="Texture2D" uid="uid://b77ssbmi70vux" path="res://assets/sprites/sparkles/temp_evidence/pixil-frame-0.png" id="10_10svt"]
 [ext_resource type="Texture2D" uid="uid://dmqql442un7a7" path="res://assets/sprites/sparkles/temp_green/pixil-frame-0.png" id="10_wadg7"]
 [ext_resource type="Texture2D" uid="uid://d2iesh4dunfag" path="res://assets/sprites/sparkles/temp_green/pixil-frame-1.png" id="11_10svt"]
+[ext_resource type="Texture2D" uid="uid://j7om64kua4r1" path="res://assets/sprites/sparkles/temp_evidence/pixil-frame-1.png" id="11_ex6ml"]
 [ext_resource type="Texture2D" uid="uid://dvwq0t3uw71e2" path="res://assets/sprites/sparkles/temp_green/pixil-frame-2.png" id="12_ex6ml"]
+[ext_resource type="Texture2D" uid="uid://dmrhdn5m3d6d3" path="res://assets/sprites/sparkles/temp_evidence/pixil-frame-2.png" id="12_q11mt"]
+[ext_resource type="Texture2D" uid="uid://b22k2vn1eexio" path="res://assets/sprites/sparkles/temp_evidence/pixil-frame-3.png" id="13_o4kr5"]
 [ext_resource type="Texture2D" uid="uid://c81wx2jaddqjn" path="res://assets/sprites/sparkles/temp_green/pixil-frame-3.png" id="13_q11mt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wv43"]
@@ -100,6 +104,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("10_10svt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ex6ml")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_q11mt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_o4kr5")
+}],
+"loop": 1,
+"name": &"evidence",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_wr8cm")
 }, {
 "duration": 1.0,
@@ -122,8 +143,9 @@ script = ExtResource("1_iextf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1726592353]
 sprite_frames = SubResource("SpriteFrames_cquhs")
-animation = &"epic"
+animation = &"evidence"
 autoplay = "common"
+frame_progress = 0.49069136
 
 [node name="Lifetime" type="Timer" parent="." unique_id=1145266691]
 wait_time = 2.0

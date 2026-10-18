@@ -75,6 +75,11 @@ func _play(player:AudioStreamPlayer) -> void:
 
 func _on_begin(item:Item) -> void:
 	target.fish_item_catch_size = clamp(item.size, 10, 40)
+	if item.rarity == Item.ItemRarity.Common:
+		target.fish_item_catch_size += 7
+	elif item.rarity == Item.ItemRarity.Rare:
+		target.fish_item_catch_size += 5
+		
 	bar_speed = item.speed
 	item_trying_to_catch = item
 	target.set_green_area()

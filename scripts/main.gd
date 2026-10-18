@@ -4,6 +4,7 @@ extends Node2D
 @onready var inventory: Inventory = %Inventory
 @onready var player: Player = %Player
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
+@onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
 var casting_bound_top:float = 320
@@ -13,28 +14,32 @@ var casting_bound_right:float = 1120
 
 # Keep track of casts
 var cast_count: int = 0
-const CAST_LIMIT: int = 20
+const CAST_LIMIT: int = 30
 
 var _epic_rarity_chance: float = 10
 var _rare_rarity_chance: float = 30
 
 var ending_triggered: bool = false
+var evidence_ending = false
+var evidence_num:float = 0
 
 func _ready() -> void:
 	inventory.visible = false
 	player.mood_change.connect(_on_player_mood_change)
+	MusicManager.play_music("sunlit")
+
 
 func _process(delta:float) -> void:
 	#for testing
 	#adds a fish to inventory
 	if Input.is_action_just_pressed("ui_accept"):
-		inventory.emit_signal("new_item_added", (ItemDatabase.normal_common_item_database 
-			+ ItemDatabase.normal_rare_item_database + ItemDatabase.normal_epic_item_database 
-			+ ItemDatabase.creepy_common_item_database + ItemDatabase.creepy_rare_item_database 
-			+ ItemDatabase.creepy_epic_item_database)[2])
+		player.emit_signal("mood_change", 10)
+		for item in ItemDatabase.normal_epic_item_database:
+			inventory.emit_signal("new_item_added", item)
+		
 
 	
-	#right-click or press E to open/close inventory
+	#press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
 		if player.is_fishing:
 			return
@@ -56,7 +61,7 @@ func generate() -> void:
 	
 	#determine if we can use creepy and normal or only normal items
 	var use_creepy = false
-	if player.mood >= 50:
+	if player.mood >= 40:
 		if randi_range(0, 2) > 0:
 			use_creepy = true
 			
@@ -82,12 +87,6 @@ func generate() -> void:
 			else:
 				database_selected = ItemDatabase.normal_common_item_database
 
-	var picked = database_selected.pick_random()
-	print(picked, " ", picked.get_script() if picked else "null")
-	var copy = picked.duplicate()
-	print(copy.get_script())
-	print(copy is Item)
-
 	var new_item := database_selected.pick_random().duplicate() as Item
 	new_item.size = clampi(new_item.size + randi_range(-new_item.size * 2, new_item.size * 2), 1, 200)
 	sparkle.item = new_item
@@ -96,6 +95,18 @@ func generate() -> void:
 	sparkle.global_position = sparkle_spawn_point
 	print(sparkle.item.name)
 
+func generate_evidence() -> void:
+	#create new ripple object
+	var sparkle_spawn_point: Vector2 = Vector2(randf_range(casting_bound_left, casting_bound_right), randf_range(casting_bound_top, casting_bound_bottom))
+	var sparkle := sparkle_scene.instantiate() as Node2D
+	var new_item := ItemDatabase.evidence_item_database[evidence_num].duplicate() as Item
+	sparkle.item = new_item
+	
+	get_tree().current_scene.add_child(sparkle)
+	sparkle.global_position = sparkle_spawn_point
+	
+	evidence_num += 1
+	
 
 func _on_sparkle_spawn_timer_timeout() -> void:
 	generate()
@@ -104,6 +115,7 @@ func _on_sparkle_spawn_timer_timeout() -> void:
 func count_cast() -> void:
 	cast_count += 1
 	print("Fishing casts: ", cast_count)
+	cast_label.text = "Casts\n{0}/{1}".format([CAST_LIMIT - cast_count, CAST_LIMIT])
 	
 	if (cast_count == CAST_LIMIT and player.mood < 100):
 		_trigger_ending("res://scenes/ending_bad.tscn")
@@ -119,3 +131,11 @@ func _trigger_ending(scene_path: String) -> void:
 	ending_triggered = true
 	sparkle_spawn_timer.stop()
 	get_tree().change_scene_to_file(scene_path)
+
+
+func _on_evidence_spawn_timer_timeout() -> void:
+	if evidence_ending = true:
+		_trigger_ending("res://scenes/ending_happy.tscn")
+		ending_triggered = true
+
+	generate_evidence()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b87xd50yuovs1"
-path="res://.godot/imported/string.png-5063df3c096d6e988c79f82223226344.ctex"
+uid="uid://dgsmyjt1ve1t5"
+path="res://.godot/imported/guts.png-423ee00afb0e13155a11a1cef406cd6f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/string.png"
-dest_files=["res://.godot/imported/string.png-5063df3c096d6e988c79f82223226344.ctex"]
+source_file="res://assets/sprites/fish/guts.png"
+dest_files=["res://.godot/imported/guts.png-423ee00afb0e13155a11a1cef406cd6f.ctex"]
 
 [params]
 

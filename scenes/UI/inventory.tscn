@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://scripts/UI/inventory.gd" id="1_lvvmf"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_egg3t"]
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://assets/sprites/UI/frame.png" id="3_qjyq4"]
-[ext_resource type="Texture2D" uid="uid://bgpt6qc10sxpu" path="res://assets/sprites/fish/ugly_fish_Chadlizabeth.png" id="4_kpdmy"]
 [ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://assets/audio/8bit/beepbeep.mp3" id="4_krngk"]
+[ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://assets/sprites/oddities/ciggs.png" id="4_qjyq4"]
 [ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://assets/audio/8bit/crunch1.mp3" id="5_kpdmy"]
 
 [node name="Inventory" type="Control" unique_id=440037583]
@@ -39,27 +39,6 @@ same_column_width = true
 icon_mode = 0
 fixed_icon_size = Vector2i(120, 120)
 
-[node name="Rarity" type="Label" parent="InventoryRect" unique_id=1749116700]
-layout_mode = 0
-offset_left = 560.0
-offset_top = 10.0
-offset_right = 698.0
-offset_bottom = 45.0
-theme = ExtResource("2_egg3t")
-text = "***"
-vertical_alignment = 1
-
-[node name="Size" type="Label" parent="InventoryRect" unique_id=1024303630]
-layout_mode = 0
-offset_left = 978.0
-offset_top = 15.0
-offset_right = 1101.0
-offset_bottom = 40.0
-theme = ExtResource("2_egg3t")
-text = "40'"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="VBoxContainer" type="VBoxContainer" parent="InventoryRect" unique_id=1407499842]
 layout_mode = 0
 offset_left = 547.0
@@ -67,16 +46,36 @@ offset_right = 1153.0
 offset_bottom = 649.0
 theme = ExtResource("2_egg3t")
 
-[node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=854463321]
-custom_minimum_size = Vector2(400, 400)
+[node name="PanelContainer" type="PanelContainer" parent="InventoryRect/VBoxContainer" unique_id=1842439893]
 layout_mode = 2
-texture = ExtResource("4_kpdmy")
+
+[node name="Size" type="Label" parent="InventoryRect/VBoxContainer/PanelContainer" unique_id=1024303630]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "40'"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Rarity" type="Label" parent="InventoryRect/VBoxContainer/PanelContainer" unique_id=1749116700]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "***"
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=854463321]
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(400, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("2_egg3t")
+texture = ExtResource("4_qjyq4")
 expand_mode = 1
-stretch_mode = 5
 
 [node name="Title" type="Label" parent="InventoryRect/VBoxContainer" unique_id=178072569]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 24
 text = "Test"
 horizontal_alignment = 1
 
@@ -88,13 +87,13 @@ fit_content = true
 [node name="Flavors" type="Label" parent="InventoryRect/VBoxContainer" unique_id=503578949]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "Flavors:"
 
 [node name="Preferences" type="Label" parent="InventoryRect/VBoxContainer" unique_id=2005209013]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "Preferences:"
 
 [node name="Audio" type="Node" parent="." unique_id=1424354302]

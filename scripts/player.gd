@@ -25,7 +25,7 @@ var next_mood_value:float = _twilight_value
 var is_fishing:bool = false
 
 func _ready() -> void:
-	_on_mood_change(0)
+	pass
 
 func _process(delta: float) -> void:
 	pass

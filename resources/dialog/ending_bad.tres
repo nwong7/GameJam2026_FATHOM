@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_h8rik"]
 script = ExtResource("2_waj1r")
-text = "Investigation FAILED: You have used up all of your 20 casts."
+text = "Investigation FAILED: You have used up all of your casts."
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_ogjo6"]
