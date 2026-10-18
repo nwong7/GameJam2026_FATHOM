@@ -68,6 +68,11 @@ position = Vector2(115, -70)
 unique_name_in_owner = true
 visible = false
 
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+
 [node name="SparkleSpawnTimer" type="Timer" parent="."]
 wait_time = 5.0
 autostart = true
