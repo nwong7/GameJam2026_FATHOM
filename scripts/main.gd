@@ -134,7 +134,7 @@ func _trigger_ending(scene_path: String) -> void:
 
 
 func _on_evidence_spawn_timer_timeout() -> void:
-	if evidence_ending = true:
+	if evidence_ending == true:
 		_trigger_ending("res://scenes/ending_happy.tscn")
 		ending_triggered = true
 
