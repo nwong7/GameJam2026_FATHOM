@@ -24,6 +24,7 @@ layout_mode = 0
 offset_right = 128.0
 offset_bottom = 128.0
 expand_mode = 1
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="NinePatchRect/Icon" unique_id=2090640577]
 layout_mode = 0

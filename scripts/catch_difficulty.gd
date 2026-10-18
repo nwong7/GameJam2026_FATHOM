@@ -1,7 +1,7 @@
 class_name CatchDiffCalc
+extends Node
 
-
-func get_catch_difficulty(fish:Item, bait:Item) -> int:
+static func get_catch_difficulty(fish:Item, bait:Item) -> int:
 	var difficulty:int = 50
 	
 	#increase the difficulty dramatically if

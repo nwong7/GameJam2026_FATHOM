@@ -2,7 +2,9 @@ class_name ReelingGameMain
 extends Node2D
 
 @onready var inventory: Inventory = %Inventory
-@onready var icon: NinePatchRect = $fish/icon
+@onready var icon: NinePatchRect = $fish/NinePatchRect
+@onready var rod: Rod = $"../../Rod"
+@onready var player: Player = %Player
 
 
 var is_active:float = false
@@ -29,7 +31,7 @@ func _on_timer_timeout() -> void:
 		%TextureProgressBar.value += 2
 		_play($Audio/ReelingIn)
 	else:
-		%TextureProgressBar.value -= 2
+		%TextureProgressBar.value -= 3
 		$Audio/ReelingIn.stop()
 	if %TextureProgressBar.value >= difficulty:
 		is_active = false
@@ -39,10 +41,19 @@ func _on_timer_timeout() -> void:
 		if inventory.equipped_index >= 0:
 			inventory.emit_signal("item_removed", inventory.equipped_index)
 		inventory.emit_signal("new_item_added", item_trying_to_reel)
+		if item_trying_to_reel.type == Item.ItemType.Evidence:
+			player.emit_signal("mood_change", item_trying_to_reel.happiness)
+		
+		rod.can_cast = true
+		rod.line_2d.hide()
+		
+		
 	if %TextureProgressBar.value <= 0:
 		is_active = false
 		visible = false
 		_play($Audio/BooHoo)
+		rod.can_cast = true
+		rod.line_2d.hide()
 
 
 func _on_begin(item: Item) -> void:
@@ -51,10 +62,10 @@ func _on_begin(item: Item) -> void:
 	item_trying_to_reel = item
 	
 	var bait = null
-	if inventory.equipped_index != -1:
+	if inventory.item_array.size() > 0 and inventory.equipped_index != -1:
 		bait = inventory.item_array[inventory.equipped_index]
 	
-	difficulty = CatchDiffCalc.new().get_catch_difficulty(item, bait)
+	difficulty = CatchDiffCalc.get_catch_difficulty(item, bait)
 	%TextureProgressBar.value = difficulty / 2
 	%TextureProgressBar.max_value = difficulty
 	icon.texture = item.icon

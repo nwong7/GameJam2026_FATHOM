@@ -1,16 +1,32 @@
 class_name Sparkle
 extends Node2D
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hardik_fishing: FishingQTEMovingBar = $"../CanvasLayer/HardikFishing/QTE/MovingBar"
+@onready var rod: Rod = $"../Rod"
+@onready var lifetime: Timer = $Lifetime
 
-var temp_icon:Texture2D = preload("res://assets/sprites/fish/ugly_fish_Chadlizabeth.png")
-var A := Item.new("Bobbert", "exquisite", temp_icon, Item.ItemType.Fish, Item.ItemRarity.Common, 200, 15, 10, [Item.FlavorTags.Salty, Item.FlavorTags.Flaky], [Item.FlavorTags.Flaky])
 
-var item:Item = A  #should be set to some fish value by code, not A
+var item:Item  #should be set to some fish value by code
 var mouse_tollerance:float = 15
+
+func _ready() -> void:
+	lifetime.wait_time = randf_range(2, 8)
+	
+	if item.rarity == Item.ItemRarity.Rare:
+		sprite.play("rare")
+	
+	if item.rarity == Item.ItemRarity.Epic:
+		sprite.play("epic")
+
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("cast"):
 		var cursor = get_global_mouse_position()
 		if global_position.distance_to(cursor) <= mouse_tollerance:
 			hardik_fishing.emit_signal("begin", item)
+			rod.can_cast = false
+
+
+func _on_lifetime_timeout() -> void:
+	queue_free()

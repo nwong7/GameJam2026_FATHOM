@@ -6,9 +6,10 @@ extends ColorRect
 @onready var target: FishingQTETarget = $"../Target"
 @onready var background: ColorRect = $"../Background"
 @onready var hardik_fishing: Node2D = $"../.."
-@onready var reeling_game: Node2D = $"../../../ReelingGame"
+@onready var reeling_game: ReelingGameMain = $"../../../ReelingGame"
 @onready var wait_timer: Timer = $"../../WaitTime"
 @onready var short_delay: Timer = $"../../ShortDelay"
+@onready var rod: Rod = $"../../../../Rod"
 
 # Initialize direction for moving bar
 var direction:int = 1
@@ -61,6 +62,8 @@ func determine_result() -> void:
 	else:
 		_play($"../../Audio/Fail")
 		was_cast_good = false
+		rod.can_cast = true
+		rod.line_2d.hide()
 		
 	wait_timer.start()
 	

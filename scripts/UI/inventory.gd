@@ -21,13 +21,7 @@ signal new_item_added(new_item: Item)
 signal item_removed(index_to_remove: int)
 
 func _ready() -> void:
-	icon.texture = null
-	title.text = ""
-	description.text = ""
-	size_label.text = ""
-	rarity.text = ""
-	flavors.text = ""
-	preferences.text = ""
+	reset()
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("eat") and visible:
@@ -42,6 +36,7 @@ func eat() -> void:
 		if item_array[index_to_eat].type == Item.ItemType.Fish:
 			player.emit_signal("mood_change", -item_array[index_to_eat].happiness)
 			_on_item_removed(index_to_eat)
+			reset()
 			_play($"Audio/Chomp")
 
 
@@ -86,19 +81,19 @@ func _on_item_list_item_selected(index: int) -> void:
 	
 	match selected_item.rarity:
 		Item.ItemRarity.Common:
-			rarity.text = "*"
+			rarity.text = "*··"
 		Item.ItemRarity.Rare:
-			rarity.text = "**"
+			rarity.text = "**·"
 		Item.ItemRarity.Epic:
 			rarity.text = "***"
 	
 	flavors.text = "Flavors:  "
 	for flavor in selected_item.tastes:
-		flavors.text += Item.FlavorTags.keys()[flavor]
+		flavors.text += Item.FlavorTags.keys()[flavor] + " "
 	
 	preferences.text = "Prefers:  "
 	for flavor in selected_item.preferences:
-		preferences.text += Item.FlavorTags.keys()[flavor]
+		preferences.text += Item.FlavorTags.keys()[flavor] + " "
 
 
 func _on_item_list_item_activated(index: int) -> void:
@@ -107,6 +102,15 @@ func _on_item_list_item_activated(index: int) -> void:
 	_play($"Audio/Equip")
 	visible = false
 
+func reset() -> void:
+	icon.texture = null
+	title.text = ""
+	description.text = ""
+	size_label.text = ""
+	rarity.text = ""
+	flavors.text = ""
+	preferences.text = ""
+	item_list.deselect_all()
 
 func _play(player:AudioStreamPlayer) -> void:
 	if !player.playing:
