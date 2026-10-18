@@ -31,7 +31,7 @@ func _on_timer_timeout() -> void:
 		%TextureProgressBar.value += 2
 		_play($Audio/ReelingIn)
 	else:
-		%TextureProgressBar.value -= 5
+		%TextureProgressBar.value -= 3
 		$Audio/ReelingIn.stop()
 	if %TextureProgressBar.value >= difficulty:
 		is_active = false
@@ -62,10 +62,10 @@ func _on_begin(item: Item) -> void:
 	item_trying_to_reel = item
 	
 	var bait = null
-	if inventory.equipped_index != -1:
+	if inventory.item_array.size() > 0 and inventory.equipped_index != -1:
 		bait = inventory.item_array[inventory.equipped_index]
 	
-	difficulty = CatchDiffCalc.new().get_catch_difficulty(item, bait)
+	difficulty = CatchDiffCalc.get_catch_difficulty(item, bait)
 	%TextureProgressBar.value = difficulty / 2
 	%TextureProgressBar.max_value = difficulty
 	icon.texture = item.icon

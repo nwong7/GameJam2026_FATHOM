@@ -4,10 +4,16 @@ extends Node2D
 @onready var inventory: Inventory = %Inventory
 @onready var music: AudioStreamPlayer = $Music
 @onready var player: Player = %Player
+@onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
 
+var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
+var casting_bound_top:float = 320
+var casting_bound_bottom:float = 615
+var casting_bound_left:float = 40
+var casting_bound_right:float = 1120
 
-var temp_icon:Texture2D = preload("res://assets/sprites/fish/ugly_fish_Chadlizabeth.png")
-var A := Item.new("Fredrick Fish", "A simple fish with a single eye", temp_icon, Item.ItemType.Fish, Item.ItemRarity.Common, 120, randi_range(1, 30), 10, [Item.FlavorTags.Salty], [Item.FlavorTags.Flaky])
+var _epic_rarity_chance: float = 10
+var _rare_rarity_chance: float = 30
 
 func _ready() -> void:
 	inventory.visible = false
@@ -18,7 +24,7 @@ func _process(delta:float) -> void:
 	#for testing
 	#adds a fish to inventory
 	if Input.is_action_just_pressed("ui_accept"):
-		inventory.emit_signal("new_item_added", A)
+		inventory.emit_signal("new_item_added", ItemDatabase.item_database[2])
 	
 	#right-click or press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
@@ -29,4 +35,60 @@ func _process(delta:float) -> void:
 			inventory.visible = false
 		else:
 			inventory.visible = true
+			inventory.reset()
 			
+	
+
+
+func generate() -> void:
+	
+	#create new ripple object
+	var sparkle_spawn_point: Vector2 = Vector2(randf_range(casting_bound_left, casting_bound_right), randf_range(casting_bound_top, casting_bound_bottom))
+	var sparkle := sparkle_scene.instantiate() as Node2D
+	
+	#determine if we can use creepy and normal or only normal items
+	var use_creepy = false
+	if player.mood >= 50:
+		if randi_range(0, 2) > 0:
+			use_creepy = true
+			
+		
+	#determine what rarity this item should be
+	var rarity_percent = randi_range(0, 100)
+	var database_selected:Array
+	
+	if rarity_percent >= 100 - _epic_rarity_chance:
+		if use_creepy:
+			database_selected = ItemDatabase.creepy_epic_item_database
+		else:
+			database_selected = ItemDatabase.normal_epic_item_database
+			
+	elif rarity_percent >= 100 - _epic_rarity_chance - _rare_rarity_chance:
+			if use_creepy:
+				database_selected = ItemDatabase.creepy_rare_item_database
+			else:
+				database_selected = ItemDatabase.normal_rare_item_database
+	else:
+			if use_creepy:
+				database_selected = ItemDatabase.creepy_common_item_database
+			else:
+				database_selected = ItemDatabase.normal_common_item_database
+
+	var picked = database_selected.pick_random()
+	print(picked, " ", picked.get_script() if picked else "null")
+	var copy = picked.duplicate()
+	print(copy.get_script())
+	print(copy is Item)
+
+	var new_item := database_selected.pick_random().duplicate() as Item
+	new_item.size = clampi(new_item.size + randi_range(-new_item.size * 2, new_item.size * 2), 1, 200)
+	sparkle.item = new_item
+	
+	get_tree().current_scene.add_child(sparkle)
+	sparkle.global_position = sparkle_spawn_point
+	print(sparkle.item.name)
+
+
+func _on_sparkle_spawn_timer_timeout() -> void:
+	generate()
+	sparkle_spawn_timer.wait_time = randf_range(1, 4)

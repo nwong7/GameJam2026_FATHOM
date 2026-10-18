@@ -15,7 +15,7 @@ var can_cast:bool = true
 
 var target: Vector2
 var direction:Vector2 = Vector2(1, 0)
-var movement_speed:float = 500
+var movement_speed:float = 800
 
 func _ready() -> void:
 	line_2d.add_point(line_2d.to_local(string_spawn_point.global_position))

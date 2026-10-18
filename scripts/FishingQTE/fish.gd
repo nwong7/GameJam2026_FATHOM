@@ -22,7 +22,9 @@ func _on_timer_timeout() -> void:
 	var bar_bottom = bar.position.y + bar_half_height
 
 	# Account for the fish's height
-	var fish_half_height = icon.texture.get_height() * scale.y / 2.0
+	var fish_half_height = 2
+	if icon.texture:
+		fish_half_height = icon.texture.get_height() * scale.y / 2.0
 
 	
 	var target_position = position

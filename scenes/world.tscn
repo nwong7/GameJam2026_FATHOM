@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://scripts/main.gd" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://scenes/player.tscn" id="2_k0juu"]
-[ext_resource type="PackedScene" uid="uid://ba6ubpiblmm01" path="res://scenes/sparkle.tscn" id="4_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://b6802bt1nn03" path="res://scenes/rod.tscn" id="4_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://scenes/UI/mood_bar.tscn" id="4_qfnet"]
 [ext_resource type="AudioStream" uid="uid://1s08gu0x8fyx" path="res://assets/audio/8bit/temp_track.mp3" id="5_71j4m"]
@@ -54,9 +53,6 @@ unique_name_in_owner = true
 position = Vector2(573, 187)
 scale = Vector2(0.99999994, 1)
 
-[node name="Sparkle" parent="." unique_id=4798281 instance=ExtResource("4_4mrxx")]
-position = Vector2(585, 481)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1756776729]
 
 [node name="HardikFishing" parent="CanvasLayer" unique_id=2089692518 instance=ExtResource("5_w7kh3")]
@@ -79,3 +75,9 @@ volume_db = -10.0
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="SparkleSpawnTimer" type="Timer" parent="." unique_id=675202982]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]

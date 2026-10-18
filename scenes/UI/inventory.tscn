@@ -67,11 +67,12 @@ offset_right = 1153.0
 offset_bottom = 649.0
 theme = ExtResource("2_egg3t")
 
-[node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=1992113407]
+[node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=854463321]
+custom_minimum_size = Vector2(400, 400)
 layout_mode = 2
-theme = ExtResource("2_egg3t")
 texture = ExtResource("4_kpdmy")
-stretch_mode = 3
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Title" type="Label" parent="InventoryRect/VBoxContainer" unique_id=178072569]
 layout_mode = 2

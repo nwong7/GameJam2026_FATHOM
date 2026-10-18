@@ -5,6 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://bnx8q3l5400yc" path="res://assets/sprites/sparkles/temp/pixil-frame-1.png" id="2_iextf"]
 [ext_resource type="Texture2D" uid="uid://o614chphjnfr" path="res://assets/sprites/sparkles/temp/pixil-frame-2.png" id="3_cyhng"]
 [ext_resource type="Texture2D" uid="uid://d2bh64lb7l3e2" path="res://assets/sprites/sparkles/temp/pixil-frame-3.png" id="4_2bblp"]
+[ext_resource type="Texture2D" uid="uid://b2kltqbgqcixw" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-0.png" id="6_e27qw"]
+[ext_resource type="Texture2D" uid="uid://bds8np2yxta00" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-1.png" id="7_hyxm5"]
+[ext_resource type="Texture2D" uid="uid://dgkxae0tulbrh" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-2.png" id="8_ekku6"]
+[ext_resource type="Texture2D" uid="uid://7jybe0qarlqs" path="res://assets/sprites/sparkles/temp_pink/pixil-frame-3.png" id="9_pn2ki"]
+[ext_resource type="Texture2D" uid="uid://dmqql442un7a7" path="res://assets/sprites/sparkles/temp_green/pixil-frame-0.png" id="10_wadg7"]
+[ext_resource type="Texture2D" uid="uid://d2iesh4dunfag" path="res://assets/sprites/sparkles/temp_green/pixil-frame-1.png" id="11_10svt"]
+[ext_resource type="Texture2D" uid="uid://dvwq0t3uw71e2" path="res://assets/sprites/sparkles/temp_green/pixil-frame-2.png" id="12_ex6ml"]
+[ext_resource type="Texture2D" uid="uid://c81wx2jaddqjn" path="res://assets/sprites/sparkles/temp_green/pixil-frame-3.png" id="13_q11mt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wv43"]
 atlas = ExtResource("1_c28pj")
@@ -20,6 +28,38 @@ region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qrxtj"]
 atlas = ExtResource("4_2bblp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4kr5"]
+atlas = ExtResource("6_e27qw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fudl5"]
+atlas = ExtResource("7_hyxm5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7ype"]
+atlas = ExtResource("8_ekku6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojbe5"]
+atlas = ExtResource("9_pn2ki")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr8cm"]
+atlas = ExtResource("10_wadg7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuxmd"]
+atlas = ExtResource("11_10svt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28gje"]
+atlas = ExtResource("12_ex6ml")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7a0c"]
+atlas = ExtResource("13_q11mt")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cquhs"]
@@ -38,7 +78,41 @@ animations = [{
 "texture": SubResource("AtlasTexture_qrxtj")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"common",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4kr5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fudl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7ype")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojbe5")
+}],
+"loop": 1,
+"name": &"epic",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wr8cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuxmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28gje")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7a0c")
+}],
+"loop": 1,
+"name": &"rare",
 "speed": 10.0
 }]
 
@@ -48,4 +122,12 @@ script = ExtResource("1_iextf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1726592353]
 sprite_frames = SubResource("SpriteFrames_cquhs")
-autoplay = "default"
+animation = &"epic"
+autoplay = "common"
+
+[node name="Lifetime" type="Timer" parent="." unique_id=1145266691]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
