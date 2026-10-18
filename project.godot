@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Fathom"
 run/main_scene="uid://b70psmjrxwfid"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="uid://bgpt6qc10sxpu"
 
 [audio]
@@ -22,10 +22,8 @@ buses/default_bus_layout="uid://dq8jstnytueef"
 [autoload]
 
 ItemDatabase="*uid://dmge53a642ui0"
-
-[autoload]
-
 SignalBus="*uid://daijt1ibworij"
+ScenePHoldManager="*res://scripts/NG-Scenes/ScenePHold_Manager.gd"
 
 [display]
 
