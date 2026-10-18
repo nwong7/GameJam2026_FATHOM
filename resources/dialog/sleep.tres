@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://djujr5uhgqew7"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://assets/sprites/UI/dialogue_box.png" id="1_21d7d"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="1_di1w2"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="2_21d7d"]
+
+[sub_resource type="Resource" id="Resource_fk7wk"]
+script = ExtResource("1_di1w2")
+text = "\"He said 'Catfish? That sounds like a purr-fect catch'\" "
+characters_per_second = 45.0
+use_shake = true
+shake_level = 15.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_67b4q"]
+script = ExtResource("1_di1w2")
+text = "the end is never the end is never the end is never the end is never the end is never the end is never the end is never the end is never the end is never the end is never the end is never the end is never"
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_cak2f"]
+script = ExtResource("1_di1w2")
+text = "\"All of this sleep-deprived coding has proven very, very interesting . . .\""
+characters_per_second = 9.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("2_21d7d")
+dialogue_id = &"\"sleep\""
+lines = Array[ExtResource("1_di1w2")]([SubResource("Resource_fk7wk"), SubResource("Resource_67b4q"), SubResource("Resource_cak2f")])
+border_texture = ExtResource("1_21d7d")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"

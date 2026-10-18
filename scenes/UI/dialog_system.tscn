@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://tdtaq6xpl8gf"]
+
+[ext_resource type="Script" uid="uid://b58uk3xttdie3" path="res://scripts/UI/dialog/dialog_system.gd" id="1_lax1a"]
+[ext_resource type="Script" uid="uid://cgxrg15t1388x" path="res://scripts/UI/dialog/dialog_border.gd" id="1_ljext"]
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://assets/sprites/UI/dialogue_box.png" id="1_wj1mg"]
+[ext_resource type="Texture2D" uid="uid://c8lxmudh0pki6" path="res://assets/sprites/UI/dialogue_back.png" id="2_c3s1x"]
+[ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://assets/fonts/dogicapixel.ttf" id="3_x35nv"]
+[ext_resource type="Texture2D" uid="uid://ylghuv4jyip1" path="res://assets/sprites/UI/dialogue_next_indicator.png" id="4_x35nv"]
+[ext_resource type="Script" uid="uid://c3p2beaew6tx6" path="res://scripts/UI/dialog/dialog_manager.gd" id="8_wul1y"]
+
+[sub_resource type="Animation" id="Animation_7go8u"]
+resource_name = "IDLE"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(905, 250), Vector2(905, 260)]
+}
+
+[sub_resource type="Animation" id="Animation_ljext"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(906.31946, 243.08568)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lax1a"]
+_data = {
+&"IDLE": SubResource("Animation_7go8u"),
+&"RESET": SubResource("Animation_ljext")
+}
+
+[sub_resource type="PackedScene" id="PackedScene_r17m6"]
+
+[node name="DialogSystem" type="Control" unique_id=1267979249]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99964756, 0.99964756)
+script = ExtResource("1_lax1a")
+
+[node name="DialogBorder" type="Control" parent="." unique_id=1917379653]
+layout_mode = 1
+anchor_left = 0.47900003
+anchor_top = 1.0
+anchor_right = 0.47900003
+anchor_bottom = 1.0
+offset_left = -505.7918
+offset_top = -377.9048
+offset_right = -465.7918
+offset_bottom = -337.9048
+grow_vertical = 0
+scale = Vector2(26.196396, 9.308349)
+script = ExtResource("1_ljext")
+metadata/_edit_group_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="DialogBorder" unique_id=62498176]
+layout_mode = 0
+offset_left = 0.04074049
+offset_top = 1.146553
+offset_right = 40.04074
+offset_bottom = 41.146553
+texture = ExtResource("1_wj1mg")
+expand_mode = 1
+
+[node name="DialogBox" type="Control" parent="." unique_id=1014890710]
+layout_mode = 1
+anchor_left = 0.47900003
+anchor_top = 1.0
+anchor_right = 0.47900003
+anchor_bottom = 1.0
+offset_left = -451.77277
+offset_top = -334.88965
+offset_right = 483.22723
+offset_bottom = -34.88965
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="DialogBox" unique_id=1378345949]
+layout_mode = 0
+offset_left = -0.33854336
+offset_right = 39.661457
+offset_bottom = 40.0
+texture = ExtResource("2_c3s1x")
+expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogBox" unique_id=1519029943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_separation = 15
+theme_override_fonts/normal_font = ExtResource("3_x35nv")
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+
+[node name="DialogueNextIndicator" type="Sprite2D" parent="DialogBox" unique_id=1244498364]
+position = Vector2(906.31946, 243.08568)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_x35nv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DialogBox/DialogueNextIndicator" unique_id=1122886172]
+libraries/ = SubResource("AnimationLibrary_lax1a")
+autoplay = &"IDLE"
+
+[node name="DialogManager" type="CanvasLayer" parent="." unique_id=828018440]
+script = ExtResource("8_wul1y")
+dialog_system_scene = SubResource("PackedScene_r17m6")
