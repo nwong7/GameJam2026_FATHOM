@@ -4,6 +4,7 @@ extends Node2D
 @onready var inventory: Inventory = %Inventory
 @onready var player: Player = %Player
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
+@onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
 @onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
@@ -21,12 +22,10 @@ var _rare_rarity_chance: float = 30
 
 var ending_triggered: bool = false
 var evidence_ending = false
-var evidence_num:float = 0
 
 func _ready() -> void:
 	inventory.visible = false
 	player.mood_change.connect(_on_player_mood_change)
-	MusicManager.play_music("sunlit")
 
 
 func _process(delta:float) -> void:
@@ -34,7 +33,7 @@ func _process(delta:float) -> void:
 	#adds a fish to inventory
 	if Input.is_action_just_pressed("ui_accept"):
 		player.emit_signal("mood_change", 10)
-		for item in ItemDatabase.normal_epic_item_database:
+		for item in ItemDatabase.evidence_item_database:
 			inventory.emit_signal("new_item_added", item)
 		
 
@@ -99,13 +98,12 @@ func generate_evidence() -> void:
 	#create new ripple object
 	var sparkle_spawn_point: Vector2 = Vector2(randf_range(casting_bound_left, casting_bound_right), randf_range(casting_bound_top, casting_bound_bottom))
 	var sparkle := sparkle_scene.instantiate() as Node2D
-	var new_item := ItemDatabase.evidence_item_database[evidence_num].duplicate() as Item
+	var new_item := ItemDatabase.evidence_item_database[inventory.num_evidence_collected].duplicate() as Item
 	sparkle.item = new_item
 	
 	get_tree().current_scene.add_child(sparkle)
 	sparkle.global_position = sparkle_spawn_point
 	
-	evidence_num += 1
 	
 
 func _on_sparkle_spawn_timer_timeout() -> void:
@@ -126,16 +124,17 @@ func _on_player_mood_change(_value: float) -> void:
 
 
 func _trigger_ending(scene_path: String) -> void:
+	print(scene_path)
 	if ending_triggered:
 		return
 	ending_triggered = true
 	sparkle_spawn_timer.stop()
+	evidence_spawn_timer.stop()
 	get_tree().change_scene_to_file(scene_path)
 
 
 func _on_evidence_spawn_timer_timeout() -> void:
-	if evidence_ending = true:
+	if evidence_ending == true:
 		_trigger_ending("res://scenes/ending_happy.tscn")
-		ending_triggered = true
-
-	generate_evidence()
+	else:
+		generate_evidence()

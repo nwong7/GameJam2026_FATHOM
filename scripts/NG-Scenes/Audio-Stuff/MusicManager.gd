@@ -5,13 +5,16 @@ var cur_scene
 var current_music 
 var music_positions = {}
 var music_scene = {
-	"temp": ["World", "IntroScene"],
+	"temp": ["IntroScene"],
+	"sunlit": ["World", "Ending Happy"],
+	"midnight": ["Ending Bad"],
+	"abyss": ["Ending Insane"]
 }
 var music = {
-	"temp": preload("uid://dsqtd743ywk8p"),
-	"sunlit": preload("uid://do3hga5owmxji"),
-	"midnight": preload("uid://dhrsiwxbkcha7"),
-	"abyss": preload("uid://bkvon5irckhe7")
+	"temp": preload("uid://c6o43xjakinar"),
+	"sunlit": preload("uid://bsxg5t1mmdctd"),
+	"midnight": preload("uid://cdq87gsm6sm5e"),
+	"abyss": preload("uid://ctb4idj72uyx8")
 }
 var chosen_music 
 var base_deb = -6

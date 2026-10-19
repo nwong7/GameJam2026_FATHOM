@@ -28,7 +28,7 @@ animations = [{
 "speed": 2.0
 }]
 
-[node name="Ending Insane" type="Control" unique_id=138092252]
+[node name="Ending Happy" type="Control" unique_id=138092252]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,4 +66,4 @@ offset_right = 643.0
 offset_bottom = 327.0
 theme_override_fonts/font = ExtResource("5_j3d6c")
 theme_override_font_sizes/font_size = 25
-text = "Good Ending?"
+text = "Best Ending"

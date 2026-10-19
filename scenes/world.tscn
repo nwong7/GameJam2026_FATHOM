@@ -90,20 +90,18 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=2052587089]
-offset_left = 938.0
-offset_top = 593.0
+offset_left = 872.0
+offset_top = 451.0
 offset_right = 1138.0
 offset_bottom = 642.0
 theme = ExtResource("10_w7kh3")
-text = "Press 'E' to Open Inventory"
+text = "Click to Cast
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer" unique_id=1712609485]
-offset_left = 936.0
-offset_top = 562.0
-offset_right = 1136.0
-offset_bottom = 592.0
-theme = ExtResource("10_w7kh3")
-text = "Click to Cast"
+Press 'E' to Open Inventory
+
+Double Click to Equip Bait
+
+Right Click to Eat"
 
 [node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
 unique_name_in_owner = true
@@ -114,7 +112,7 @@ wait_time = 5.0
 autostart = true
 
 [node name="EvidenceSpawnTimer" type="Timer" parent="." unique_id=113343709]
-wait_time = 5.0
+wait_time = 2.0
 autostart = true
 
 [connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]

@@ -20,6 +20,13 @@ const FESH = preload("uid://v00hsecdpruk")
 const URPLE = preload("uid://c3sdgv4xanyq6")
 const SORTA = preload("uid://bx35bpcvd4vlo")
 
+const GARBAGE = preload("uid://dq5wh0v6k3b40")
+const KNIFE = preload("uid://bp0adn3x0qmyo")
+const POSTER = preload("uid://bdkf0fgaypgo7")
+const CLOTHING_HANGER = preload("uid://iabtdhcug6yc")
+const CRACKED_VASE = preload("uid://pda3kpf7uqke")
+
+
 
 var normal_common_item_database: Array[Item] = [
 	Item.new(
@@ -259,7 +266,7 @@ var evidence_item_database: Array[Item] = [
 	Item.new(
 		"The Knife",
 		"A knife with a slightly rusted blade. I don’t immediately recognize it, but something about it feels familiar...",
-		TENTICLAUS,
+		KNIFE,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Common,
 		180,
@@ -269,40 +276,52 @@ var evidence_item_database: Array[Item] = [
 		[Item.FlavorTags.Meaty]
 	),
 	Item.new(
-		"Wanted Poster",
-		"A wanted poster of a vaguely recognizable face, possibly my own? Can’t remember why I’D be on the poster, though...",
-		TENTICLAUS,
+		"Clothing Hanger",
+		"A clothing hanger, not too sure what it’s doing all the way out here…",
+		CLOTHING_HANGER,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Common,
-		180,
-		20,
-		10.0,
+		200,
+		40,
+		30.0,
 		[Item.FlavorTags.Wicked],
-		[Item.FlavorTags.Metallic]
+		[Item.FlavorTags.Meaty]
 	),
 	Item.new(
-		"Sorta Aorta",
-		"It refuses to stop moving.  Even after death, it still pulses, beating in time with the heart of the beast that killed it.",
-		SORTA,
-		Item.ItemType.Fish,
+		"Cracked Vase",
+		"A cracked purple vase…or is it an urn?",
+		CRACKED_VASE,
+		Item.ItemType.Evidence,
+		Item.ItemRarity.Rare,
+		180,
+		30,
+		35.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Chewy]
+	),
+	Item.new(
+		"Wanted Poster",
+		"A wanted poster of a vaguely recognizable face, possibly my own? Can’t remember why I’D be on the poster, though...",
+		POSTER,
+		Item.ItemType.Evidence,
+		Item.ItemRarity.Rare,
+		200,
+		22,
+		40.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Familiar]
+	),
+	Item.new(
+		"Garbage Bag",
+		"A trash bag. Whatever it’s full of, it reeks!",
+		GARBAGE,
+		Item.ItemType.Evidence,
 		Item.ItemRarity.Epic,
 		150,
 		40,
-		8.0,
-		[Item.FlavorTags.Meaty],
-		[Item.FlavorTags.Metallic, Item.FlavorTags.Wicked]
-	),
-	Item.new(
-		"Sorta Aorta",
-		"It refuses to stop moving.  Even after death, it still pulses, beating in time with the heart of the beast that killed it.",
-		SORTA,
-		Item.ItemType.Fish,
-		Item.ItemRarity.Epic,
-		150,
-		40,
-		8.0,
-		[Item.FlavorTags.Meaty],
-		[Item.FlavorTags.Metallic, Item.FlavorTags.Wicked]
+		60.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Innocent]
 	),
 
 ]

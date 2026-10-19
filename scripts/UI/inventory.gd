@@ -12,10 +12,11 @@ extends Control
 
 @onready var player: Player = %Player
 @onready var item_selector: Control = $"../Item Selector/NinePatchRect/Icon"
-
+@onready var world: Main = $"../.."
 
 var item_array: Array = []
 var equipped_index: int = -1
+var num_evidence_collected: int = 0
 
 signal new_item_added(new_item: Item)
 signal item_removed(index_to_remove: int)
@@ -49,10 +50,14 @@ func _on_new_item_added(new_item: Item) -> void:
 	
 	#disable the tooltip on the new item
 	item_list.set_item_tooltip_enabled(new_index, false)
+	
+	if new_item.type == Item.ItemType.Evidence:
+		num_evidence_collected += 1
+		if num_evidence_collected == 5:
+			world.evidence_ending = true
 
 
 func _on_item_removed(index_to_remove: int) -> void:
-		print(index_to_remove)
 		item_array.remove_at(index_to_remove)
 		item_list.remove_item(index_to_remove)
 			
