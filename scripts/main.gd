@@ -9,8 +9,8 @@ extends Node2D
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
 var casting_bound_top:float = 320
-var casting_bound_bottom:float = 615
-var casting_bound_left:float = 40
+var casting_bound_bottom:float = 630
+var casting_bound_left:float = 70
 var casting_bound_right:float = 1120
 
 # Keep track of casts
@@ -29,14 +29,6 @@ func _ready() -> void:
 
 
 func _process(delta:float) -> void:
-	#for testing
-	#adds a fish to inventory
-	if Input.is_action_just_pressed("ui_accept"):
-		player.emit_signal("mood_change", 10)
-		for item in ItemDatabase.evidence_item_database:
-			inventory.emit_signal("new_item_added", item)
-		
-
 	
 	#press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
