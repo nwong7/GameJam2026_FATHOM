@@ -132,7 +132,6 @@ func _trigger_ending(scene_path: String) -> void:
 	evidence_spawn_timer.stop()
 	get_tree().change_scene_to_file(scene_path)
 
-
 func _on_evidence_spawn_timer_timeout() -> void:
 	if evidence_ending == true:
 		_trigger_ending("res://scenes/ending_happy.tscn")
