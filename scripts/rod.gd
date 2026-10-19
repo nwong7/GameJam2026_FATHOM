@@ -8,8 +8,8 @@ extends Node2D
 @onready var string_end_point: Node2D = $StringEndPoint
 
 var casting_bound_top:float = 320
-var casting_bound_bottom:float = 615
-var casting_bound_left:float = 40
+var casting_bound_bottom:float = 630
+var casting_bound_left:float = 70
 var casting_bound_right:float = 1120
 var can_cast:bool = true
 
@@ -37,8 +37,8 @@ func _process(delta: float) -> void:
 			_play($Audio/Splash)
 			get_tree().current_scene.count_cast()
 			
-	if string_end_point.global_position == target:
-		print("stop")
+	if string_end_point.global_position.distance_to(target) <= 5:
+		pass
 	else:
 			
 		var new_direction = (target - string_end_point.global_position).normalized()
