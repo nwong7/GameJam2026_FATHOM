@@ -21,18 +21,21 @@ var _epic_rarity_chance: float = 10
 var _rare_rarity_chance: float = 30
 
 var ending_triggered: bool = false
+# An ending requested mid-minigame waits here until fishing is IDLE
+var pending_ending: String = ""
 var evidence_ending = false
 
 func _ready() -> void:
 	inventory.visible = false
 	player.mood_change.connect(_on_player_mood_change)
-
+	SignalBus.set_fishing_state(SignalBus.FishingState.IDLE)
+	SignalBus.fishing_state_changed.connect(_on_fishing_state_changed)
 
 func _process(delta:float) -> void:
 	
 	#press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
-		if player.is_fishing:
+		if not SignalBus.is_fishing_idle():
 			return
 			
 		if inventory.visible:
@@ -117,6 +120,10 @@ func _on_player_mood_change(_value: float) -> void:
 
 func _trigger_ending(scene_path: String) -> void:
 	print(scene_path)
+	# Hold the ending until fishing is done
+	if not SignalBus.is_fishing_idle():
+		pending_ending = scene_path
+		return
 	if ending_triggered:
 		return
 	ending_triggered = true
@@ -129,3 +136,19 @@ func _on_evidence_spawn_timer_timeout() -> void:
 		_trigger_ending("res://scenes/ending_happy.tscn")
 	else:
 		generate_evidence()
+
+# Freeze the world while a fishing minigame is running
+func _on_fishing_state_changed(new_state: int) -> void:
+	var idle := new_state == SignalBus.FishingState.IDLE
+	sparkle_spawn_timer.paused = not idle
+	evidence_spawn_timer.paused = not idle
+	player.is_fishing = not idle
+
+	if not idle:
+		inventory.visible = false
+		return
+
+	if pending_ending != "":
+		var path := pending_ending
+		pending_ending = ""
+		_trigger_ending(path)
