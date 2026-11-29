@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://qn82awwpayol"]
+
+[ext_resource type="Script" uid="uid://b2eewnivbe050" path="res://endings/ending_bad.gd" id="1_u0bo1"]
+[ext_resource type="Resource" uid="uid://t3fu8s104svy" path="res://dialogue/resources/ending_insane.tres" id="2_u0bo1"]
+[ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://areas/sprites/background_beta.png" id="3_phy18"]
+[ext_resource type="PackedScene" uid="uid://dvic4vstwgw2" path="res://dialogue/dialog_manager.tscn" id="4_dbto2"]
+[ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://miscellaneous/fonts/dogicapixel.ttf" id="5_iy8r6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
+atlas = ExtResource("3_phy18")
+region = Rect2(0, 0, 3584, 3584)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71j4m"]
+atlas = ExtResource("3_phy18")
+region = Rect2(0, 3584, 3584, 3584)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3v48n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0juu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71j4m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[node name="Ending Insane" type="Control" unique_id=138092252]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u0bo1")
+ending_dialogue = ExtResource("2_u0bo1")
+next_scene_path = "uid://b6kjaldhr7sd"
+
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=482094217]
+position = Vector2(575.5, 460.00003)
+scale = Vector2(0.33175224, 0.28487724)
+sprite_frames = SubResource("SpriteFrames_3v48n")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DialogManager" parent="." unique_id=1631786219 instance=ExtResource("4_dbto2")]
+
+[node name="Fade" type="ColorRect" parent="." unique_id=793374549]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.003
+anchor_bottom = 1.0
+offset_right = -2.4560547
+offset_bottom = -2.0
+mouse_filter = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[node name="EndLabel" type="Label" parent="." unique_id=1137253869]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 304.0
+offset_right = 643.0
+offset_bottom = 327.0
+theme_override_fonts/font = ExtResource("5_iy8r6")
+theme_override_font_sizes/font_size = 25
+text = "Good Ending?"

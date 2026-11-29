@@ -27,23 +27,13 @@ buses/default_bus_layout="uid://dq8jstnytueef"
 
 ItemDatabase="*uid://dmge53a642ui0"
 SignalBus="*uid://daijt1ibworij"
-ScenePHoldManager="*res://scripts/NG-Scenes/ScenePHold_Manager.gd"
+ScenePHoldManager="*res://menus/scripts/ScenePHold_Manager.gd"
 CatchDifficulty="*uid://vknso0ak5mmt"
-MusicManager="*res://scripts/NG-Scenes/Audio-Stuff/MusicManager.gd"
+MusicManager="*res://menus/scripts/Audio-Stuff/MusicManager.gd"
 
 [display]
 
 window/stretch/mode="viewport"
-
-[file_customization]
-
-folder_colors={
-"res://assets/": "orange",
-"res://dialogue/": "purple",
-"res://resources/": "red",
-"res://scenes/": "green",
-"res://scripts/": "pink"
-}
 
 [input]
 

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://crkhfkb1ho8iu"]
+
+[ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_g7d6n"]
+[ext_resource type="Texture2D" uid="uid://bane1v7n1x2ce" path="res://player/sanity/rounded_banner.png" id="1_ps67j"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_mf8a4"]
+
+[node name="Mood Bar" type="Control" unique_id=1205025232]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=396191583]
+layout_mode = 0
+offset_left = 58.0
+offset_top = -59.0
+offset_right = 286.0
+offset_bottom = 150.0
+texture = ExtResource("1_ps67j")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="NinePatchRect" unique_id=793278413]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 68.0
+offset_right = 127.0
+offset_bottom = 114.0
+scale = Vector2(1.3978884, 1.5239928)
+theme = ExtResource("2_mf8a4")
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("1_g7d6n")
+tint_progress = Color(0.26666668, 0.26666668, 0.26666668, 0.39215687)
+
+[node name="Mood Title" type="Label" parent="NinePatchRect" unique_id=1456973598]
+layout_mode = 0
+offset_top = 132.0
+offset_right = 227.0
+offset_bottom = 177.0
+theme = ExtResource("2_mf8a4")
+theme_override_font_sizes/font_size = 24
+text = "Sunlit"
+horizontal_alignment = 1
+vertical_alignment = 1

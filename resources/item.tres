@@ -1,6 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://bn54p7xdhfmmt"]
-
-[ext_resource type="Script" uid="uid://15eo8qkdxy7f" path="res://scripts/item.gd" id="1_kw8mm"]
-
-[resource]
-script = ExtResource("1_kw8mm")
