@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://dbs1b2gs44kkj"]
+
+[ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://scripts/UI/inventory.gd" id="1_lvvmf"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_egg3t"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://assets/sprites/UI/frame.png" id="3_qjyq4"]
+[ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://assets/audio/8bit/beepbeep.mp3" id="4_krngk"]
+[ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://assets/sprites/oddities/ciggs.png" id="4_qjyq4"]
+[ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://assets/audio/8bit/crunch1.mp3" id="5_kpdmy"]
+
+[node name="Inventory" type="Control" unique_id=440037583]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lvvmf")
+
+[node name="InventoryRect" type="NinePatchRect" parent="." unique_id=1952705404]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+theme = ExtResource("2_egg3t")
+texture = ExtResource("3_qjyq4")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="ItemList" type="ItemList" parent="InventoryRect" unique_id=1409661123]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 543.0
+offset_bottom = 648.0
+theme = ExtResource("2_egg3t")
+allow_search = false
+max_columns = 4
+same_column_width = true
+icon_mode = 0
+fixed_icon_size = Vector2i(120, 120)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryRect" unique_id=1407499842]
+layout_mode = 0
+offset_left = 547.0
+offset_right = 1153.0
+offset_bottom = 649.0
+theme = ExtResource("2_egg3t")
+
+[node name="PanelContainer" type="PanelContainer" parent="InventoryRect/VBoxContainer" unique_id=1842439893]
+layout_mode = 2
+
+[node name="Size" type="Label" parent="InventoryRect/VBoxContainer/PanelContainer" unique_id=1024303630]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "40'"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Rarity" type="Label" parent="InventoryRect/VBoxContainer/PanelContainer" unique_id=1749116700]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "***"
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryRect/VBoxContainer" unique_id=854463321]
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(400, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("2_egg3t")
+texture = ExtResource("4_qjyq4")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="InventoryRect/VBoxContainer" unique_id=178072569]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 24
+text = "Test"
+horizontal_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="InventoryRect/VBoxContainer" unique_id=1263674404]
+layout_mode = 2
+text = "lorsem"
+fit_content = true
+
+[node name="Flavors" type="Label" parent="InventoryRect/VBoxContainer" unique_id=503578949]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 18
+text = "Flavors:"
+
+[node name="Preferences" type="Label" parent="InventoryRect/VBoxContainer" unique_id=2005209013]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 18
+text = "Preferences:"
+
+[node name="Audio" type="Node" parent="." unique_id=1424354302]
+
+[node name="Chomp" type="AudioStreamPlayer" parent="Audio" unique_id=419626118]
+stream = ExtResource("5_kpdmy")
+bus = &"SFX"
+
+[node name="Equip" type="AudioStreamPlayer" parent="Audio" unique_id=1585010533]
+stream = ExtResource("4_krngk")
+bus = &"SFX"
+
+[connection signal="item_removed" from="." to="." method="_on_item_removed"]
+[connection signal="new_item_added" from="." to="." method="_on_new_item_added"]
+[connection signal="item_activated" from="InventoryRect/ItemList" to="." method="_on_item_list_item_activated"]
+[connection signal="item_selected" from="InventoryRect/ItemList" to="." method="_on_item_list_item_selected"]

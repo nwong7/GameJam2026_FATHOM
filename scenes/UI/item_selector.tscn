@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dwwfcd2tekfod"]
+
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://assets/sprites/UI/frame.png" id="1_6vnsk"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://resources/main_theme.tres" id="2_xet8a"]
+
+[node name="Item Selector" type="Control" unique_id=1768466551]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1571287181]
+layout_mode = 0
+offset_left = 776.0
+offset_top = 41.0
+offset_right = 903.0
+offset_bottom = 168.0
+texture = ExtResource("1_6vnsk")
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=2090640577]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 132.0
+offset_right = 114.0
+offset_bottom = 157.0
+theme = ExtResource("2_xet8a")
+text = "Bait"
+
+[node name="Icon" type="TextureRect" parent="NinePatchRect" unique_id=377656338]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 23.0
+offset_right = 104.0
+offset_bottom = 103.0
+expand_mode = 1

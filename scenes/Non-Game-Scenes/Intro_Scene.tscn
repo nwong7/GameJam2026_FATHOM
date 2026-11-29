@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://b6kjaldhr7sd"]
+
+[ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://assets/sprites/background/background_beta.png" id="1_stapb"]
+[ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://assets/fonts/dogicapixelbold.ttf" id="2_ruji0"]
+[ext_resource type="Script" uid="uid://dn84ghty4oxr1" path="res://scripts/NG-Scenes/SceneChanger.gd" id="3_nglej"]
+[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://assets/NG-Scene/Rect_UI_BG.png" id="3_ruji0"]
+[ext_resource type="Script" uid="uid://cdlmf3wa08qoc" path="res://scripts/NG-Scenes/Scene_PHolder.gd" id="5_wxe1w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nglej"]
+atlas = ExtResource("1_stapb")
+region = Rect2(0, 0, 3584, 3584)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxe1w"]
+atlas = ExtResource("1_stapb")
+region = Rect2(0, 3584, 3584, 3584)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpw0q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nglej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxe1w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxe1w"]
+size = Vector2(2774, 756)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpw0q"]
+size = Vector2(2802, 745)
+
+[node name="IntroScene" type="Node2D" unique_id=1403633955]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1284881950]
+position = Vector2(-2.4997559, 0)
+scale = Vector2(1.7128907, 1)
+sprite_frames = SubResource("SpriteFrames_tpw0q")
+autoplay = "default"
+frame_progress = 0.6493414
+
+[node name="Label" type="Label" parent="." unique_id=289202658]
+offset_left = -1760.9999
+offset_top = -1491.0
+offset_right = -1638.9999
+offset_bottom = -1469.9333
+scale = Vector2(30, 30)
+theme_override_fonts/font = ExtResource("2_ruji0")
+theme_override_font_sizes/font_size = 20
+text = "FATHOM"
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1689061042]
+position = Vector2(0.00024414063, 0)
+script = ExtResource("3_nglej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1567989197]
+position = Vector2(6, -8)
+shape = SubResource("RectangleShape2D_wxe1w")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1904744674]
+position = Vector2(2.9999998, -5.9999995)
+scale = Vector2(7, 5)
+texture = ExtResource("3_ruji0")
+
+[node name="Label" type="Label" parent="Area2D" unique_id=489316966]
+offset_left = -685.0
+offset_top = -122.00001
+offset_right = -640.0
+offset_bottom = -114.00001
+scale = Vector2(30, 30)
+theme_override_fonts/font = ExtResource("2_ruji0")
+theme_override_font_sizes/font_size = 9
+text = "START"
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1563630267]
+position = Vector2(0.00024414063, 949)
+script = ExtResource("5_wxe1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1471486841]
+position = Vector2(9.999817, -7.5)
+shape = SubResource("RectangleShape2D_tpw0q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D2" unique_id=767733502]
+position = Vector2(2.9999998, -5.9999995)
+scale = Vector2(7, 5)
+texture = ExtResource("3_ruji0")
+
+[node name="Label" type="Label" parent="Area2D2" unique_id=2079551729]
+offset_left = -1048.0
+offset_top = -115.00001
+offset_right = -978.0
+offset_bottom = -107.00001
+scale = Vector2(30, 30)
+theme_override_fonts/font = ExtResource("2_ruji0")
+theme_override_font_sizes/font_size = 9
+text = "SETTINGS"
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1561379054]
+position = Vector2(0.00024414063, 0)
+zoom = Vector2(0.2, 0.2)
+
+[connection signal="mouse_entered" from="Area2D" to="Area2D" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="Area2D" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Area2D2" to="Area2D2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D2" to="Area2D2" method="_on_mouse_exited"]
