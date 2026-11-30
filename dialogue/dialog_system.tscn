@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://cgxrg15t1388x" path="res://dialogue/scripts/dialog_border.gd" id="1_ljext"]
 [ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_wj1mg"]
 [ext_resource type="Texture2D" uid="uid://c8lxmudh0pki6" path="res://dialogue/sprites/dialogue_back.png" id="2_c3s1x"]
-[ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://miscellaneous/fonts/dogicapixel.ttf" id="3_x35nv"]
 [ext_resource type="Texture2D" uid="uid://ylghuv4jyip1" path="res://dialogue/sprites/dialogue_next_indicator.png" id="4_x35nv"]
+[ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="5_owuuk"]
 [ext_resource type="Script" uid="uid://c3p2beaew6tx6" path="res://dialogue/scripts/dialog_manager.gd" id="8_wul1y"]
 
 [sub_resource type="Animation" id="Animation_7go8u"]
@@ -110,7 +110,7 @@ offset_top = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_separation = 15
-theme_override_fonts/normal_font = ExtResource("3_x35nv")
+theme_override_fonts/normal_font = ExtResource("5_owuuk")
 theme_override_font_sizes/normal_font_size = 45
 bbcode_enabled = true
 

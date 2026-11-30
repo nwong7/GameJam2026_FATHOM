@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://v3017hi1l8hy"]
 
+[ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="1_k4m28"]
+
 [sub_resource type="Theme" id="Theme_puols"]
+Button/fonts/font = ExtResource("1_k4m28")
 
 [node name="ClueTile" type="Button" unique_id=151275967]
 theme = SubResource("Theme_puols")
-text = "Hello"
+text = "Clue"
+autowrap_trim_flags = 192
