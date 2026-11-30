@@ -46,7 +46,8 @@ func _on_timer_timeout() -> void:
 		
 		rod.can_cast = true
 		rod.line_2d.hide()
-		
+		SignalBus.set_fishing_state(SignalBus.FishingState.IDLE)
+		return
 		
 	if %TextureProgressBar.value <= 0:
 		is_active = false
@@ -54,9 +55,11 @@ func _on_timer_timeout() -> void:
 		_play($Audio/BooHoo)
 		rod.can_cast = true
 		rod.line_2d.hide()
+		SignalBus.set_fishing_state(SignalBus.FishingState.IDLE)
 
 
 func _on_begin(item: Item) -> void:
+	SignalBus.set_fishing_state(SignalBus.FishingState.REELING)
 	visible = true
 	is_active = true
 	item_trying_to_reel = item
