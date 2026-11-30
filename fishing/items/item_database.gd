@@ -1,3 +1,4 @@
+class_name FishingItemDatabase
 extends Node
 
 const APPLE = preload("uid://cggp7ktd03k7j")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://v3017hi1l8hy"]
+
+[sub_resource type="Theme" id="Theme_puols"]
+
+[node name="ClueTile" type="Button" unique_id=151275967]
+theme = SubResource("Theme_puols")
+text = "Hello"

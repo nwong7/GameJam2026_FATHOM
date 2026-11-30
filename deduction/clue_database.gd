@@ -1,0 +1,21 @@
+class_name ClueDatabase
+extends Node
+
+var puzzle_1_database: Array[Clue] = [
+	Clue.new(
+		"Shawn",
+		Clue.ClueType.Name
+	),
+	Clue.new(
+		"Morrow",
+		Clue.ClueType.Name
+	),
+	Clue.new(
+		"Lethe",
+		Clue.ClueType.Basic
+	),
+	Clue.new(
+		"Beach",
+		Clue.ClueType.Basic
+	),
+]
