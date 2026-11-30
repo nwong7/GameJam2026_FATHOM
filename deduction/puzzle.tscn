@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dd3er4qxb03br"]
+
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="1_72duw"]
+[ext_resource type="Script" uid="uid://cj6866vumrgyq" path="res://deduction/puzzle.gd" id="1_njhmq"]
+[ext_resource type="Script" uid="uid://by03oi54nvmac" path="res://deduction/clue_text_effect.gd" id="2_isp3e"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_72duw"]
+script = ExtResource("2_isp3e")
+metadata/_custom_type_script = "uid://by03oi54nvmac"
+
+[node name="Puzzle" type="Control" unique_id=93294506]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_njhmq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=340216962]
+layout_mode = 0
+offset_right = 409.0
+offset_bottom = 208.0
+theme = ExtResource("1_72duw")
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[clue word=\"shawn\"]Shawn[/clue] [wave]Morrow[/wave] went to [wave]Lethe[/wave] [wave]Beach[/wave] and was never heard from again."
+custom_effects = [SubResource("RichTextEffect_72duw")]

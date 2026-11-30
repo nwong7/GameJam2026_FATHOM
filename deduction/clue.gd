@@ -7,9 +7,9 @@ enum ClueType {
 	Action,
 }
 
-@export var words: String
+@export var word: String
 @export var type: ClueType
 
-func _init(p_words:String = "", p_type:ClueType = ClueType.Basic) -> void:
-	words = p_words
+func _init(p_word:String = "", p_type:ClueType = ClueType.Basic) -> void:
+	word = p_word
 	type = p_type
