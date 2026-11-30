@@ -62,8 +62,6 @@ func determine_result() -> void:
 	else:
 		_play($"../../Audio/Fail")
 		was_cast_good = false
-		rod.can_cast = true
-		rod.line_2d.hide()
 		
 	wait_timer.start()
 	
@@ -74,6 +72,9 @@ func _play(player:AudioStreamPlayer) -> void:
 
 
 func _on_begin(item:Item) -> void:
+	FishingManager.set_state(FishingManager.State.QTE)
+	was_cast_good = false  # don't reuse the previous attempt's result
+	can_click = false
 	target.fish_item_catch_size = clamp(item.size, 10, 40)
 	if item.rarity == Item.ItemRarity.Common:
 		target.fish_item_catch_size += 7
@@ -87,14 +88,15 @@ func _on_begin(item:Item) -> void:
 	stop = false
 	short_delay.start()
 	
-
-
 func _on_wait_time_timeout() -> void:
-	if was_cast_good:
-		reeling_game.emit_signal("begin", item_trying_to_catch)
 	hardik_fishing.visible = false
 	can_click = false
-
-
+	if was_cast_good:
+		reeling_game.emit_signal("begin", item_trying_to_catch)
+	else:
+		rod.can_cast = true
+		rod.line_2d.hide()
+		FishingManager.set_state(FishingManager.State.IDLE)
+		
 func _on_short_delay_timeout() -> void:
 	can_click = true
