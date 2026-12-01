@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://player/inventory/audio/beepbeep.mp3" id="4_krngk"]
 [ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://fishing/items/oddities/ciggs.png" id="4_qjyq4"]
 [ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://player/inventory/audio/crunch1.mp3" id="5_kpdmy"]
+[ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://miscellaneous/fonts/dogicapixelbold.ttf" id="6_sellf"]
 
 [node name="Inventory" type="Control" unique_id=440037583]
 layout_mode = 3
@@ -90,11 +91,24 @@ theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
 text = "Flavors:"
 
-[node name="Preferences" type="Label" parent="InventoryRect/VBoxContainer" unique_id=2005209013]
+[node name="PreferencesRow" type="HBoxContainer" parent="InventoryRect/VBoxContainer"]
 layout_mode = 2
+
+[node name="Preferences" type="Label" parent="InventoryRect/VBoxContainer/PreferencesRow" unique_id=2005209013]
+layout_mode = 2
+size_flags_horizontal = 3
 theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
 text = "Preferences:"
+
+[node name="SellButton" type="Button" parent="InventoryRect/VBoxContainer/PreferencesRow" unique_id=1434552096]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("6_sellf")
+theme_override_font_sizes/font_size = 18
+text = "Sell"
 
 [node name="Audio" type="Node" parent="." unique_id=1424354302]
 
@@ -110,3 +124,4 @@ bus = &"SFX"
 [connection signal="new_item_added" from="." to="." method="_on_new_item_added"]
 [connection signal="item_activated" from="InventoryRect/ItemList" to="." method="_on_item_list_item_activated"]
 [connection signal="item_selected" from="InventoryRect/ItemList" to="." method="_on_item_list_item_selected"]
+[connection signal="pressed" from="InventoryRect/VBoxContainer/PreferencesRow/SellButton" to="." method="_on_sell_button_pressed"]

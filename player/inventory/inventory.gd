@@ -8,7 +8,7 @@ extends Control
 @onready var size_label: Label = $InventoryRect/VBoxContainer/PanelContainer/Size
 @onready var rarity: Label = $InventoryRect/VBoxContainer/PanelContainer/Rarity
 @onready var flavors: Label = $InventoryRect/VBoxContainer/Flavors
-@onready var preferences: Label = $InventoryRect/VBoxContainer/Preferences
+@onready var preferences: Label = $InventoryRect/VBoxContainer/PreferencesRow/Preferences
 
 @onready var player: Player = %Player
 @onready var item_selector: Control = $"../Item Selector/NinePatchRect/Icon"
@@ -118,3 +118,19 @@ func reset() -> void:
 func _play(player:AudioStreamPlayer) -> void:
 	if !player.playing:
 		player.play()
+
+
+func _on_sell_button_pressed() -> void:
+	var selected := item_list.get_selected_items()
+	if selected.is_empty():
+		return
+	
+	var index: int = selected[0]
+	var item: Item = item_array[index]
+	
+	if item.type == Item.ItemType.Evidence:
+		return
+		
+	player.add_coins(item.get_sell_price())
+	_on_item_removed(index)
+	reset()
