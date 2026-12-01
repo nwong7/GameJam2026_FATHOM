@@ -3,12 +3,15 @@ extends Node2D
 
 @export var clue:Clue
 
+
 var draggable: bool = false
 var initial_pos: Vector2
 var offset: Vector2
 
 var mouse_on: bool = false
 var current_slot = null
+
+var grid: GridContainer
 
 @onready var sprite = $Sprite2D
 @onready var label: Label = $Label

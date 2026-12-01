@@ -5,29 +5,42 @@
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="2_wtbgn"]
 [ext_resource type="PackedScene" uid="uid://dd3er4qxb03br" path="res://deduction/puzzles/puzzle1.tscn" id="3_wtbgn"]
 [ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menus/sprites/Square_UI_BG.png" id="4_743lo"]
-[ext_resource type="PackedScene" uid="uid://6nfh3kyha8ct" path="res://deduction/clue_tile.tscn" id="5_1lpdb"]
+[ext_resource type="PackedScene" uid="uid://cjx1l2rg40nxv" path="res://deduction/tile.tscn" id="5_d2dar"]
+[ext_resource type="Script" uid="uid://iy85ks64frfs" path="res://deduction/tile_grid.gd" id="6_0ximp"]
 [ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clue.gd" id="7_yryph"]
 
-[sub_resource type="Resource" id="Resource_8hurr"]
+[sub_resource type="Resource" id="Resource_6ubs7"]
 script = ExtResource("7_yryph")
 word = "shawn"
 type = 1
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
-[sub_resource type="Resource" id="Resource_0wo5a"]
+[sub_resource type="Resource" id="Resource_wsrb1"]
 script = ExtResource("7_yryph")
 word = "morrow"
 type = 1
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
-[sub_resource type="Resource" id="Resource_yryph"]
+[sub_resource type="Resource" id="Resource_fl86w"]
 script = ExtResource("7_yryph")
-word = "Lethe"
+word = "lethe"
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
-[sub_resource type="Resource" id="Resource_0ximp"]
+[sub_resource type="Resource" id="Resource_5yrev"]
 script = ExtResource("7_yryph")
-word = "Beach"
+word = "beach"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_r2vu1"]
+script = ExtResource("7_yryph")
+word = "help"
+type = 2
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_ymor0"]
+script = ExtResource("7_yryph")
+word = "harm"
+type = 2
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
 [node name="DetectiveWindow" type="Control" unique_id=1429540945]
@@ -65,19 +78,6 @@ offset_left = 10.0
 offset_right = 448.0
 offset_bottom = 602.0
 
-[node name="ItemList" type="ItemList" parent="DetectiveRect" unique_id=149941721]
-layout_mode = 0
-offset_left = 523.0
-offset_top = 439.0
-offset_right = 1147.0
-offset_bottom = 644.0
-theme = ExtResource("1_ct03k")
-allow_search = false
-max_columns = 4
-same_column_width = true
-icon_mode = 0
-fixed_icon_size = Vector2i(120, 120)
-
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2057167885]
 layout_mode = 0
 offset_left = 523.0
@@ -86,18 +86,69 @@ offset_right = 1149.0
 offset_bottom = 438.0
 texture = ExtResource("4_743lo")
 
-[node name="Node2D" parent="." unique_id=50497506 instance=ExtResource("5_1lpdb")]
-position = Vector2(644, 506)
-clue = SubResource("Resource_8hurr")
+[node name="SlottedTileContainer" type="Container" parent="." unique_id=801370973]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 488.0
+offset_right = 583.0
+offset_bottom = 488.0
 
-[node name="ClueTile" parent="." unique_id=1422276135 instance=ExtResource("5_1lpdb")]
-position = Vector2(820, 508)
-clue = SubResource("Resource_0wo5a")
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1215578007]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 443.0
+offset_right = 1110.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_constants/h_separation = 135
+theme_override_constants/v_separation = 45
+columns = 8
+script = ExtResource("6_0ximp")
 
-[node name="ClueTile2" parent="." unique_id=612889053 instance=ExtResource("5_1lpdb")]
-position = Vector2(1010, 507)
-clue = SubResource("Resource_yryph")
+[node name="Tile" parent="GridContainer" unique_id=666146892 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_6ubs7")
 
-[node name="ClueTile3" parent="." unique_id=469997138 instance=ExtResource("5_1lpdb")]
-position = Vector2(665, 574)
-clue = SubResource("Resource_0ximp")
+[node name="Tile2" parent="GridContainer" unique_id=202409500 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_wsrb1")
+
+[node name="Tile3" parent="GridContainer" unique_id=286387595 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_fl86w")
+
+[node name="Tile4" parent="GridContainer" unique_id=2140073140 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_5yrev")
+
+[node name="Tile5" parent="GridContainer" unique_id=1113317 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_r2vu1")
+
+[node name="Tile6" parent="GridContainer" unique_id=450026051 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_ymor0")
+
+[node name="Tile7" parent="GridContainer" unique_id=665146055 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_6ubs7")
+
+[node name="Tile8" parent="GridContainer" unique_id=1157635482 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_wsrb1")
+
+[node name="Tile9" parent="GridContainer" unique_id=483377536 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_fl86w")
+
+[node name="Tile10" parent="GridContainer" unique_id=1178398607 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_5yrev")
+
+[node name="Tile11" parent="GridContainer" unique_id=1942825777 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_r2vu1")
+
+[node name="Tile12" parent="GridContainer" unique_id=2101314953 instance=ExtResource("5_d2dar")]
+layout_mode = 2
+clue = SubResource("Resource_ymor0")

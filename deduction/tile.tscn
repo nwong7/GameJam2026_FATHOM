@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cjx1l2rg40nxv"]
+
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="1_7fl01"]
+[ext_resource type="Script" uid="uid://bgq8wqr2hyga5" path="res://deduction/tile.gd" id="1_cvxai"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_cvxai"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xe1yl"]
+size = Vector2(17.35579, 18.089392)
+
+[node name="Tile" type="Control" unique_id=666146892]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cvxai")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1188254467]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 30.0
+texture = ExtResource("1_7fl01")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1094955776]
+layout_mode = 0
+offset_right = 122.0
+offset_bottom = 25.0
+theme = ExtResource("2_cvxai")
+theme_override_font_sizes/font_size = 20
+text = "123456"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=68237850]
+scale = Vector2(6.9141192, -1.6584306)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=846241745]
+position = Vector2(8.677895, -9.044696)
+shape = SubResource("RectangleShape2D_xe1yl")
