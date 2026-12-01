@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dmv1qflwxh4xn"]
+
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="1_ct03k"]
+[ext_resource type="Script" uid="uid://dgwwvnjq6wiku" path="res://deduction/detective_window.gd" id="1_d2dar"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="2_wtbgn"]
+[ext_resource type="PackedScene" uid="uid://dd3er4qxb03br" path="res://deduction/puzzles/puzzle1.tscn" id="3_wtbgn"]
+[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menus/sprites/Square_UI_BG.png" id="4_743lo"]
+[ext_resource type="PackedScene" uid="uid://6nfh3kyha8ct" path="res://deduction/clue_tile.tscn" id="5_1lpdb"]
+[ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clue.gd" id="7_yryph"]
+
+[sub_resource type="Resource" id="Resource_8hurr"]
+script = ExtResource("7_yryph")
+word = "shawn"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[node name="DetectiveWindow" type="Control" unique_id=1429540945]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_d2dar")
+
+[node name="DetectiveRect" type="NinePatchRect" parent="." unique_id=1109823959]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+theme = ExtResource("1_ct03k")
+texture = ExtResource("2_wtbgn")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="Control" type="Control" parent="DetectiveRect" unique_id=1095115004]
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_filter = 2
+
+[node name="Puzzle" parent="DetectiveRect/Control" unique_id=93294506 instance=ExtResource("3_wtbgn")]
+layout_mode = 1
+offset_right = 438.0
+offset_bottom = 602.0
+
+[node name="ItemList" type="ItemList" parent="DetectiveRect" unique_id=149941721]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 439.0
+offset_right = 1147.0
+offset_bottom = 644.0
+theme = ExtResource("1_ct03k")
+allow_search = false
+max_columns = 4
+same_column_width = true
+icon_mode = 0
+fixed_icon_size = Vector2i(120, 120)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2057167885]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 14.0
+offset_right = 1149.0
+offset_bottom = 438.0
+texture = ExtResource("4_743lo")
+
+[node name="Node2D" parent="." unique_id=50497506 instance=ExtResource("5_1lpdb")]
+position = Vector2(644, 506)
+clue = SubResource("Resource_8hurr")

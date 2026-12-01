@@ -2,6 +2,7 @@ class_name Main
 extends Node2D
 
 @onready var inventory: Inventory = %Inventory
+@onready var detective_window: DetectiveWindow = %DetectiveWindow
 @onready var player: Player = %Player
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
 @onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
@@ -40,6 +41,15 @@ func _process(delta:float) -> void:
 		else:
 			inventory.visible = true
 			inventory.reset()
+			
+	if Input.is_action_just_pressed("open_detective_window"):
+		if player.is_fishing:
+			return
+			
+		if detective_window.visible:
+			detective_window.visible = false
+		else:
+			detective_window.visible = true
 			
 	
 
