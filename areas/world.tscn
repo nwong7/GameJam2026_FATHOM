@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
 [ext_resource type="Texture2D" uid="uid://c156jl5grv4rn" path="res://areas/sprites/bg_stars.png" id="18_xgqkh"]
+[ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -175,6 +176,8 @@ texture = ExtResource("17_ctatt")
 offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("18_xgqkh")
+
+[node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
 
 [connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]
 [connection signal="timeout" from="EvidenceSpawnTimer" to="." method="_on_evidence_spawn_timer_timeout"]
