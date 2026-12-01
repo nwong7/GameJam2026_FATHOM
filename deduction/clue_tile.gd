@@ -45,10 +45,10 @@ func _process(delta: float) -> void:
 			ClueDatabase.is_dragging = false
 			
 			var tween = get_tree().create_tween()
-			if ClueDatabase.selected_slot != null:
+			if ClueDatabase.selected_slot != null and ClueDatabase.selected_slot.desired_clue.type == clue.type:
 				tween.tween_property(self, "position", ClueDatabase.selected_slot.position, 0.2).set_ease(Tween.EASE_OUT)
+				ClueDatabase.selected_slot.set_clue(clue)
 			else:
-				
 				tween.tween_property(self, "global_position", initial_pos, 0.2).set_ease(Tween.EASE_OUT)
 
 func is_mouse_over_sprite(sprite):
@@ -58,13 +58,11 @@ func is_mouse_over_sprite(sprite):
 	return sprite_rect.has_point(mouse_pos)
 
 func _on_mouse_entered() -> void:
-	print("entered")
 	if not ClueDatabase.is_dragging:
 		draggable = true
 		scale = Vector2(1.05, 1.05)
 	
 func _on_mouse_exited() -> void:
-	print("exited")
 	if not ClueDatabase.is_dragging:
 		draggable = false
 		scale = Vector2(1, 1)
