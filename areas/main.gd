@@ -6,6 +6,7 @@ extends Node2D
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
 @onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
 @onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
+@onready var coin_label: Label = %CoinLabel
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
 var casting_bound_top:float = 320
@@ -29,6 +30,8 @@ func _ready() -> void:
 	player.mood_change.connect(_on_player_mood_change)
 	FishingManager.set_state(FishingManager.State.IDLE)
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
+	player.coins_change.connect(_on_player_coins_change)
+	_on_player_coins_change(player.coins)
 
 
 func _process(delta:float) -> void:
@@ -116,6 +119,8 @@ func _on_player_mood_change(_value: float) -> void:
 	if player.mood >= 100:
 		_trigger_ending("res://endings/ending_insane.tscn")
 
+func _on_player_coins_change(value: int) -> void:
+	coin_label.text = "Coins\n{0}".format([value])
 
 func _trigger_ending(scene_path: String) -> void:
 	print(scene_path)
