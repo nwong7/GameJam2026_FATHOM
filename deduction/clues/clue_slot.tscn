@@ -1,21 +1,24 @@
 [gd_scene format=3 uid="uid://5l67l375e2hn"]
 
-[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="1_2vqab"]
-[ext_resource type="Script" uid="uid://c5hvgprsjaa2e" path="res://deduction/clues/clue_slot.gd" id="1_elt41"]
+[ext_resource type="Script" uid="uid://c5hvgprsjaa2e" path="res://deduction/clues/clue_slot.gd" id="1_1lle3"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="2_t0y1f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rsqv4"]
-size = Vector2(124.07407, 58.333332)
+size = Vector2(123.06966, 62.5)
 
 [node name="Platform" type="Node2D" unique_id=707376377]
-script = ExtResource("1_elt41")
+script = ExtResource("1_1lle3")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1169206710]
-scale = Vector2(4.175002, 0.84424996)
-texture = ExtResource("1_2vqab")
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1509801808]
+offset_right = 120.0
+offset_bottom = 30.0
+texture = ExtResource("2_t0y1f")
+expand_mode = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=770978521]
-scale = Vector2(1.08, 0.48000002)
+position = Vector2(59.999996, 15)
+scale = Vector2(0.97652674, 0.48000002)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1779650161]
-position = Vector2(-1.7660635e-06, 9.934107e-07)
+position = Vector2(4.887581e-06, -3.5762787e-07)
 shape = SubResource("RectangleShape2D_rsqv4")

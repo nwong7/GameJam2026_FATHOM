@@ -5,12 +5,12 @@ extends Node2D
 var mouse_on: bool = false
 var contained_clue: Clue = null
 var desired_clue: Clue
-@onready var sprite = $Sprite2D
+@onready var sprite = $TextureRect
 
 
 
 func _process(_delta):
-	if is_mouse_over_sprite(sprite):
+	if is_mouse_over_sprite():
 		_on_mouse_entered()
 		mouse_on = true
 	else:
@@ -19,11 +19,8 @@ func _process(_delta):
 			mouse_on = false
 
 
-func is_mouse_over_sprite(sprite):
-	var mouse_pos = get_global_mouse_position()
-	var size = sprite.texture.get_size() * sprite.scale
-	var sprite_rect = Rect2(sprite.global_position - size / 2, size)
-	return sprite_rect.has_point(mouse_pos)
+func is_mouse_over_sprite() -> bool:
+	return Rect2(Vector2.ZERO, sprite.size).has_point(sprite.get_local_mouse_position())
 
 func _on_mouse_entered() -> void:
 	ClueDatabase.selected_slot = self

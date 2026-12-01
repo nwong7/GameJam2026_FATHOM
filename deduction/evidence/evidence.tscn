@@ -8,3 +8,5 @@ offset_right = 8.0
 offset_bottom = 8.0
 theme = ExtResource("1_j1b5s")
 icon = ExtResource("1_u8pp2")
+icon_alignment = 1
+expand_icon = true

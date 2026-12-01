@@ -27,4 +27,5 @@ func check_solved() -> bool:
 	return true
 
 
-func add_evidence()
+func add_evidence() -> void:
+	pass
