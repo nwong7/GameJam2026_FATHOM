@@ -18,5 +18,10 @@ func check_solved() -> bool:
 			if not child.contained_clue:
 				return false
 			else:
-				child.desired_clue.word = child.contained_clue.word
+				print(child.desired_clue.word.to_lower())
+				print(child.contained_clue.word.to_lower())
+				if child.desired_clue.word.to_lower() != child.contained_clue.word.to_lower():
+					return false
+					
+	print("TA DA!!!")
 	return true

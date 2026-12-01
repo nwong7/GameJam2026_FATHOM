@@ -128,6 +128,7 @@ visible = false
 
 [node name="DetectiveWindow" parent="CanvasLayer" unique_id=1429540945 instance=ExtResource("11_dn48c")]
 unique_name_in_owner = true
+visible = false
 mouse_filter = 0
 
 [node name="SparkleSpawnTimer" type="Timer" parent="." unique_id=604227280]

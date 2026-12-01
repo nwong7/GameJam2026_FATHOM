@@ -25,23 +25,18 @@ func is_mouse_over_sprite(sprite):
 	var sprite_rect = Rect2(sprite.global_position - size / 2, size)
 	return sprite_rect.has_point(mouse_pos)
 
-
 func _on_mouse_entered() -> void:
 	ClueDatabase.selected_slot = self
-
 
 func _on_mouse_exited() -> void:
 	ClueDatabase.selected_slot = null
 
-
 func set_color() -> void:
-	if desired_clue.type == Clue.ClueType.Name:
-		sprite.modulate = Color(0.827, 0.439, 0.0, 1.0)
-	elif desired_clue.type == Clue.ClueType.Action:
-		sprite.modulate = Color(0.0, 0.439, 0.0, 1.0)
-	elif desired_clue.type == Clue.ClueType.Basic:
-		sprite.modulate = Color(0.0, 0.439, 0.816, 1.0)
+	sprite.modulate = ClueDatabase.get_color(desired_clue.type)
 
 func set_clue(new_clue: Clue) -> void:
 	contained_clue = new_clue
 	get_parent().check_solved()
+	
+func clear_clue() -> void:
+	contained_clue = null

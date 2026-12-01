@@ -14,6 +14,22 @@ word = "shawn"
 type = 1
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
+[sub_resource type="Resource" id="Resource_0wo5a"]
+script = ExtResource("7_yryph")
+word = "morrow"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_yryph"]
+script = ExtResource("7_yryph")
+word = "Lethe"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_0ximp"]
+script = ExtResource("7_yryph")
+word = "Beach"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
 [node name="DetectiveWindow" type="Control" unique_id=1429540945]
 layout_mode = 3
 anchors_preset = 15
@@ -45,7 +61,8 @@ mouse_filter = 2
 
 [node name="Puzzle" parent="DetectiveRect/Control" unique_id=93294506 instance=ExtResource("3_wtbgn")]
 layout_mode = 1
-offset_right = 438.0
+offset_left = 10.0
+offset_right = 448.0
 offset_bottom = 602.0
 
 [node name="ItemList" type="ItemList" parent="DetectiveRect" unique_id=149941721]
@@ -72,3 +89,15 @@ texture = ExtResource("4_743lo")
 [node name="Node2D" parent="." unique_id=50497506 instance=ExtResource("5_1lpdb")]
 position = Vector2(644, 506)
 clue = SubResource("Resource_8hurr")
+
+[node name="ClueTile" parent="." unique_id=1422276135 instance=ExtResource("5_1lpdb")]
+position = Vector2(820, 508)
+clue = SubResource("Resource_0wo5a")
+
+[node name="ClueTile2" parent="." unique_id=612889053 instance=ExtResource("5_1lpdb")]
+position = Vector2(1010, 507)
+clue = SubResource("Resource_yryph")
+
+[node name="ClueTile3" parent="." unique_id=469997138 instance=ExtResource("5_1lpdb")]
+position = Vector2(665, 574)
+clue = SubResource("Resource_0ximp")
