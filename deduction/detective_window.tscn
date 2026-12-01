@@ -4,10 +4,9 @@
 [ext_resource type="Script" uid="uid://dgwwvnjq6wiku" path="res://deduction/detective_window.gd" id="1_d2dar"]
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="2_wtbgn"]
 [ext_resource type="PackedScene" uid="uid://dd3er4qxb03br" path="res://deduction/puzzles/puzzle1.tscn" id="3_wtbgn"]
-[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menus/sprites/Square_UI_BG.png" id="4_743lo"]
-[ext_resource type="PackedScene" uid="uid://cjx1l2rg40nxv" path="res://deduction/tile.tscn" id="5_d2dar"]
-[ext_resource type="Script" uid="uid://iy85ks64frfs" path="res://deduction/tile_grid.gd" id="6_0ximp"]
-[ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clue.gd" id="7_yryph"]
+[ext_resource type="PackedScene" uid="uid://cjx1l2rg40nxv" path="res://deduction/clues/tile.tscn" id="5_d2dar"]
+[ext_resource type="Script" uid="uid://iy85ks64frfs" path="res://deduction/clues/tile_grid.gd" id="6_0ximp"]
+[ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="7_yryph"]
 
 [sub_resource type="Resource" id="Resource_6ubs7"]
 script = ExtResource("7_yryph")
@@ -74,17 +73,9 @@ mouse_filter = 2
 
 [node name="Puzzle" parent="DetectiveRect/Control" unique_id=93294506 instance=ExtResource("3_wtbgn")]
 layout_mode = 1
-offset_left = 10.0
-offset_right = 448.0
-offset_bottom = 602.0
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2057167885]
-layout_mode = 0
-offset_left = 523.0
-offset_top = 14.0
-offset_right = 1149.0
-offset_bottom = 438.0
-texture = ExtResource("4_743lo")
+offset_left = 6.0
+offset_right = 492.0
+offset_bottom = 392.0
 
 [node name="SlottedTileContainer" type="Container" parent="." unique_id=801370973]
 layout_mode = 0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5l67l375e2hn"]
 
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="1_2vqab"]
-[ext_resource type="Script" uid="uid://c5hvgprsjaa2e" path="res://deduction/clue_slot.gd" id="1_elt41"]
+[ext_resource type="Script" uid="uid://c5hvgprsjaa2e" path="res://deduction/clues/clue_slot.gd" id="1_elt41"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rsqv4"]
 size = Vector2(124.07407, 58.333332)

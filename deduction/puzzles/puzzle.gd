@@ -25,3 +25,6 @@ func check_solved() -> bool:
 					
 	print("TA DA!!!")
 	return true
+
+
+func add_evidence()

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://da0meynh3bg24"]
+
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="1_j1b5s"]
+[ext_resource type="Texture2D" uid="uid://bdkf0fgaypgo7" path="res://fishing/items/evidence/poster.png" id="1_u8pp2"]
+
+[node name="Button" type="Button" unique_id=1099816430]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = ExtResource("1_j1b5s")
+icon = ExtResource("1_u8pp2")

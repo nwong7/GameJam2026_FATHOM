@@ -63,8 +63,6 @@ func _process(delta: float) -> void:
 				
 				reparent(slotted_tile_container)
 				
-				
-				
 			else:				
 				if current_slot:
 					current_slot.clear_clue()

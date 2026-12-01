@@ -3,10 +3,18 @@
 [ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://miscellaneous/fonts/dogicapixelbold.ttf" id="1_biaja"]
 [ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="3_7if11"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oucyd"]
+bg_color = Color(0.2509804, 0.2509804, 0.2509804, 0.54901963)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1b5s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvvmf"]
 bg_color = Color(0.86402744, 0.4383784, 0.6213144, 1)
 
 [resource]
+Button/styles/hover = SubResource("StyleBoxFlat_oucyd")
+Button/styles/normal = SubResource("StyleBoxFlat_j1b5s")
 ItemList/constants/h_separation = 5
 ItemList/constants/icon_margin = 10
 ItemList/constants/line_separation = 5

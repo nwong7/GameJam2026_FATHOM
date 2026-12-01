@@ -1,0 +1,11 @@
+class_name Evidence
+extends Resource
+
+@export var name: String
+@export var icon: Texture2D
+@export var clues: Array[Clue]
+
+func _init(p_name:String = "", p_icon:Texture2D = null, p_clues = []) -> void:
+	name = p_name
+	icon = p_icon
+	clues = p_clues

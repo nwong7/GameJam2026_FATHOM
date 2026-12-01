@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjx1l2rg40nxv"]
 
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="1_7fl01"]
-[ext_resource type="Script" uid="uid://bgq8wqr2hyga5" path="res://deduction/tile.gd" id="1_cvxai"]
+[ext_resource type="Script" uid="uid://bgq8wqr2hyga5" path="res://deduction/clues/tile.gd" id="1_cvxai"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_cvxai"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xe1yl"]
