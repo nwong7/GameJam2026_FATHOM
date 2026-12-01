@@ -12,6 +12,7 @@ const MOOD_TRENCHES:Texture2D = preload("uid://cir7oeb3mvmhr")
 
 
 signal mood_change(value:float)
+signal coins_change(value: int)
 
 var _trenches_value:float = 100
 var _abyss_value:float = 60
@@ -23,6 +24,7 @@ var mood: float = 0
 var previous_mood_value:float = _sunlit_value
 var next_mood_value:float = _twilight_value
 var is_fishing:bool = false
+var coins: int = 0
 
 func _ready() -> void:
 	_on_mood_change(0)
@@ -67,3 +69,7 @@ func _on_mood_change(value: float) -> void:
 		next_mood_value = _twilight_value
 		
 	mood_bar.value = 100.0 * ( (mood - previous_mood_value) / (next_mood_value - previous_mood_value) )
+
+func add_coins(amount: int) -> void:
+	coins += amount
+	coins_change.emit(coins)
