@@ -30,6 +30,7 @@ SignalBus="*uid://daijt1ibworij"
 ScenePHoldManager="*res://menus/scripts/ScenePHold_Manager.gd"
 CatchDifficulty="*uid://vknso0ak5mmt"
 MusicManager="*res://menus/scripts/Audio-Stuff/MusicManager.gd"
+ClueDatabase="*uid://dvyextk0ipt52"
 
 [display]
 

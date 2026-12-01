@@ -1,5 +1,5 @@
 class_name Puzzle
-extends Control
+extends RichTextLabel
 
 var spaces: Array[String] = []
 var answers: Array[String] = []

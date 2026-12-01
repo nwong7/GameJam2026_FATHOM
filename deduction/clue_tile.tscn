@@ -1,14 +1,35 @@
 [gd_scene format=3 uid="uid://v3017hi1l8hy"]
 
-[ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="1_k4m28"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_8hurr"]
 [ext_resource type="Script" uid="uid://bhddei4gax0gl" path="res://deduction/clue_tile.gd" id="2_780g8"]
+[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menus/sprites/Rect_UI_BG.png" id="3_8hurr"]
 
-[sub_resource type="Theme" id="Theme_puols"]
-Button/colors/font_hover_color = Color(0, 0, 0, 1)
-Button/fonts/font = ExtResource("1_k4m28")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rsqv4"]
+size = Vector2(400, 152)
 
-[node name="ClueTile" type="Button" unique_id=151275967]
-theme = SubResource("Theme_puols")
-text = "       "
-autowrap_trim_flags = 192
+[node name="ClueTile" type="TextureRect" unique_id=283562942]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_8hurr")
 script = ExtResource("2_780g8")
+
+[node name="Label" type="Label" parent="." unique_id=1557897563]
+layout_mode = 0
+offset_right = 397.0
+offset_bottom = 154.0
+theme = ExtResource("2_8hurr")
+theme_override_font_sizes/font_size = 64
+text = "Fishing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1867919115]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1742722756]
+position = Vector2(200, 76)
+shape = SubResource("RectangleShape2D_rsqv4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]

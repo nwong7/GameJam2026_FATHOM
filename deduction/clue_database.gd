@@ -1,5 +1,7 @@
-class_name ClueDatabase
+class_name DetectiveClueDatabase
 extends Node
+
+var is_dragging: bool = false
 
 var puzzle_1_database: Array[Clue] = [
 	Clue.new(
