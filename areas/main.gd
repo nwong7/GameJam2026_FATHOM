@@ -86,7 +86,7 @@ func generate() -> void:
 	
 	get_tree().current_scene.add_child(sparkle)
 	sparkle.global_position = sparkle_spawn_point
-	print(sparkle.item.name)
+	# print(sparkle.item.name)
 
 func generate_evidence() -> void:
 	#create new ripple object
@@ -139,7 +139,7 @@ func _on_evidence_spawn_timer_timeout() -> void:
 
 # Freeze the world while a fishing minigame is running
 func _on_fishing_state_changed(new_state: int) -> void:
-	var idle := new_state == FishingManager.State.IDLE
+	var idle: bool = new_state == FishingManager.State.IDLE
 	sparkle_spawn_timer.paused = not idle
 	evidence_spawn_timer.paused = not idle
 	player.is_fishing = not idle

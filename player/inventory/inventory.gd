@@ -61,11 +61,9 @@ func _on_item_removed(index_to_remove: int) -> void:
 		item_array.remove_at(index_to_remove)
 		item_list.remove_item(index_to_remove)
 			
-		if index_to_remove > equipped_index:
-			equipped_index += 1
-		elif index_to_remove < equipped_index:
+		if index_to_remove < equipped_index:
 			equipped_index -= 1
-		else:
+		elif index_to_remove == equipped_index:
 			item_selector.texture = null
 			equipped_index = -1
 	
