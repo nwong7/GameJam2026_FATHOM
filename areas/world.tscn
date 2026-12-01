@@ -9,11 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://dwwfcd2tekfod" path="res://player/bait/item_selector.tscn" id="5_i7141"]
 [ext_resource type="PackedScene" uid="uid://cuuii52e2l2u4" path="res://fishing/minigames/casting/hardik_fishing.tscn" id="5_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://psq4yf5lo8p8" path="res://fishing/minigames/reeling/fishing_mechanic.tscn" id="6_e3hyu"]
-[ext_resource type="PackedScene" uid="uid://dd3er4qxb03br" path="res://deduction/puzzle.tscn" id="8_dn48c"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="10_w7kh3"]
 [ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
+[ext_resource type="PackedScene" uid="uid://cgqkiqkau4j10" path="res://deduction/clue_slot.tscn" id="12_i2psn"]
 [ext_resource type="Texture2D" uid="uid://daenyy2ugm3xg" path="res://areas/sprites/bg_moon.png" id="12_pm21f"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="12_to5v5"]
 [ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
+[ext_resource type="PackedScene" uid="uid://6nfh3kyha8ct" path="res://deduction/clue_tile2.tscn" id="13_i2psn"]
 [ext_resource type="Texture2D" uid="uid://cmc7ij5bekvlb" path="res://areas/sprites/bg_moon_reflection.png" id="14_7iits"]
 [ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
@@ -82,12 +84,6 @@ position = Vector2(115, -70)
 
 [node name="Mood Bar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
 
-[node name="Puzzle" parent="CanvasLayer" unique_id=93294506 instance=ExtResource("8_dn48c")]
-offset_left = 82.0
-offset_top = 166.0
-offset_right = 255.0
-offset_bottom = 359.0
-
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
 
 [node name="CastingCounter" type="Control" parent="CanvasLayer" unique_id=2029400915]
@@ -131,6 +127,27 @@ Right Click to Eat"
 [node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
 unique_name_in_owner = true
 visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=46424444]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/Control" unique_id=1489628169]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("12_to5v5")
+
+[node name="StaticBody2D" parent="CanvasLayer/Control/NinePatchRect" unique_id=1343943290 instance=ExtResource("12_i2psn")]
+position = Vector2(274, 263)
+
+[node name="StaticBody2D2" parent="CanvasLayer/Control/NinePatchRect" unique_id=974159177 instance=ExtResource("12_i2psn")]
+position = Vector2(368, 560)
+
+[node name="Node2D" parent="CanvasLayer/Control/NinePatchRect" unique_id=50497506 instance=ExtResource("13_i2psn")]
+position = Vector2(896, 307)
 
 [node name="SparkleSpawnTimer" type="Timer" parent="." unique_id=604227280]
 wait_time = 5.0

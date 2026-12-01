@@ -2,16 +2,25 @@
 
 [ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menus/sprites/Rect_UI_BG.png" id="1_elt41"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rsqv4"]
-size = Vector2(399, 151)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_is7e5"]
 
-[node name="platform" type="StaticBody2D" unique_id=1242718060]
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1343943290 groups=["droppable"]]
+scale = Vector2(20, 7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567316697]
-position = Vector2(200.5, 76.5)
-shape = SubResource("RectangleShape2D_rsqv4")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=347746403]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1214437426]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_elt41")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=514350543]
+shape = SubResource("RectangleShape2D_is7e5")
