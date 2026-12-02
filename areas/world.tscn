@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cuuii52e2l2u4" path="res://fishing/minigames/casting/hardik_fishing.tscn" id="5_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://psq4yf5lo8p8" path="res://fishing/minigames/reeling/fishing_mechanic.tscn" id="6_e3hyu"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="10_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://dmv1qflwxh4xn" path="res://deduction/detective_window.tscn" id="11_dn48c"]
 [ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
 [ext_resource type="Texture2D" uid="uid://daenyy2ugm3xg" path="res://areas/sprites/bg_moon.png" id="12_pm21f"]
 [ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
@@ -109,14 +110,16 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=2052587089]
-offset_left = 872.0
-offset_top = 451.0
+offset_left = 819.0
+offset_top = 417.0
 offset_right = 1138.0
 offset_bottom = 642.0
 theme = ExtResource("10_w7kh3")
 text = "Click to Cast
 
 Press 'E' to Open Inventory
+
+Press 'R' to Open Detective Window
 
 Double Click to Equip Bait
 
@@ -125,6 +128,11 @@ Right Click to Eat"
 [node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
 unique_name_in_owner = true
 visible = false
+
+[node name="DetectiveWindow" parent="CanvasLayer" unique_id=1429540945 instance=ExtResource("11_dn48c")]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 0
 
 [node name="SparkleSpawnTimer" type="Timer" parent="." unique_id=604227280]
 wait_time = 5.0
