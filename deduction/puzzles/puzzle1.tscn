@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dd3er4qxb03br"]
+
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="1_72duw"]
+[ext_resource type="Script" uid="uid://cj6866vumrgyq" path="res://deduction/puzzles/puzzle.gd" id="1_njhmq"]
+[ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="2_0wo5a"]
+[ext_resource type="PackedScene" uid="uid://5l67l375e2hn" path="res://deduction/clues/clue_slot.tscn" id="2_hhgd3"]
+[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menus/sprites/Square_UI_BG.png" id="5_77u2i"]
+
+[sub_resource type="Resource" id="Resource_hhgd3"]
+script = ExtResource("2_0wo5a")
+word = "shawn"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_0wo5a"]
+script = ExtResource("2_0wo5a")
+word = "morrow"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_77u2i"]
+script = ExtResource("2_0wo5a")
+word = "lethe"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_sofuw"]
+script = ExtResource("2_0wo5a")
+word = "beach"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[node name="Puzzle" type="Control" unique_id=93294506]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_njhmq")
+answers = Array[ExtResource("2_0wo5a")]([SubResource("Resource_hhgd3"), SubResource("Resource_0wo5a"), SubResource("Resource_77u2i"), SubResource("Resource_sofuw")])
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=340216962]
+layout_mode = 0
+offset_right = 510.0
+offset_bottom = 403.0
+mouse_filter = 2
+theme = ExtResource("1_72duw")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "------ ------ went to ------ ------ and was never heard from again."
+vertical_alignment = 1
+
+[node name="Platform" parent="." unique_id=707376377 instance=ExtResource("2_hhgd3")]
+position = Vector2(3, 133)
+
+[node name="Platform2" parent="." unique_id=401813699 instance=ExtResource("2_hhgd3")]
+position = Vector2(166, 133)
+
+[node name="Platform3" parent="." unique_id=573335623 instance=ExtResource("2_hhgd3")]
+position = Vector2(73, 172)
+
+[node name="Platform4" parent="." unique_id=1032977361 instance=ExtResource("2_hhgd3")]
+position = Vector2(236, 172)
+
+[node name="Corkboard" type="NinePatchRect" parent="." unique_id=1845195891]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 6.0
+offset_right = 591.3226
+offset_bottom = 46.03906
+scale = Vector2(14.88, 10.240001)
+texture = ExtResource("5_77u2i")
+
+[node name="Pin1" type="Control" parent="Corkboard" unique_id=555492810]
+anchors_preset = 0
+offset_left = 15.255375
+offset_top = 7.031249
+offset_right = 55.255375
+offset_bottom = 47.03125
+
+[node name="Pin2" type="Control" parent="Corkboard" unique_id=86667586]
+anchors_preset = 0
+offset_left = 30.510754
+offset_top = 24.218748
+offset_right = 70.51076
+offset_bottom = 64.21875
+
+[node name="Pin3" type="Control" parent="Corkboard" unique_id=493548001]
+anchors_preset = 0
+offset_left = 5.846775
+offset_top = 28.027342
+offset_right = 45.84678
+offset_bottom = 68.02734
