@@ -1,4 +1,3 @@
-class_name FishingItemDatabase
 extends Node
 
 const APPLE = preload("uid://cggp7ktd03k7j")
@@ -38,7 +37,7 @@ var normal_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		30,
-		5,
+		2.5,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Sweet]
 	),
@@ -50,7 +49,7 @@ var normal_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		190,
 		40,
-		6,
+		2,
 		[Item.FlavorTags.Meaty, Item.FlavorTags.Chewy],
 		[Item.FlavorTags.Plain]
 	),
@@ -86,7 +85,7 @@ var normal_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		120,
 		10,
-		3,
+		1.0,
 		[Item.FlavorTags.Rancid],
 		[]
 	),
@@ -101,7 +100,7 @@ var normal_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		150,
 		26,
-		6,
+		2.5,
 		[Item.FlavorTags.Nutty],
 		[Item.FlavorTags.Rancid]
 	),
@@ -113,7 +112,7 @@ var normal_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		100,
 		26,
-		-4,
+		-2,
 		[Item.FlavorTags.Meaty, Item.FlavorTags.Familiar, Item.FlavorTags.Rancid],
 		[Item.FlavorTags.Familiar]
 	)
@@ -128,7 +127,7 @@ var normal_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		200,
 		40,
-		8,
+		5.0,
 		[Item.FlavorTags.Sweet, Item.FlavorTags.Smoky],
 		[Item.FlavorTags.Metallic]
 	),
@@ -140,7 +139,7 @@ var normal_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		200,
 		30,
-		9,
+		6.0,
 		[Item.FlavorTags.Sweet],
 		[Item.FlavorTags.Chewy, Item.FlavorTags.Meaty]
 	)
@@ -155,7 +154,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		180,
 		36,
-		7,
+		3.0,
 		[Item.FlavorTags.Metallic, Item.FlavorTags.Rich],
 		[Item.FlavorTags.Salty]
 	),
@@ -167,7 +166,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		100,
 		24,
-		-2.0,
+		-1.0,
 		[Item.FlavorTags.Rancid, Item.FlavorTags.Nutty, Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Salty, Item.FlavorTags.Rancid, Item.FlavorTags.Sweet, Item.FlavorTags.Meaty]
 	),
@@ -179,7 +178,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		250,
 		20,
-		8.0,
+		5.0,
 		[Item.FlavorTags.Innocent],
 		[Item.FlavorTags.Plain]
 	),
@@ -191,7 +190,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		30,
-		7.0,
+		3.0,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Flaky, Item.FlavorTags.Nutty]
 	),
@@ -206,7 +205,7 @@ var creepy_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		100,
 		24,
-		8,
+		4.5,
 		[Item.FlavorTags.Sweet],
 		[Item.FlavorTags.Familiar, Item.FlavorTags.Chewy]
 	),
@@ -218,7 +217,7 @@ var creepy_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		100,
 		24,
-		10,
+		6,
 		[Item.FlavorTags.Flaky, Item.FlavorTags.Plain],
 		[Item.FlavorTags.Sweet]
 	),
@@ -230,7 +229,7 @@ var creepy_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		205,
 		50,
-		14,
+		8.0,
 		[Item.FlavorTags.Smoky],
 		[]
 	),
@@ -245,7 +244,7 @@ var creepy_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		250,
 		15,
-		15,
+		10.0,
 		[Item.FlavorTags.Rich, Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Smoky, Item.FlavorTags.Innocent]
 	),
@@ -257,7 +256,7 @@ var creepy_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		150,
 		40,
-		12,
+		8.0,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Metallic, Item.FlavorTags.Wicked]
 	)
@@ -265,40 +264,64 @@ var creepy_epic_item_database: Array[Item] = [
 
 var evidence_item_database: Array[Item] = [
 	Item.new(
-		"Missing Person Poster",
-		"Missing Person Poster",
-		POSTER,
+		"The Knife",
+		"A knife with a slightly rusted blade. I don’t immediately recognize it, but something about it feels familiar...",
+		KNIFE,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Common,
 		180,
 		20,
+		20.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Meaty]
+	),
+	Item.new(
+		"Clothing Hanger",
+		"A clothing hanger, not too sure what it’s doing all the way out here…",
+		CLOTHING_HANGER,
+		Item.ItemType.Evidence,
+		Item.ItemRarity.Common,
+		200,
+		40,
 		30.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Meaty]
 	),
 	Item.new(
-		"Garbage",
-		"Garbage",
-		GARBAGE,
-		Item.ItemType.Evidence,
-		Item.ItemRarity.Common,
-		200,
-		40,
-		35.0,
-		[Item.FlavorTags.Wicked],
-		[Item.FlavorTags.Meaty]
-	),
-	Item.new(
-		"Knife",
-		"Knife",
-		KNIFE,
+		"Cracked Vase",
+		"A cracked purple vase…or is it an urn?",
+		CRACKED_VASE,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Rare,
 		180,
 		30,
-		40.0,
+		35.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Chewy]
+	),
+	Item.new(
+		"Wanted Poster",
+		"A wanted poster of a vaguely recognizable face, possibly my own? Can’t remember why I’D be on the poster, though...",
+		POSTER,
+		Item.ItemType.Evidence,
+		Item.ItemRarity.Rare,
+		200,
+		22,
+		40.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Familiar]
+	),
+	Item.new(
+		"Garbage Bag",
+		"A trash bag. Whatever it’s full of, it reeks!",
+		GARBAGE,
+		Item.ItemType.Evidence,
+		Item.ItemRarity.Epic,
+		150,
+		40,
+		60.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Innocent]
 	),
 
 ]

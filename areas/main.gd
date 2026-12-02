@@ -2,7 +2,6 @@ class_name Main
 extends Node2D
 
 @onready var inventory: Inventory = %Inventory
-@onready var detective_window: DetectiveWindow = %DetectiveWindow
 @onready var player: Player = %Player
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
 @onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
@@ -46,22 +45,9 @@ func _process(delta:float) -> void:
 			
 		if inventory.visible:
 			inventory.visible = false
-			rod.can_cast = true
 		else:
 			inventory.visible = true
-			rod.can_cast = false
 			inventory.reset()
-			
-	if Input.is_action_just_pressed("open_detective_window"):
-		if player.is_fishing:
-			return
-			
-		if detective_window.visible:
-			detective_window.visible = false
-			rod.can_cast = true
-		else:
-			rod.can_cast = false
-			detective_window.visible = true
 			
 	
 
@@ -112,7 +98,7 @@ func generate_evidence() -> void:
 	#create new ripple object
 	var sparkle_spawn_point: Vector2 = Vector2(randf_range(casting_bound_left, casting_bound_right), randf_range(casting_bound_top, casting_bound_bottom))
 	var sparkle := sparkle_scene.instantiate() as Node2D
-	var new_item := ItemDatabase.evidence_item_database[detective_window.num_evidence_collected].duplicate() as Item
+	var new_item := ItemDatabase.evidence_item_database[inventory.num_evidence_collected].duplicate() as Item
 	sparkle.item = new_item
 	
 	get_tree().current_scene.add_child(sparkle)
