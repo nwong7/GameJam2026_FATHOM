@@ -1,7 +1,7 @@
 class_name Puzzle
 extends Control
 
-signal evidence_pressed(evidence: Evidence)
+signal evidence_pressed(evidence_btn: EvidenceButton)
 
 var evidence_btn_scene := preload("uid://da0meynh3bg24")
 @export var answers: Array[Clue] = []
@@ -20,7 +20,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("ui_accept"):
-		var a = Evidence.new("Poster", "This is a poster of some [wave]stuff!!!", POSTER)
+		var c = Clue.new("shawn", Clue.ClueType.Name)
+		var a = Evidence.new("Missing Person Poster", "A poster smeared and torn by the uncaring waves.
+It depicts a missing person by the name of [color=DARK_RED]Shawn[/color].
+He was last seen in August.
+Everything else on the page is ruined beyond recognition.", POSTER, [c])
 		add_evidence(a)
 
 func check_solved() -> bool:
@@ -33,8 +37,6 @@ func check_solved() -> bool:
 				print(child.contained_clue.word.to_lower())
 				if child.desired_clue.word.to_lower() != child.contained_clue.word.to_lower():
 					return false
-					
-	print("TA DA!!!")
 	return true
 
 
@@ -51,6 +53,4 @@ func add_evidence(new_evidence: Evidence) -> void:
 			return
 
 func _on_evidence_btn_pressed(btn: EvidenceButton) -> void:
-	print(btn.evidence.name)
-	
-	emit_signal("evidence_pressed", btn.evidence)
+	emit_signal("evidence_pressed", btn)

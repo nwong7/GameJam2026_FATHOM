@@ -25,8 +25,8 @@ var puzzle_1_database: Array[Clue] = [
 
 func get_color(type: Clue.ClueType) -> Color:
 	if type == Clue.ClueType.Name:
-		return Color(0.827, 0.439, 0.0, 1.0)
+		return Color.DARK_RED
 	elif type == Clue.ClueType.Action:
-		return Color(0.0, 0.439, 0.0, 1.0)
+		return Color.GREEN
 	else:
-		return Color(0.0, 0.439, 0.816, 1.0)
+		return Color.SKY_BLUE

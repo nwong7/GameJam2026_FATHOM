@@ -146,6 +146,7 @@ layout_mode = 2
 clue = SubResource("Resource_ymor0")
 
 [node name="Description" type="NinePatchRect" parent="." unique_id=976941358]
+visible = false
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -174,16 +175,6 @@ offset_bottom = 636.0
 theme = ExtResource("1_ct03k")
 theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
-text = "Core Concept
-Synopsis
-FATHOM is a dark narrative fishing and detective game about a disillusioned police investigator whose last case drags them into the depths of delusion, betrayal and eldritch horror.
-Core Gameplay
-The Fishing System  
-Most of FATHOM’s gameplay will revolve around a fishing system where the player will equip bait, time their casts carefully and reel in their catches.
-
-
-Casting and Hooking
-Sparkling indicators will spawn in the water occasionally, with those for rarer fish spawning less often.   Each indicator only lasts for less than 10 seconds. "
 
 [node name="Button" type="Button" parent="Description" unique_id=1858863078]
 layout_mode = 0
