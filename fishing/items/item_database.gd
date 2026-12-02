@@ -38,7 +38,7 @@ var normal_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		30,
-		2.5,
+		5,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Sweet]
 	),
@@ -50,7 +50,7 @@ var normal_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		190,
 		40,
-		2,
+		6,
 		[Item.FlavorTags.Meaty, Item.FlavorTags.Chewy],
 		[Item.FlavorTags.Plain]
 	),
@@ -86,7 +86,7 @@ var normal_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		120,
 		10,
-		1.0,
+		3,
 		[Item.FlavorTags.Rancid],
 		[]
 	),
@@ -101,7 +101,7 @@ var normal_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		150,
 		26,
-		2.5,
+		6,
 		[Item.FlavorTags.Nutty],
 		[Item.FlavorTags.Rancid]
 	),
@@ -113,7 +113,7 @@ var normal_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		100,
 		26,
-		-2,
+		-4,
 		[Item.FlavorTags.Meaty, Item.FlavorTags.Familiar, Item.FlavorTags.Rancid],
 		[Item.FlavorTags.Familiar]
 	)
@@ -128,7 +128,7 @@ var normal_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		200,
 		40,
-		5.0,
+		8,
 		[Item.FlavorTags.Sweet, Item.FlavorTags.Smoky],
 		[Item.FlavorTags.Metallic]
 	),
@@ -140,7 +140,7 @@ var normal_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		200,
 		30,
-		6.0,
+		9,
 		[Item.FlavorTags.Sweet],
 		[Item.FlavorTags.Chewy, Item.FlavorTags.Meaty]
 	)
@@ -155,7 +155,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		180,
 		36,
-		3.0,
+		7,
 		[Item.FlavorTags.Metallic, Item.FlavorTags.Rich],
 		[Item.FlavorTags.Salty]
 	),
@@ -167,7 +167,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		100,
 		24,
-		-1.0,
+		-2.0,
 		[Item.FlavorTags.Rancid, Item.FlavorTags.Nutty, Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Salty, Item.FlavorTags.Rancid, Item.FlavorTags.Sweet, Item.FlavorTags.Meaty]
 	),
@@ -179,7 +179,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		250,
 		20,
-		5.0,
+		8.0,
 		[Item.FlavorTags.Innocent],
 		[Item.FlavorTags.Plain]
 	),
@@ -191,7 +191,7 @@ var creepy_common_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		30,
-		3.0,
+		7.0,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Flaky, Item.FlavorTags.Nutty]
 	),
@@ -206,7 +206,7 @@ var creepy_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		100,
 		24,
-		4.5,
+		8,
 		[Item.FlavorTags.Sweet],
 		[Item.FlavorTags.Familiar, Item.FlavorTags.Chewy]
 	),
@@ -218,7 +218,7 @@ var creepy_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		100,
 		24,
-		6,
+		10,
 		[Item.FlavorTags.Flaky, Item.FlavorTags.Plain],
 		[Item.FlavorTags.Sweet]
 	),
@@ -230,7 +230,7 @@ var creepy_rare_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		205,
 		50,
-		8.0,
+		14,
 		[Item.FlavorTags.Smoky],
 		[]
 	),
@@ -245,7 +245,7 @@ var creepy_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		250,
 		15,
-		10.0,
+		15,
 		[Item.FlavorTags.Rich, Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Smoky, Item.FlavorTags.Innocent]
 	),
@@ -257,7 +257,7 @@ var creepy_epic_item_database: Array[Item] = [
 		Item.ItemRarity.Epic,
 		150,
 		40,
-		8.0,
+		12,
 		[Item.FlavorTags.Meaty],
 		[Item.FlavorTags.Metallic, Item.FlavorTags.Wicked]
 	)
@@ -272,7 +272,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		180,
 		20,
-		20.0,
+		30.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Meaty]
 	),
@@ -284,7 +284,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		40,
-		30.0,
+		35.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Meaty]
 	),
@@ -296,7 +296,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		180,
 		30,
-		35.0,
+		40.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Chewy]
 	),

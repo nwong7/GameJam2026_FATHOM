@@ -8,6 +8,7 @@ var num_evidence_collected = 0
 @onready var clue_grid: TileGrid = $GridContainer
 @onready var slotted_tile_container: Container = $SlottedTileContainer
 @onready var puzzle: Puzzle = $DetectiveRect/Control/Puzzle
+@onready var world: Main = $"../.."
 
 
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:
@@ -27,3 +28,5 @@ func _on_close_button_pressed() -> void:
 func _on_puzzle_solved() -> void:
 	for tile in slotted_tile_container.get_children():
 		tile.queue_free()
+	
+	world.evidence_ending = true
