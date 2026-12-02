@@ -21,7 +21,7 @@ metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_wm1rs"]
 script = ExtResource("2_a2hgo")
-text = "You evade the police, but just barely.  Whatever this is, they're definitely into it.  Seems these shores still hold more secrets.  Looks like you've got some more digging to do...and maybe some fishing in the meantime."
+text = "You evade the police, but just barely.  Whatever this is, they're definitely in on it.  Seems these shores still hold more secrets.  Looks like you've got some more digging to do...and maybe some fishing in the meantime."
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [resource]
