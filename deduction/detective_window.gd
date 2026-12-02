@@ -1,11 +1,13 @@
 class_name DetectiveWindow
 extends Control
 
+var num_evidence_collected = 0
 @onready var description: NinePatchRect = $Description
 @onready var desc_label: RichTextLabel = $Description/RichTextLabel
 @onready var title_label: Label = $Description/Label
 @onready var clue_grid: TileGrid = $GridContainer
 @onready var slotted_tile_container: Container = $SlottedTileContainer
+@onready var puzzle: Puzzle = $DetectiveRect/Control/Puzzle
 
 
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:

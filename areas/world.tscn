@@ -109,14 +109,16 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=2052587089]
-offset_left = 872.0
-offset_top = 451.0
+offset_left = 819.0
+offset_top = 417.0
 offset_right = 1138.0
 offset_bottom = 642.0
 theme = ExtResource("10_w7kh3")
 text = "Click to Cast
 
 Press 'E' to Open Inventory
+
+Press 'R' to Open Detective Window
 
 Double Click to Equip Bait
 

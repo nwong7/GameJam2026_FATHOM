@@ -265,9 +265,9 @@ var creepy_epic_item_database: Array[Item] = [
 
 var evidence_item_database: Array[Item] = [
 	Item.new(
-		"The Knife",
-		"A knife with a slightly rusted blade. I don’t immediately recognize it, but something about it feels familiar...",
-		KNIFE,
+		"Missing Person Poster",
+		"Missing Person Poster",
+		POSTER,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Common,
 		180,
@@ -277,9 +277,9 @@ var evidence_item_database: Array[Item] = [
 		[Item.FlavorTags.Meaty]
 	),
 	Item.new(
-		"Clothing Hanger",
-		"A clothing hanger, not too sure what it’s doing all the way out here…",
-		CLOTHING_HANGER,
+		"Garbage",
+		"Garbage",
+		GARBAGE,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Common,
 		200,
@@ -289,9 +289,9 @@ var evidence_item_database: Array[Item] = [
 		[Item.FlavorTags.Meaty]
 	),
 	Item.new(
-		"Cracked Vase",
-		"A cracked purple vase…or is it an urn?",
-		CRACKED_VASE,
+		"Knife",
+		"Knife",
+		KNIFE,
 		Item.ItemType.Evidence,
 		Item.ItemRarity.Rare,
 		180,
@@ -299,30 +299,6 @@ var evidence_item_database: Array[Item] = [
 		35.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Chewy]
-	),
-	Item.new(
-		"Wanted Poster",
-		"A wanted poster of a vaguely recognizable face, possibly my own? Can’t remember why I’D be on the poster, though...",
-		POSTER,
-		Item.ItemType.Evidence,
-		Item.ItemRarity.Rare,
-		200,
-		22,
-		40.0,
-		[Item.FlavorTags.Wicked],
-		[Item.FlavorTags.Familiar]
-	),
-	Item.new(
-		"Garbage Bag",
-		"A trash bag. Whatever it’s full of, it reeks!",
-		GARBAGE,
-		Item.ItemType.Evidence,
-		Item.ItemRarity.Epic,
-		150,
-		40,
-		60.0,
-		[Item.FlavorTags.Wicked],
-		[Item.FlavorTags.Innocent]
 	),
 
 ]
