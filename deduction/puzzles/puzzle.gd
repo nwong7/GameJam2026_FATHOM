@@ -4,7 +4,7 @@ extends Control
 signal evidence_pressed(evidence_btn: EvidenceButton)
 signal puzzle_solved()
 const POSTER = preload("uid://bdkf0fgaypgo7")
-
+var index = 0
 var evidence_btn_scene := preload("uid://da0meynh3bg24")
 @export var answers: Array[Clue] = []
 @onready var corkboard: NinePatchRect = $Corkboard
@@ -21,12 +21,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("ui_accept"):
-		var c = Clue.new("shawn", Clue.ClueType.Name)
-		var a = Evidence.new("Missing Person Poster", "A poster smeared and torn by the uncaring waves.
-It depicts a missing person by the name of [color=DARK_RED]Shawn[/color].
-He was last seen in August.
-Everything else on the page is ruined beyond recognition.", POSTER, [c])
-		add_evidence(a)
+		add_evidence(EvidenceDatabase.puzzle_1_database[index])
+		index += 1
 
 func check_solved() -> bool:
 	for child in get_children():

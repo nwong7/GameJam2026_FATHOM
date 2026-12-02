@@ -4,44 +4,8 @@
 [ext_resource type="Script" uid="uid://dgwwvnjq6wiku" path="res://deduction/detective_window.gd" id="1_d2dar"]
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="2_wtbgn"]
 [ext_resource type="PackedScene" uid="uid://dd3er4qxb03br" path="res://deduction/puzzles/puzzle1.tscn" id="3_wtbgn"]
-[ext_resource type="PackedScene" uid="uid://cjx1l2rg40nxv" path="res://deduction/clues/tile.tscn" id="5_d2dar"]
 [ext_resource type="Script" uid="uid://iy85ks64frfs" path="res://deduction/clues/tile_grid.gd" id="6_0ximp"]
-[ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="7_yryph"]
 [ext_resource type="Texture2D" uid="uid://ylghuv4jyip1" path="res://dialogue/sprites/dialogue_next_indicator.png" id="8_0ximp"]
-
-[sub_resource type="Resource" id="Resource_6ubs7"]
-script = ExtResource("7_yryph")
-word = "shawn"
-type = 1
-metadata/_custom_type_script = "uid://dh2n67rtjvin5"
-
-[sub_resource type="Resource" id="Resource_wsrb1"]
-script = ExtResource("7_yryph")
-word = "morrow"
-type = 1
-metadata/_custom_type_script = "uid://dh2n67rtjvin5"
-
-[sub_resource type="Resource" id="Resource_fl86w"]
-script = ExtResource("7_yryph")
-word = "lethe"
-metadata/_custom_type_script = "uid://dh2n67rtjvin5"
-
-[sub_resource type="Resource" id="Resource_5yrev"]
-script = ExtResource("7_yryph")
-word = "beach"
-metadata/_custom_type_script = "uid://dh2n67rtjvin5"
-
-[sub_resource type="Resource" id="Resource_r2vu1"]
-script = ExtResource("7_yryph")
-word = "help"
-type = 2
-metadata/_custom_type_script = "uid://dh2n67rtjvin5"
-
-[sub_resource type="Resource" id="Resource_ymor0"]
-script = ExtResource("7_yryph")
-word = "harm"
-type = 2
-metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
 [node name="DetectiveWindow" type="Control" unique_id=1429540945]
 layout_mode = 3
@@ -96,54 +60,6 @@ theme_override_constants/h_separation = 135
 theme_override_constants/v_separation = 45
 columns = 8
 script = ExtResource("6_0ximp")
-
-[node name="Tile" parent="GridContainer" unique_id=666146892 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_6ubs7")
-
-[node name="Tile2" parent="GridContainer" unique_id=202409500 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_wsrb1")
-
-[node name="Tile3" parent="GridContainer" unique_id=286387595 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_fl86w")
-
-[node name="Tile4" parent="GridContainer" unique_id=2140073140 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_5yrev")
-
-[node name="Tile5" parent="GridContainer" unique_id=1113317 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_r2vu1")
-
-[node name="Tile6" parent="GridContainer" unique_id=450026051 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_ymor0")
-
-[node name="Tile7" parent="GridContainer" unique_id=665146055 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_6ubs7")
-
-[node name="Tile8" parent="GridContainer" unique_id=1157635482 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_wsrb1")
-
-[node name="Tile9" parent="GridContainer" unique_id=483377536 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_fl86w")
-
-[node name="Tile10" parent="GridContainer" unique_id=1178398607 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_5yrev")
-
-[node name="Tile11" parent="GridContainer" unique_id=1942825777 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_r2vu1")
-
-[node name="Tile12" parent="GridContainer" unique_id=2101314953 instance=ExtResource("5_d2dar")]
-layout_mode = 2
-clue = SubResource("Resource_ymor0")
 
 [node name="Description" type="NinePatchRect" parent="." unique_id=976941358]
 visible = false
