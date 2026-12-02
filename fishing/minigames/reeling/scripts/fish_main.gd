@@ -5,14 +5,12 @@ extends Node2D
 @onready var icon: NinePatchRect = $fish/NinePatchRect
 @onready var rod: Rod = $"../../Rod"
 @onready var player: Player = %Player
-@onready var detective_window: DetectiveWindow = %DetectiveWindow
 
 
 var is_active:float = false
 var is_on_bar = false
 var difficulty:float = 10
 var item_trying_to_reel:Item
-var num_evidence_collected = 0
 
 signal begin(item:Item)
 
@@ -42,15 +40,9 @@ func _on_timer_timeout() -> void:
 		_play($Audio/DunDunDaDa)
 		if inventory.equipped_index >= 0:
 			inventory.emit_signal("item_removed", inventory.equipped_index)
-		
+		inventory.emit_signal("new_item_added", item_trying_to_reel)
 		if item_trying_to_reel.type == Item.ItemType.Evidence:
 			player.emit_signal("mood_change", item_trying_to_reel.happiness)
-			detective_window.puzzle.add_evidence(EvidenceDatabase.puzzle_1_database[num_evidence_collected])
-			
-			num_evidence_collected += 1
-
-		else:
-			inventory.emit_signal("new_item_added", item_trying_to_reel)
 		
 		rod.can_cast = true
 		rod.line_2d.hide()
