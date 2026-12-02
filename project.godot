@@ -30,6 +30,8 @@ SignalBus="*uid://daijt1ibworij"
 ScenePHoldManager="*res://menus/scripts/ScenePHold_Manager.gd"
 CatchDifficulty="*uid://vknso0ak5mmt"
 MusicManager="*res://menus/scripts/Audio-Stuff/MusicManager.gd"
+FishingManager="*uid://cqgwyq7yvtcxy"
+NightManager="*uid://1xfcgyv4vypt"
 ClueDatabase="*uid://dvyextk0ipt52"
 EvidenceDatabase="*uid://bat02wvee686i"
 
