@@ -7,7 +7,6 @@ var initial_pos: Vector2
 var offset: Vector2
 
 var current_slot = null
-var locked_in: bool = false
 
 var grid: TileGrid
 @onready var slotted_tile_container: Container = $"../../SlottedTileContainer"
@@ -46,11 +45,12 @@ func _process(delta: float) -> void:
 				if current_slot:
 					current_slot.clear_clue()
 					current_slot = null
-					
+				
+				reparent(slotted_tile_container)
+				
 				current_slot = ClueDatabase.selected_slot
 				current_slot.set_clue(clue)
 				
-				reparent(slotted_tile_container)
 				
 			else:				
 				if current_slot:

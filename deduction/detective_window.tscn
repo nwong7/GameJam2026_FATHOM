@@ -187,4 +187,5 @@ icon_alignment = 1
 expand_icon = true
 
 [connection signal="evidence_pressed" from="DetectiveRect/Control/Puzzle" to="." method="_on_puzzle_evidence_pressed"]
+[connection signal="puzzle_solved" from="DetectiveRect/Control/Puzzle" to="." method="_on_puzzle_solved"]
 [connection signal="pressed" from="Description/Button" to="." method="_on_close_button_pressed"]

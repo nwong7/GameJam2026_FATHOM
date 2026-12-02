@@ -2,11 +2,12 @@ class_name Puzzle
 extends Control
 
 signal evidence_pressed(evidence_btn: EvidenceButton)
+signal puzzle_solved()
+const POSTER = preload("uid://bdkf0fgaypgo7")
 
 var evidence_btn_scene := preload("uid://da0meynh3bg24")
 @export var answers: Array[Clue] = []
 @onready var corkboard: NinePatchRect = $Corkboard
-const POSTER = preload("uid://bdkf0fgaypgo7")
 
 func _ready() -> void:
 	var index: int = 0
@@ -33,10 +34,14 @@ func check_solved() -> bool:
 			if not child.contained_clue:
 				return false
 			else:
-				print(child.desired_clue.word.to_lower())
-				print(child.contained_clue.word.to_lower())
 				if child.desired_clue.word.to_lower() != child.contained_clue.word.to_lower():
 					return false
+					
+	for child in get_children():
+		if child is ClueSlot:
+			child.solved()
+	
+	emit_signal("puzzle_solved")
 	return true
 
 
