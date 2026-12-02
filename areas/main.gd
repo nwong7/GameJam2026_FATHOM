@@ -7,6 +7,7 @@ extends Node2D
 @onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
 @onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
 @onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
+@onready var night_overlay: CanvasLayer = $NightOverlay
 @onready var rod: Rod = $Rod
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
@@ -23,18 +24,24 @@ var _epic_rarity_chance: float = 10
 var _rare_rarity_chance: float = 30
 
 var ending_triggered: bool = false
+var pending_ending: String = ""
 var evidence_ending = false
 
 func _ready() -> void:
 	inventory.visible = false
 	player.mood_change.connect(_on_player_mood_change)
+	FishingManager.set_state(FishingManager.State.IDLE)
+	FishingManager.state_changed.connect(_on_fishing_state_changed)
+	NightManager.night = 1
+	night_overlay.reset_requested.connect(_reset_world)
+	NightManager.night_end.connect(_stop_activity)
+	NightManager.start_night()
 
 
 func _process(delta:float) -> void:
-	
 	#press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
-		if player.is_fishing:
+		if not FishingManager.is_idle():
 			return
 			
 		if inventory.visible:
@@ -132,6 +139,10 @@ func _on_player_mood_change(_value: float) -> void:
 
 func _trigger_ending(scene_path: String) -> void:
 	print(scene_path)
+	# Hold the ending until fishing is done
+	if not FishingManager.is_idle():
+		pending_ending = scene_path
+		return
 	if ending_triggered:
 		return
 	ending_triggered = true
@@ -145,3 +156,39 @@ func _on_evidence_spawn_timer_timeout() -> void:
 		_trigger_ending("res://endings/ending_happy.tscn")
 	else:
 		generate_evidence()
+
+# Freeze the world while a fishing minigame is running
+func _on_fishing_state_changed(new_state: int) -> void:
+	var idle := new_state == FishingManager.State.IDLE
+	if (idle and not NightManager.running):
+		rod.can_cast = false
+		
+	sparkle_spawn_timer.paused = not idle
+	evidence_spawn_timer.paused = not idle
+	player.is_fishing = not idle
+
+	if not idle:
+		inventory.visible = false
+		return
+
+	if pending_ending != "":
+		var path := pending_ending
+		pending_ending = ""
+		_trigger_ending(path)
+
+# stop any casting once night ends
+func _stop_activity(_night: int) -> void:
+	sparkle_spawn_timer.stop()
+	evidence_spawn_timer.stop()
+	rod.can_cast = false
+	for c in get_children():
+		if c is Sparkle:
+			c.queue_free()
+
+# reset cast count after each night
+func _reset_world() -> void:
+	cast_count = 0
+	cast_label.text = "Casts\n{0}/{1}".format([CAST_LIMIT, CAST_LIMIT])
+	rod.can_cast = true
+	sparkle_spawn_timer.start()
+	evidence_spawn_timer.start()

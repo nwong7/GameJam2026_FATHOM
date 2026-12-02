@@ -12,6 +12,8 @@ var mouse_tollerance:float = 15
 
 func _ready() -> void:
 	lifetime.wait_time = randf_range(2, 8)
+	lifetime.paused = not FishingManager.is_idle()
+	FishingManager.state_changed.connect(_on_fishing_state_changed)
 	
 	if item.type == Item.ItemType.Evidence:
 		sprite.play("evidence")
@@ -26,6 +28,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("cast"):
+		# Ignore sparkle clicks while a minigame is running
+		if not FishingManager.is_idle():
+			return
 		var cursor = get_global_mouse_position()
 		if global_position.distance_to(cursor) <= mouse_tollerance:
 			hardik_fishing.emit_signal("begin", item)
@@ -35,3 +40,6 @@ func _process(delta: float) -> void:
 
 func _on_lifetime_timeout() -> void:
 	queue_free()
+	
+func _on_fishing_state_changed(new_state: int) -> void:
+	lifetime.paused = new_state != FishingManager.State.IDLE

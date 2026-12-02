@@ -29,6 +29,6 @@ func _input_event(_viewport, event, _shape_idx):
 		call_deferred("switch_scene")
 
 func switch_scene():
-	var path = "res://scenes/Non-Game-Scenes/" + fileName + ".tscn"
+	var path = "res://menus/" + fileName + ".tscn"
 	ScenePHoldManager.push_scene(path)
 	
