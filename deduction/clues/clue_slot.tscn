@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/frame.png" id="2_t0y1f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rsqv4"]
-size = Vector2(123.06966, 62.5)
+size = Vector2(136.28958, 68.75)
 
 [node name="Platform" type="Node2D" unique_id=707376377]
 script = ExtResource("1_1lle3")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1509801808]
-offset_right = 120.0
-offset_bottom = 30.0
+offset_right = 133.0
+offset_bottom = 33.0
 texture = ExtResource("2_t0y1f")
 expand_mode = 1
 
@@ -20,5 +20,5 @@ position = Vector2(59.999996, 15)
 scale = Vector2(0.97652674, 0.48000002)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1779650161]
-position = Vector2(4.887581e-06, -3.5762787e-07)
+position = Vector2(6.609955, 3.125002)
 shape = SubResource("RectangleShape2D_rsqv4")

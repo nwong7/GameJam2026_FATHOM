@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cjx1l2rg40nxv" path="res://deduction/clues/tile.tscn" id="5_d2dar"]
 [ext_resource type="Script" uid="uid://iy85ks64frfs" path="res://deduction/clues/tile_grid.gd" id="6_0ximp"]
 [ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="7_yryph"]
+[ext_resource type="Texture2D" uid="uid://ylghuv4jyip1" path="res://dialogue/sprites/dialogue_next_indicator.png" id="8_0ximp"]
 
 [sub_resource type="Resource" id="Resource_6ubs7"]
 script = ExtResource("7_yryph")
@@ -143,3 +144,56 @@ clue = SubResource("Resource_r2vu1")
 [node name="Tile12" parent="GridContainer" unique_id=2101314953 instance=ExtResource("5_d2dar")]
 layout_mode = 2
 clue = SubResource("Resource_ymor0")
+
+[node name="Description" type="NinePatchRect" parent="." unique_id=976941358]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("1_ct03k")
+texture = ExtResource("2_wtbgn")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="Label" type="Label" parent="Description" unique_id=540168681]
+layout_mode = 0
+offset_left = 13.0
+offset_right = 566.0
+offset_bottom = 75.0
+theme = ExtResource("1_ct03k")
+theme_override_font_sizes/font_size = 64
+text = "Temp Title"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Description" unique_id=204537388]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 76.0
+offset_right = 1136.0
+offset_bottom = 636.0
+theme = ExtResource("1_ct03k")
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "Core Concept
+Synopsis
+FATHOM is a dark narrative fishing and detective game about a disillusioned police investigator whose last case drags them into the depths of delusion, betrayal and eldritch horror.
+Core Gameplay
+The Fishing System  
+Most of FATHOM’s gameplay will revolve around a fishing system where the player will equip bait, time their casts carefully and reel in their catches.
+
+
+Casting and Hooking
+Sparkling indicators will spawn in the water occasionally, with those for rarer fish spawning less often.   Each indicator only lasts for less than 10 seconds. "
+
+[node name="Button" type="Button" parent="Description" unique_id=1858863078]
+layout_mode = 0
+offset_left = 1068.0
+offset_top = 15.0
+offset_right = 1130.0
+offset_bottom = 78.0
+icon = ExtResource("8_0ximp")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="evidence_pressed" from="DetectiveRect/Control/Puzzle" to="." method="_on_puzzle_evidence_pressed"]
+[connection signal="pressed" from="Description/Button" to="." method="_on_close_button_pressed"]
