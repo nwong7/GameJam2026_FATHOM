@@ -28,7 +28,7 @@ var pending_ending: String = ""
 var evidence_ending = false
 
 func _ready() -> void:
-	inventory.visible = false
+	inventory.ui_hide()
 	player.mood_change.connect(_on_player_mood_change)
 	FishingManager.set_state(FishingManager.State.IDLE)
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
@@ -45,7 +45,7 @@ func _process(delta:float) -> void:
 			return
 			
 		if inventory.visible:
-			inventory.visible = false
+			inventory.ui_hide()
 			rod.can_cast = true
 		else:
 			inventory.visible = true
@@ -57,7 +57,7 @@ func _process(delta:float) -> void:
 			return
 			
 		if detective_window.visible:
-			detective_window.visible = false
+			detective_window.ui_hide()
 			rod.can_cast = true
 		else:
 			rod.can_cast = false
@@ -140,7 +140,6 @@ func _on_player_mood_change(_value: float) -> void:
 
 
 func _trigger_ending(scene_path: String) -> void:
-	print(scene_path)
 	# Hold the ending until fishing is done
 	if not FishingManager.is_idle():
 		pending_ending = scene_path

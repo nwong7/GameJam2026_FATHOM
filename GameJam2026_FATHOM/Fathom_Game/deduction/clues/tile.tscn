@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bgq8wqr2hyga5" path="res://deduction/clues/tile.gd" id="1_3oggn"]
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="2_x0xcu"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="3_3a26e"]
-[ext_resource type="AudioStream" uid="uid://dm6q82sqe4aat" path="res://miscellaneous/unused_audio/clank.mp3" id="4_x0xcu"]
+[ext_resource type="AudioStream" uid="uid://dm6q82sqe4aat" path="res://deduction/clues/audio/clank.mp3" id="4_x0xcu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xe1yl"]
 size = Vector2(19.236, 19.89833)

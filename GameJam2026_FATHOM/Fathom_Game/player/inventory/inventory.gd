@@ -19,6 +19,8 @@ var item_array: Array = []
 var equipped_index: int = -1
 var num_evidence_collected: int = 0
 
+var ui_slide_offset: Vector2 = Vector2(20, 0)
+
 signal new_item_added(new_item: Item)
 signal item_removed(index_to_remove: int)
 
@@ -107,7 +109,7 @@ func _on_item_list_item_activated(index: int) -> void:
 	equipped_index = index
 	item_selector.texture = item_array[equipped_index].icon
 	_play($"Audio/Equip")
-	visible = false
+	ui_hide()
 
 func reset() -> void:
 	icon.texture = null
@@ -126,4 +128,24 @@ func _play(player:AudioStreamPlayer) -> void:
 
 
 func _on_cancel_button_pressed() -> void:
+	ui_hide()
+
+
+func _on_arrow_button_pressed() -> void:
+	world.detective_window.slide_in()
+	slide_out()
+
+func slide_in() -> void:
+	global_position = global_position + ui_slide_offset
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "global_position", global_position - ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
+	visible = true
+	
+func slide_out() -> void:
+	global_position = global_position - ui_slide_offset
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "global_position", global_position + ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
+	visible = false
+	
+func ui_hide() -> void:
 	visible = false

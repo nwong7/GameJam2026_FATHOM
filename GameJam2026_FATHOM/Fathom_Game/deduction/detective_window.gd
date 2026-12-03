@@ -10,6 +10,7 @@ var num_evidence_collected = 0
 @onready var puzzle: Puzzle = $DetectiveRect/Control/Puzzle
 @onready var world: Main = $"../.."
 
+var ui_slide_offset: Vector2 = Vector2(-20, 0)
 
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:
 	title_label.text = evidence_btn.evidence.name
@@ -41,3 +42,24 @@ func _on_cancel_button_pressed() -> void:
 func _play(player:AudioStreamPlayer) -> void:
 	if !player.playing:
 		player.play()
+
+
+func _on_arrow_button_pressed() -> void:
+	world.inventory.slide_in()
+	ui_hide()
+
+
+func slide_in() -> void:
+	global_position = global_position + ui_slide_offset
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "global_position", global_position - ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
+	visible = true
+	
+func slide_out() -> void:
+	global_position = global_position - ui_slide_offset
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "global_position", global_position + ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
+	visible = false
+	
+func ui_hide() -> void:
+	visible = false

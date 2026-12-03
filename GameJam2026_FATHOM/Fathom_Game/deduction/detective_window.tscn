@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://iy85ks64frfs" path="res://deduction/clues/tile_grid.gd" id="6_0ximp"]
 [ext_resource type="Texture2D" uid="uid://rlgat1x4ji66" path="res://miscellaneous/sprites/cancel.png" id="6_6ubs7"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/unused_audio/click2.mp3" id="10_dkuxm"]
-[ext_resource type="AudioStream" uid="uid://dxn5iyb0a26b4" path="res://miscellaneous/unused_audio/solved.wav" id="11_6ubs7"]
+[ext_resource type="AudioStream" uid="uid://dxn5iyb0a26b4" path="res://deduction/clues/audio/solved.wav" id="11_6ubs7"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/unused_audio/select.wav" id="13_ymor0"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6ubs7"]
@@ -165,6 +165,7 @@ volume_db = 6.0
 [node name="Solved" type="AudioStreamPlayer" parent="Audio" unique_id=2034926582]
 stream = ExtResource("11_6ubs7")
 
+[connection signal="pressed" from="DetectiveRect/ArrowButton" to="." method="_on_arrow_button_pressed"]
 [connection signal="pressed" from="DetectiveRect/CancelButton" to="." method="_on_cancel_button_pressed"]
 [connection signal="evidence_pressed" from="DetectiveRect/Control/Puzzle" to="." method="_on_puzzle_evidence_pressed"]
 [connection signal="puzzle_solved" from="DetectiveRect/Control/Puzzle" to="." method="_on_puzzle_solved"]

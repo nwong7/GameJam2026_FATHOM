@@ -3,12 +3,38 @@
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="1_j1b5s"]
 [ext_resource type="Texture2D" uid="uid://bdkf0fgaypgo7" path="res://fishing/items/evidence/poster.png" id="1_u8pp2"]
 [ext_resource type="Script" uid="uid://bsfwrn7telys" path="res://deduction/evidence/evidence_btn.gd" id="3_hhq8p"]
+[ext_resource type="AudioStream" uid="uid://d1xjqy6yvrkg1" path="res://miscellaneous/unused_audio/click.wav" id="4_0bp4d"]
+[ext_resource type="AudioStream" uid="uid://l0oy8mb400kl" path="res://deduction/evidence/warble.mp3" id="4_l7ewm"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l7ewm"]
+random_volume_offset_db = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("4_0bp4d")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hhq8p"]
+random_volume_offset_db = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("4_l7ewm")
 
 [node name="evidence" type="Button" unique_id=1099816430 groups=["evidence_btn"]]
 offset_right = 97.0
 offset_bottom = 97.0
 theme = ExtResource("1_j1b5s")
+theme_override_colors/icon_normal_color = Color(0.6190818, 0.6190819, 0.6190818, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
 icon = ExtResource("1_u8pp2")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_hhq8p")
+
+[node name="Audio" type="Node" parent="." unique_id=1172864814]
+
+[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=2004895601]
+stream = SubResource("AudioStreamRandomizer_l7ewm")
+volume_db = -5.0
+
+[node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=2008469867]
+stream = SubResource("AudioStreamRandomizer_hhq8p")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
