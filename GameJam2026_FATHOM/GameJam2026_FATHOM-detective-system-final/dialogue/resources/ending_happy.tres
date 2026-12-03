@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://dbtkdnw1g3u3v"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_2hviy"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="2_a2hgo"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="3_4icmt"]
+
+[sub_resource type="Resource" id="Resource_h8rik"]
+script = ExtResource("2_a2hgo")
+text = "Investigation SUCCEEDED: You have found all the evidence you need."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_ogjo6"]
+script = ExtResource("2_a2hgo")
+text = "The job is finally over.  The ocean seems calmer.  The sky seems bluer."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_w5sv2"]
+script = ExtResource("2_a2hgo")
+text = "The moon shines brilliantly, bathing everything in a gentle glow.  As you row back to shore, it is disrupted by hideous flashes of red and blue."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_wm1rs"]
+script = ExtResource("2_a2hgo")
+text = "You evade the police, but just barely.  Whatever this is, they're definitely in on it.  Seems these shores still hold more secrets.  Looks like you've got some more digging to do...and maybe some fishing in the meantime."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("3_4icmt")
+dialogue_id = &"ending"
+lines = Array[ExtResource("2_a2hgo")]([SubResource("Resource_h8rik"), SubResource("Resource_ogjo6"), SubResource("Resource_w5sv2"), SubResource("Resource_wm1rs")])
+border_texture = ExtResource("1_2hviy")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"

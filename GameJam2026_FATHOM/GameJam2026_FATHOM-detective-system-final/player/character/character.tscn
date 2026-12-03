@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://5wykx524vwv0"]
+
+[ext_resource type="Script" uid="uid://cdxjcbl8g02qb" path="res://player/character/character.gd" id="1_agfs1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rsqv4"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=923241175]
+script = ExtResource("1_agfs1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=291317538]
+root_node = NodePath("../Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1926854005]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488145050]
+shape = SubResource("CapsuleShape2D_rsqv4")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://8xno8eg46rak"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_5ipwf"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="2_waj1r"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="3_f5l60"]
+
+[sub_resource type="Resource" id="Resource_h8rik"]
+script = ExtResource("2_waj1r")
+text = "Investigation FAILED: You have used up all of your casts."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_ogjo6"]
+script = ExtResource("2_waj1r")
+text = "The abyss monster has devoured you."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_w5sv2"]
+script = ExtResource("2_waj1r")
+text = "Perhaps this investigation was doomed to fail."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("3_f5l60")
+dialogue_id = &"ending"
+lines = Array[ExtResource("2_waj1r")]([SubResource("Resource_h8rik"), SubResource("Resource_ogjo6"), SubResource("Resource_w5sv2")])
+border_texture = ExtResource("1_5ipwf")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"

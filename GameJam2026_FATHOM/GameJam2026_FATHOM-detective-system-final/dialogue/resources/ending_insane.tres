@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://t3fu8s104svy"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_plv4e"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="2_jehp8"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="3_t3mgw"]
+
+[sub_resource type="Resource" id="Resource_h8rik"]
+script = ExtResource("2_jehp8")
+text = "Investigation Success?: Congrats, you have reached Maximum Insanity"
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_ogjo6"]
+script = ExtResource("2_jehp8")
+text = "For years, your investigation had lead to nowhere."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_w5sv2"]
+script = ExtResource("2_jehp8")
+text = "Finally, all the evidence and the memories begin to piece together."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_bjdmw"]
+script = ExtResource("2_jehp8")
+text = "You were never meant to solve this murder. You were sent to die."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("3_t3mgw")
+dialogue_id = &"ending"
+lines = Array[ExtResource("2_jehp8")]([SubResource("Resource_h8rik"), SubResource("Resource_ogjo6"), SubResource("Resource_w5sv2"), SubResource("Resource_bjdmw")])
+border_texture = ExtResource("1_plv4e")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"
