@@ -10,7 +10,12 @@ var num_evidence_collected = 0
 @onready var puzzle: Puzzle = $DetectiveRect/Control/Puzzle
 @onready var world: Main = $"../.."
 
-var ui_slide_offset: Vector2 = Vector2(-20, 0)
+var ui_initial_pos: Vector2
+var ui_slide_offset: Vector2 = Vector2(-1000, 0)
+var ui_slide_time: float = 0.5
+
+func _ready() -> void:
+	ui_initial_pos = global_position
 
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:
 	title_label.text = evidence_btn.evidence.name
@@ -36,7 +41,7 @@ func _on_puzzle_solved() -> void:
 
 
 func _on_cancel_button_pressed() -> void:
-	visible = false
+	ui_drop_out()
 
 
 func _play(player:AudioStreamPlayer) -> void:
@@ -46,20 +51,25 @@ func _play(player:AudioStreamPlayer) -> void:
 
 func _on_arrow_button_pressed() -> void:
 	world.inventory.slide_in()
-	ui_hide()
+	slide_out() 
 
 
 func slide_in() -> void:
 	global_position = global_position + ui_slide_offset
 	var tween = get_tree().create_tween()
-	tween.tween_property(self, "global_position", global_position - ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "global_position", global_position - ui_slide_offset, ui_slide_time).set_ease(Tween.EASE_OUT)
 	visible = true
 	
 func slide_out() -> void:
-	global_position = global_position - ui_slide_offset
 	var tween = get_tree().create_tween()
-	tween.tween_property(self, "global_position", global_position + ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
-	visible = false
+	tween.tween_property(self, "global_position", global_position + ui_slide_offset, ui_slide_time).set_ease(Tween.EASE_OUT)
+	tween.finished.connect(ui_reset)
 	
-func ui_hide() -> void:
+func ui_drop_out() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "global_position", global_position + Vector2(0, 20), 0.2).set_ease(Tween.EASE_OUT)
+	tween.finished.connect(ui_reset)
+	
+func ui_reset() -> void:
 	visible = false
+	global_position = ui_initial_pos

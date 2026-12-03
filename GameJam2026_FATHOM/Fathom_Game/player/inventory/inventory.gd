@@ -19,12 +19,16 @@ var item_array: Array = []
 var equipped_index: int = -1
 var num_evidence_collected: int = 0
 
-var ui_slide_offset: Vector2 = Vector2(20, 0)
+var ui_initial_pos: Vector2
+var ui_slide_offset: Vector2 = Vector2(1000, 0)
+var ui_slide_time: float = 0.5
+
 
 signal new_item_added(new_item: Item)
 signal item_removed(index_to_remove: int)
 
 func _ready() -> void:
+	ui_initial_pos = global_position
 	reset()
 
 func _process(delta: float) -> void:
@@ -109,7 +113,7 @@ func _on_item_list_item_activated(index: int) -> void:
 	equipped_index = index
 	item_selector.texture = item_array[equipped_index].icon
 	_play($"Audio/Equip")
-	ui_hide()
+	ui_drop_out()
 
 func reset() -> void:
 	icon.texture = null
@@ -128,24 +132,29 @@ func _play(player:AudioStreamPlayer) -> void:
 
 
 func _on_cancel_button_pressed() -> void:
-	ui_hide()
+	ui_drop_out()
 
 
 func _on_arrow_button_pressed() -> void:
 	world.detective_window.slide_in()
 	slide_out()
-
+	
 func slide_in() -> void:
 	global_position = global_position + ui_slide_offset
 	var tween = get_tree().create_tween()
-	tween.tween_property(self, "global_position", global_position - ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "global_position", global_position - ui_slide_offset, ui_slide_time).set_ease(Tween.EASE_OUT)
 	visible = true
 	
 func slide_out() -> void:
-	global_position = global_position - ui_slide_offset
 	var tween = get_tree().create_tween()
-	tween.tween_property(self, "global_position", global_position + ui_slide_offset, 0.2).set_ease(Tween.EASE_OUT)
-	visible = false
+	tween.tween_property(self, "global_position", global_position + ui_slide_offset, ui_slide_time).set_ease(Tween.EASE_OUT)
+	tween.finished.connect(ui_reset)
 	
-func ui_hide() -> void:
+func ui_drop_out() -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "global_position", global_position + Vector2(0, 20), 0.2).set_ease(Tween.EASE_OUT)
+	tween.finished.connect(ui_reset)
+	
+func ui_reset() -> void:
 	visible = false
+	global_position = ui_initial_pos

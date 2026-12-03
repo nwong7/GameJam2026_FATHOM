@@ -28,10 +28,14 @@ var pending_ending: String = ""
 var evidence_ending = false
 
 func _ready() -> void:
-	inventory.ui_hide()
+	inventory.visible = false
+	detective_window.visible = false
+	
 	player.mood_change.connect(_on_player_mood_change)
+	
 	FishingManager.set_state(FishingManager.State.IDLE)
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
+	
 	NightManager.night = 1
 	night_overlay.reset_requested.connect(_reset_world)
 	NightManager.night_end.connect(_stop_activity)
@@ -44,8 +48,10 @@ func _process(delta:float) -> void:
 		if not FishingManager.is_idle():
 			return
 			
+		detective_window.visible = false
+			
 		if inventory.visible:
-			inventory.ui_hide()
+			inventory.ui_drop_out()
 			rod.can_cast = true
 		else:
 			inventory.visible = true
@@ -56,8 +62,10 @@ func _process(delta:float) -> void:
 		if player.is_fishing:
 			return
 			
+		inventory.visible = false
+			
 		if detective_window.visible:
-			detective_window.ui_hide()
+			detective_window.ui_drop_out()
 			rod.can_cast = true
 		else:
 			rod.can_cast = false
