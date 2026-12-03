@@ -34,10 +34,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("eat") and visible:
 		eat()
-		
-	if Input.is_action_just_pressed("ui_accept"):
-		var new_item := Item.new("apple")
-		_on_new_item_added(new_item)
 
 func eat() -> void:
 	var items_to_eat = item_list.get_selected_items()
