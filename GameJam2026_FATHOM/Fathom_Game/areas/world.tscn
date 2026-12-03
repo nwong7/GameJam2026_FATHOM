@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://b70psmjrxwfid"]
+
+[ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://player/inventory/inventory.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://areas/main.gd" id="1_rwgxs"]
+[ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://areas/sprites/background_beta.png" id="2_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://player/character/player.tscn" id="2_k0juu"]
+[ext_resource type="PackedScene" uid="uid://b6802bt1nn03" path="res://player/rod/rod.tscn" id="4_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://player/sanity/mood_bar.tscn" id="4_qfnet"]
+[ext_resource type="PackedScene" uid="uid://dwwfcd2tekfod" path="res://player/bait/item_selector.tscn" id="5_i7141"]
+[ext_resource type="PackedScene" uid="uid://cuuii52e2l2u4" path="res://fishing/minigames/casting/hardik_fishing.tscn" id="5_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://psq4yf5lo8p8" path="res://fishing/minigames/reeling/fishing_mechanic.tscn" id="6_e3hyu"]
+[ext_resource type="Script" uid="uid://nfigxganj7yg" path="res://miscellaneous/rich_text_label.gd" id="10_i2psn"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="10_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://dmv1qflwxh4xn" path="res://deduction/detective_window.tscn" id="11_dn48c"]
+[ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
+[ext_resource type="Texture2D" uid="uid://daenyy2ugm3xg" path="res://areas/sprites/bg_moon.png" id="12_pm21f"]
+[ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
+[ext_resource type="Texture2D" uid="uid://cmc7ij5bekvlb" path="res://areas/sprites/bg_moon_reflection.png" id="14_7iits"]
+[ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
+[ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
+[ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
+[ext_resource type="Texture2D" uid="uid://c156jl5grv4rn" path="res://areas/sprites/bg_stars.png" id="18_xgqkh"]
+[ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
+atlas = ExtResource("2_4wyf3")
+region = Rect2(0, 0, 3584, 3584)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71j4m"]
+atlas = ExtResource("2_4wyf3")
+region = Rect2(0, 3584, 3584, 3584)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rsqv4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0juu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71j4m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("13_2lf6f")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("13_2lf6f")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
+shader = ExtResource("13_2lf6f")
+
+[node name="World" type="Node2D" unique_id=1432664055]
+script = ExtResource("1_rwgxs")
+
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=1965179562]
+visible = false
+position = Vector2(575.5, 460.00003)
+scale = Vector2(0.33175224, 0.28487724)
+sprite_frames = SubResource("SpriteFrames_rsqv4")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.15088724
+
+[node name="Rod" parent="." unique_id=1650900660 instance=ExtResource("4_e3hyu")]
+position = Vector2(648, 158)
+scale = Vector2(2.4792998, 2.4792998)
+
+[node name="Player" parent="." unique_id=1294152956 instance=ExtResource("2_k0juu")]
+unique_name_in_owner = true
+position = Vector2(573, 220)
+scale = Vector2(0.99999994, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270456923]
+
+[node name="HardikFishing" parent="CanvasLayer" unique_id=214884881 instance=ExtResource("5_w7kh3")]
+position = Vector2(94, -76)
+
+[node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
+position = Vector2(115, -70)
+
+[node name="Mood Bar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
+
+[node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
+
+[node name="CastingCounter" type="Control" parent="CanvasLayer" unique_id=2029400915]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 934.0
+offset_top = 48.0
+offset_right = 1030.0
+offset_bottom = 122.0
+
+[node name="Label" type="Label" parent="CanvasLayer/CastingCounter" unique_id=880904405]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 103.0
+offset_right = 150.0
+offset_bottom = 156.0
+theme = ExtResource("10_w7kh3")
+text = "Casts
+30/30"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=2052587089]
+offset_left = 819.0
+offset_top = 417.0
+offset_right = 1138.0
+offset_bottom = 642.0
+theme = ExtResource("10_w7kh3")
+text = "Click to Cast
+
+Press 'E' to Open Inventory
+
+Press 'R' to Open Detective Window
+
+Double Click to Equip Bait
+
+Right Click to Eat"
+script = ExtResource("10_i2psn")
+
+[node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
+unique_name_in_owner = true
+visible = false
+
+[node name="DetectiveWindow" parent="CanvasLayer" unique_id=1429540945 instance=ExtResource("11_dn48c")]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 0
+
+[node name="SparkleSpawnTimer" type="Timer" parent="." unique_id=604227280]
+wait_time = 5.0
+autostart = true
+
+[node name="EvidenceSpawnTimer" type="Timer" parent="." unique_id=113343709]
+wait_time = 20.0
+autostart = true
+
+[node name="BG" type="CanvasLayer" parent="." unique_id=1828713742]
+layer = -1
+
+[node name="Color" type="TextureRect" parent="BG" unique_id=732177634]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("11_lakw3")
+
+[node name="Moon" type="TextureRect" parent="BG" unique_id=742897192]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("12_pm21f")
+
+[node name="MoonReflection" type="TextureRect" parent="BG" unique_id=1499475644]
+z_index = 1
+material = SubResource("ShaderMaterial_g4v7s")
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("14_7iits")
+
+[node name="CloudReflection" type="TextureRect" parent="BG" unique_id=89989460]
+z_index = 1
+material = SubResource("ShaderMaterial_yf5fn")
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("15_oo54l")
+
+[node name="Water" type="TextureRect" parent="BG" unique_id=1840211677]
+material = SubResource("ShaderMaterial_57qmd")
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("16_kpybi")
+
+[node name="Cloud" type="TextureRect" parent="BG" unique_id=1133134297]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("17_ctatt")
+
+[node name="Stars" type="TextureRect" parent="BG" unique_id=2031241231]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("18_xgqkh")
+
+[node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
+visible = false
+
+[node name="Audio" type="Node" parent="." unique_id=2022325607]
+
+[node name="EvidenceSpawn" type="AudioStreamPlayer" parent="Audio" unique_id=2066680344]
+
+[connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]
+[connection signal="timeout" from="EvidenceSpawnTimer" to="." method="_on_evidence_spawn_timer_timeout"]
