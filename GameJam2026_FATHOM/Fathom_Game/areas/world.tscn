@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://areas/sprites/background_beta.png" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://player/character/player.tscn" id="2_k0juu"]
 [ext_resource type="PackedScene" uid="uid://b6802bt1nn03" path="res://player/rod/rod.tscn" id="4_e3hyu"]
-[ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://player/sanity/mood_bar.tscn" id="4_qfnet"]
+[ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://player/sanity/sanity_bar.tscn" id="4_qfnet"]
 [ext_resource type="PackedScene" uid="uid://dwwfcd2tekfod" path="res://player/bait/item_selector.tscn" id="5_i7141"]
 [ext_resource type="PackedScene" uid="uid://cuuii52e2l2u4" path="res://fishing/minigames/casting/hardik_fishing.tscn" id="5_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://psq4yf5lo8p8" path="res://fishing/minigames/reeling/fishing_mechanic.tscn" id="6_e3hyu"]
@@ -15,12 +15,17 @@
 [ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
 [ext_resource type="Texture2D" uid="uid://daenyy2ugm3xg" path="res://areas/sprites/bg_moon.png" id="12_pm21f"]
 [ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
+[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://player/inventory/ui_button.gd" id="13_4sd1c"]
+[ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://player/inventory/satchel.png" id="13_wevk8"]
 [ext_resource type="Texture2D" uid="uid://cmc7ij5bekvlb" path="res://areas/sprites/bg_moon_reflection.png" id="14_7iits"]
 [ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
+[ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/magnify.png" id="15_umlij"]
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
 [ext_resource type="Texture2D" uid="uid://c156jl5grv4rn" path="res://areas/sprites/bg_stars.png" id="18_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
+[ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="23_c5rhq"]
+[ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="24_wevk8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -53,6 +58,11 @@ shader = ExtResource("13_2lf6f")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_57qmd"]
 shader = ExtResource("13_2lf6f")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_umlij"]
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("23_c5rhq")
+
 [node name="World" type="Node2D" unique_id=1432664055]
 script = ExtResource("1_rwgxs")
 
@@ -82,7 +92,7 @@ position = Vector2(94, -76)
 [node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
 position = Vector2(115, -70)
 
-[node name="Mood Bar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
+[node name="SanityBar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
 
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
 
@@ -96,14 +106,60 @@ offset_bottom = 122.0
 
 [node name="Label" type="Label" parent="CanvasLayer/CastingCounter" unique_id=880904405]
 layout_mode = 0
-offset_left = 13.0
-offset_top = 103.0
-offset_right = 150.0
-offset_bottom = 156.0
+offset_left = 75.0
+offset_top = 128.0
+offset_right = 212.0
+offset_bottom = 191.0
 theme = ExtResource("10_w7kh3")
 text = "Casts
 30/30"
 horizontal_alignment = 1
+
+[node name="SwitchMenuButtons" type="Control" parent="CanvasLayer" unique_id=1947291443]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1088.0
+offset_top = 76.0
+offset_right = 1128.0
+offset_bottom = 116.0
+
+[node name="InventoryButton" type="Button" parent="CanvasLayer/SwitchMenuButtons" unique_id=573716276 node_paths=PackedStringArray("hover_sound", "press_sound")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = -62.0
+offset_right = 9.0
+offset_bottom = -7.0
+grow_horizontal = 0
+pivot_offset = Vector2(40, 0)
+theme = ExtResource("10_w7kh3")
+icon = ExtResource("13_wevk8")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("13_4sd1c")
+hover_sound = NodePath("../../../Audio/Hover")
+press_sound = NodePath("../../../Audio/Select")
+
+[node name="DetectiveButton" type="Button" parent="CanvasLayer/SwitchMenuButtons" unique_id=177422422 node_paths=PackedStringArray("hover_sound", "press_sound")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = 7.0
+offset_right = 9.0
+offset_bottom = 62.0
+grow_horizontal = 0
+pivot_offset = Vector2(40, 0)
+theme = ExtResource("10_w7kh3")
+icon = ExtResource("15_umlij")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("13_4sd1c")
+hover_sound = NodePath("../../../Audio/Hover")
+press_sound = NodePath("../../../Audio/Select")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=2052587089]
 offset_left = 819.0
@@ -189,5 +245,15 @@ visible = false
 
 [node name="EvidenceSpawn" type="AudioStreamPlayer" parent="Audio" unique_id=2066680344]
 
+[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=359269672]
+stream = SubResource("AudioStreamRandomizer_umlij")
+pitch_scale = 6.0
+
+[node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
+stream = ExtResource("24_wevk8")
+volume_db = 6.0
+
+[connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/DetectiveButton" to="." method="_on_detective_button_pressed"]
 [connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]
 [connection signal="timeout" from="EvidenceSpawnTimer" to="." method="_on_evidence_spawn_timer_timeout"]

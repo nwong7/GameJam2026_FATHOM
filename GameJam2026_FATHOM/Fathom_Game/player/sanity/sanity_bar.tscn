@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://crkhfkb1ho8iu"]
 
 [ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_g7d6n"]
+[ext_resource type="Script" uid="uid://ck0a3si1g0s6m" path="res://player/sanity/sanity_bar.gd" id="1_ojd84"]
 [ext_resource type="Texture2D" uid="uid://bane1v7n1x2ce" path="res://player/sanity/rounded_banner.png" id="1_ps67j"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_mf8a4"]
 
-[node name="Mood Bar" type="Control" unique_id=1205025232]
+[node name="SanityBar" type="Control" unique_id=1205025232]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ojd84")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=396191583]
 layout_mode = 0
@@ -18,6 +20,7 @@ offset_left = 58.0
 offset_top = -59.0
 offset_right = 286.0
 offset_bottom = 150.0
+mouse_filter = 1
 texture = ExtResource("1_ps67j")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="NinePatchRect" unique_id=793278413]
@@ -38,8 +41,12 @@ layout_mode = 0
 offset_top = 132.0
 offset_right = 227.0
 offset_bottom = 177.0
+mouse_filter = 1
 theme = ExtResource("2_mf8a4")
 theme_override_font_sizes/font_size = 24
 text = "Sunlit"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

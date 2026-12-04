@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://b6kjaldhr7sd"]
 
-[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_2p5wx"]
-[ext_resource type="Texture2D" uid="uid://wxcarqexgdvt" path="res://menus/sprites/ocean/Ocean2.png" id="2_jrdls"]
-[ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="3_2oetw"]
-[ext_resource type="Texture2D" uid="uid://dewi2ebitt1sp" path="res://menus/sprites/ocean/Ocean1.png" id="3_s8cq2"]
-[ext_resource type="Script" uid="uid://chgcoks5cxv7" path="res://menus/scene_change_button.gd" id="4_2oetw"]
-[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menus/sprites/Rect_UI_BG.png" id="4_uko12"]
-[ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/unused_audio/click2.mp3" id="6_1vd62"]
-[ext_resource type="Script" uid="uid://b7cnh8n55dka5" path="res://menus/settings_button.gd" id="6_2oetw"]
-[ext_resource type="Script" uid="uid://d07pn860b7p8a" path="res://menus/splash_screen.gd" id="6_s0vvy"]
-[ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/unused_audio/select.wav" id="7_2oetw"]
-[ext_resource type="Texture2D" uid="uid://bxy5t2nn1e3ro" path="res://menus/sprites/ocean/Ocean0.png" id="7_s0vvy"]
-[ext_resource type="Texture2D" uid="uid://pkgff2i2coc8" path="res://menus/sprites/sky/Sky0.png" id="7_yu4e8"]
-[ext_resource type="Texture2D" uid="uid://drfdbb4icj8gg" path="res://menus/sprites/sky/Sky1.png" id="8_07qjo"]
-[ext_resource type="Texture2D" uid="uid://bg2ejfa08jnhk" path="res://menus/sprites/sky/Sky2.png" id="9_csc74"]
-[ext_resource type="AudioStream" uid="uid://bmcmuj2qk0u8o" path="res://miscellaneous/unused_audio/distortion_horror.mp3" id="11_yu4e8"]
-[ext_resource type="Texture2D" uid="uid://c8lxmudh0pki6" path="res://dialogue/sprites/dialogue_back.png" id="14_th43j"]
-[ext_resource type="AudioStream" uid="uid://chw2t6nsrtne8" path="res://miscellaneous/unused_audio/bubbles.mp3" id="15_qlqwe"]
+[ext_resource type="Texture2D" uid="uid://c8lxmudh0pki6" path="res://dialogue/sprites/dialogue_back.png" id="1_rb5sq"]
+[ext_resource type="Texture2D" uid="uid://wxcarqexgdvt" path="res://menu_screens/sprites/ocean/Ocean2.png" id="2_heusg"]
+[ext_resource type="Texture2D" uid="uid://dewi2ebitt1sp" path="res://menu_screens/sprites/ocean/Ocean1.png" id="3_dbc5r"]
+[ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="4_081yf"]
+[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menu_screens/sprites/Rect_UI_BG.png" id="5_hqtoy"]
+[ext_resource type="Script" uid="uid://chgcoks5cxv7" path="res://menu_screens/scene_change_button.gd" id="6_ln3iy"]
+[ext_resource type="Script" uid="uid://b7cnh8n55dka5" path="res://menu_screens/settings_button.gd" id="7_jeqda"]
+[ext_resource type="Script" uid="uid://d07pn860b7p8a" path="res://menu_screens/splash_screen.gd" id="8_2qkdx"]
+[ext_resource type="Texture2D" uid="uid://pkgff2i2coc8" path="res://menu_screens/sprites/sky/Sky0.png" id="9_mj488"]
+[ext_resource type="Texture2D" uid="uid://drfdbb4icj8gg" path="res://menu_screens/sprites/sky/Sky1.png" id="10_5crmw"]
+[ext_resource type="Texture2D" uid="uid://bg2ejfa08jnhk" path="res://menu_screens/sprites/sky/Sky2.png" id="11_vip53"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="12_aba2y"]
+[ext_resource type="Texture2D" uid="uid://bxy5t2nn1e3ro" path="res://menu_screens/sprites/ocean/Ocean0.png" id="13_s34b1"]
+[ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="14_bjust"]
+[ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="15_cg0xl"]
+[ext_resource type="AudioStream" uid="uid://dbhqgfvsv48xl" path="res://menu_screens/audio/distortion_horror.wav" id="16_rb5sq"]
+[ext_resource type="AudioStream" uid="uid://chw2t6nsrtne8" path="res://menu_screens/audio/bubbles.mp3" id="17_heusg"]
 
 [sub_resource type="Gradient" id="Gradient_s8cq2"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -36,7 +36,7 @@ fill_to = Vector2(0.53614455, 0)
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yu4e8"]
 random_volume_offset_db = 2.0
 streams_count = 1
-stream_0/stream = ExtResource("6_1vd62")
+stream_0/stream = ExtResource("14_bjust")
 
 [node name="IntroScene" type="Node2D" unique_id=1403633955]
 
@@ -60,7 +60,7 @@ offset_left = -2879.0
 offset_top = -1628.0
 offset_right = 2882.0
 offset_bottom = 1625.0
-texture = ExtResource("14_th43j")
+texture = ExtResource("1_rb5sq")
 
 [node name="OceanFloor" type="TextureRect" parent="IntroScreen" unique_id=799123187]
 modulate = Color(1, 1, 1, 0.078431375)
@@ -69,7 +69,7 @@ offset_left = -2879.0
 offset_top = -1628.0
 offset_right = 2882.0
 offset_bottom = 1625.0
-texture = ExtResource("2_jrdls")
+texture = ExtResource("2_heusg")
 
 [node name="Ship" type="TextureRect" parent="IntroScreen" unique_id=1934971105]
 modulate = Color(1, 1, 1, 0.12941177)
@@ -78,7 +78,7 @@ offset_left = -2879.0
 offset_top = -1628.0
 offset_right = 2882.0
 offset_bottom = 1625.0
-texture = ExtResource("3_s8cq2")
+texture = ExtResource("3_dbc5r")
 
 [node name="PlayButton" type="Button" parent="IntroScreen" unique_id=1585629463 node_paths=PackedStringArray("hover_sound", "press_sound")]
 layout_mode = 1
@@ -94,13 +94,13 @@ offset_bottom = -113.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(1016, 0)
-theme_override_fonts/font = ExtResource("3_2oetw")
+theme_override_fonts/font = ExtResource("4_081yf")
 theme_override_font_sizes/font_size = 400
 text = "START"
-icon = ExtResource("4_uko12")
+icon = ExtResource("5_hqtoy")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("4_2oetw")
+script = ExtResource("6_ln3iy")
 hover_sound = NodePath("../../Audio/Hover")
 press_sound = NodePath("../../Audio/Select")
 
@@ -118,13 +118,13 @@ offset_bottom = 1073.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(1016, 0)
-theme_override_fonts/font = ExtResource("3_2oetw")
+theme_override_fonts/font = ExtResource("4_081yf")
 theme_override_font_sizes/font_size = 260
 text = "SETTINGS"
-icon = ExtResource("4_uko12")
+icon = ExtResource("5_hqtoy")
 icon_alignment = 1
 expand_icon = true
-script = ExtResource("6_2oetw")
+script = ExtResource("7_jeqda")
 hover_sound = NodePath("../../Audio/Hover")
 press_sound = NodePath("../../Audio/Select")
 
@@ -137,14 +137,14 @@ offset_left = -3072.0
 offset_top = -1792.0
 offset_right = 3067.0
 offset_bottom = 3056.0
-texture = ExtResource("14_th43j")
+texture = ExtResource("1_rb5sq")
 
 [node name="SplashScreen" type="Control" parent="." unique_id=1725343895]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("6_s0vvy")
+script = ExtResource("8_2qkdx")
 
 [node name="Sky" type="TextureRect" parent="SplashScreen" unique_id=1461993283]
 layout_mode = 0
@@ -152,7 +152,7 @@ offset_left = -3072.0
 offset_top = -1792.0
 offset_right = 3067.0
 offset_bottom = 5268.0
-texture = ExtResource("7_yu4e8")
+texture = ExtResource("9_mj488")
 expand_mode = 1
 
 [node name="CloudBack" type="TextureRect" parent="SplashScreen" unique_id=331623814]
@@ -161,7 +161,7 @@ offset_left = -3072.0
 offset_top = -1429.0
 offset_right = 3067.0
 offset_bottom = 5268.0
-texture = ExtResource("8_07qjo")
+texture = ExtResource("10_5crmw")
 expand_mode = 1
 
 [node name="CloudFront" type="TextureRect" parent="SplashScreen" unique_id=1092272127]
@@ -170,7 +170,7 @@ offset_left = -3072.0
 offset_top = -593.0
 offset_right = 3067.0
 offset_bottom = 5268.0
-texture = ExtResource("9_csc74")
+texture = ExtResource("11_vip53")
 expand_mode = 1
 
 [node name="Title" type="RichTextLabel" parent="SplashScreen" unique_id=1297249770]
@@ -178,7 +178,7 @@ layout_mode = 0
 offset_left = -2204.0
 offset_top = -1068.0
 offset_right = 2183.0
-theme = ExtResource("2_2p5wx")
+theme = ExtResource("12_aba2y")
 theme_override_colors/default_color = Color(0, 0, 0.3647059, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_y = 60
@@ -193,7 +193,7 @@ offset_left = -1133.0
 offset_top = 560.0
 offset_right = 1139.0
 offset_bottom = 856.0
-theme = ExtResource("2_2p5wx")
+theme = ExtResource("12_aba2y")
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 200
 bbcode_enabled = true
@@ -207,7 +207,7 @@ offset_left = -3072.0
 offset_top = -593.0
 offset_right = 3067.0
 offset_bottom = 5268.0
-texture = ExtResource("7_s0vvy")
+texture = ExtResource("13_s34b1")
 expand_mode = 1
 
 [node name="Gradient" type="TextureRect" parent="SplashScreen" unique_id=2142744525]
@@ -226,15 +226,15 @@ stream = SubResource("AudioStreamRandomizer_yu4e8")
 pitch_scale = 4.0
 
 [node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=1635535797]
-stream = ExtResource("7_2oetw")
+stream = ExtResource("15_cg0xl")
 volume_db = 6.0
 
 [node name="Static" type="AudioStreamPlayer" parent="Audio" unique_id=1230646244]
-stream = ExtResource("11_yu4e8")
+stream = ExtResource("16_rb5sq")
 volume_db = -5.0
 
 [node name="Bubbles" type="AudioStreamPlayer" parent="Audio" unique_id=126425551]
-stream = ExtResource("15_qlqwe")
+stream = ExtResource("17_heusg")
 volume_db = 10.0
 
 [connection signal="pressed" from="IntroScreen/PlayButton" to="IntroScreen/PlayButton" method="_on_pressed"]

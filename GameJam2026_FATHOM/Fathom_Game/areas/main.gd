@@ -9,6 +9,7 @@ extends Node2D
 @onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
 @onready var night_overlay: CanvasLayer = $NightOverlay
 @onready var rod: Rod = $Rod
+@onready var switch_menu_buttons: Control = $CanvasLayer/SwitchMenuButtons
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
 var casting_bound_top:float = 320
@@ -43,34 +44,11 @@ func _ready() -> void:
 
 
 func _process(delta:float) -> void:
-	#press E to open/close inventory
 	if Input.is_action_just_pressed("open_inventory"):
-		if not FishingManager.is_idle():
-			return
-			
-		detective_window.visible = false
-			
-		if inventory.visible:
-			inventory.ui_drop_out()
-			rod.can_cast = true
-		else:
-			inventory.visible = true
-			rod.can_cast = false
-			inventory.reset()
-			
+		toggle_inventory()
+
 	if Input.is_action_just_pressed("open_detective_window"):
-		if player.is_fishing:
-			return
-			
-		inventory.visible = false
-			
-		if detective_window.visible:
-			detective_window.ui_drop_out()
-			rod.can_cast = true
-		else:
-			rod.can_cast = false
-			detective_window.visible = true
-			
+		toggle_detective_window()
 	
 
 
@@ -203,3 +181,37 @@ func _reset_world() -> void:
 	rod.can_cast = true
 	sparkle_spawn_timer.start()
 	evidence_spawn_timer.start()
+
+
+func toggle_inventory() -> void:
+		if not FishingManager.is_idle():
+			return
+			
+		detective_window.visible = false
+			
+		if inventory.visible:
+			inventory.ui_drop_out()
+			rod.can_cast = true
+		else:
+			inventory.visible = true
+			rod.can_cast = false
+			inventory.reset()
+
+func toggle_detective_window() -> void:
+		if player.is_fishing:
+			return
+			
+		inventory.visible = false
+			
+		if detective_window.visible:
+			detective_window.ui_drop_out()
+			rod.can_cast = true
+		else:
+			rod.can_cast = false
+			detective_window.visible = true
+
+func _on_inventory_button_pressed() -> void:
+	toggle_inventory()
+
+func _on_detective_button_pressed() -> void:
+	toggle_detective_window()

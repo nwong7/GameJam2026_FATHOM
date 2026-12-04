@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://fishing/items/oddities/ciggs.png" id="4_qjyq4"]
 [ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://player/inventory/audio/crunch1.mp3" id="5_kpdmy"]
 [ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://player/inventory/ui_button.gd" id="5_o7g6g"]
-[ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/unused_audio/select.wav" id="10_4gjfx"]
-[ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/unused_audio/click2.mp3" id="11_o7g6g"]
+[ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="10_4gjfx"]
+[ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="11_o7g6g"]
 [ext_resource type="AudioStream" uid="uid://dm6q82sqe4aat" path="res://deduction/clues/audio/clank.mp3" id="12_vw0w2"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vw0w2"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi1t0eua6shdo"
-path="res://.godot/imported/Rect_UI_BG.png-9672064b039ad4aff6ec9981b0ac9966.ctex"
+uid="uid://orhxrwrrmmgy"
+path="res://.godot/imported/magnify.png-79c0818574a636a53b82dbe6b546ab03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/sprites/Rect_UI_BG.png"
-dest_files=["res://.godot/imported/Rect_UI_BG.png-9672064b039ad4aff6ec9981b0ac9966.ctex"]
+source_file="res://deduction/magnify.png"
+dest_files=["res://.godot/imported/magnify.png-79c0818574a636a53b82dbe6b546ab03.ctex"]
 
 [params]
 

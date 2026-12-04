@@ -2,12 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://areas/sprites/background_beta.png" id="1_vr8sl"]
 [ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://miscellaneous/fonts/dogicapixelbold.ttf" id="2_4hvr3"]
-[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menus/sprites/Square_UI_BG.png" id="3_4hvr3"]
-[ext_resource type="Script" uid="uid://bnauy8mr6lvr7" path="res://menus/scripts/ControlVol.gd" id="4_qgb2d"]
+[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menu_screens/sprites/Square_UI_BG.png" id="3_4hvr3"]
+[ext_resource type="Script" uid="uid://bnauy8mr6lvr7" path="res://menu_screens/scripts/ControlVol.gd" id="4_qgb2d"]
 [ext_resource type="FontFile" uid="uid://b5k6vwgpvbsp7" path="res://miscellaneous/fonts/dogicapixel.ttf" id="4_v28st"]
-[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menus/sprites/Rect_UI_BG.png" id="5_48jx4"]
-[ext_resource type="Script" uid="uid://7y7cr622c6bq" path="res://menus/scripts/Audio-Stuff/incdec_vol.gd" id="5_rln8k"]
-[ext_resource type="Script" uid="uid://4nng3u3f5iih" path="res://menus/scripts/PHold_Back.gd" id="5_rrjrp"]
+[ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menu_screens/sprites/Rect_UI_BG.png" id="5_48jx4"]
+[ext_resource type="Script" uid="uid://7y7cr622c6bq" path="res://menu_screens/scripts/Audio-Stuff/incdec_vol.gd" id="5_rln8k"]
+[ext_resource type="Script" uid="uid://4nng3u3f5iih" path="res://menu_screens/scripts/PHold_Back.gd" id="5_rrjrp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nglej"]
 atlas = ExtResource("1_vr8sl")

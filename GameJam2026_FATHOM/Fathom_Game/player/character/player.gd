@@ -1,8 +1,8 @@
 class_name Player
 extends Character
 
-@onready var mood_bar: Control = $"../CanvasLayer/Mood Bar/NinePatchRect/TextureProgressBar"
-@onready var mood_title: Label = $"../CanvasLayer/Mood Bar/NinePatchRect/Mood Title"
+@onready var mood_bar: Control = $"../CanvasLayer/SanityBar/NinePatchRect/TextureProgressBar"
+@onready var mood_title: Label = $"../CanvasLayer/SanityBar/NinePatchRect/Mood Title"
 
 const MOOD_SUNLIT:Texture2D = preload("uid://bq134mfandsru")
 const MOOD_TWILIGHT:Texture2D = preload("uid://csyhp75usrlma")

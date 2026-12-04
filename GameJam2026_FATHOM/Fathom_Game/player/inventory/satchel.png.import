@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0adgn88hk6lu"
-path="res://.godot/imported/Square_UI_BG.png-5f60aca60b2b65ce11229c05943a6583.ctex"
+uid="uid://ddxqy7k602ijk"
+path="res://.godot/imported/satchel.png-4d637e93e3ac0d274133491d60026288.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/sprites/Square_UI_BG.png"
-dest_files=["res://.godot/imported/Square_UI_BG.png-5f60aca60b2b65ce11229c05943a6583.ctex"]
+source_file="res://player/inventory/satchel.png"
+dest_files=["res://.godot/imported/satchel.png-4d637e93e3ac0d274133491d60026288.ctex"]
 
 [params]
 
