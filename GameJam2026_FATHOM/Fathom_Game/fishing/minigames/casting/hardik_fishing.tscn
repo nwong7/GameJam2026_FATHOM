@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cuuii52e2l2u4"]
 
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="1_4ykx5"]
 [ext_resource type="Script" uid="uid://b7ckeniksyg10" path="res://fishing/minigames/reeling/scripts/target.gd" id="1_yg247"]
 [ext_resource type="Script" uid="uid://cdfheg1k583t4" path="res://fishing/minigames/reeling/scripts/moving_bar.gd" id="2_kck2w"]
 [ext_resource type="AudioStream" uid="uid://bf1g0l77h7uog" path="res://fishing/minigames/casting/audio/boop.mp3" id="3_kck2w"]
@@ -21,14 +22,17 @@ offset_bottom = 500.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="QTE" unique_id=665536766]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+[node name="Background" type="NinePatchRect" parent="QTE" unique_id=1807010208]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -5.0
+offset_right = 42.0
+offset_bottom = 405.0
+texture = ExtResource("1_4ykx5")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
 
 [node name="Target" type="ColorRect" parent="QTE" unique_id=508910836]
 layout_mode = 1
@@ -59,7 +63,6 @@ offset_right = 20.00003
 offset_bottom = -191.77502
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.80863005, 0, 0.33045813, 1)
 script = ExtResource("2_kck2w")
 
 [node name="Audio" type="Node" parent="." unique_id=1607599923]

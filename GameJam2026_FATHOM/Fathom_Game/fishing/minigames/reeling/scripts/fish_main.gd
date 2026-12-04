@@ -6,6 +6,7 @@ extends Node2D
 @onready var rod: Rod = $"../../Rod"
 @onready var player: Player = %Player
 @onready var detective_window: DetectiveWindow = %DetectiveWindow
+@onready var inside: Sprite2D = $outside/RigidBody2D/inside
 
 
 var is_active:float = false
@@ -32,9 +33,11 @@ func _on_timer_timeout() -> void:
 	if is_on_bar:
 		%TextureProgressBar.value += 2
 		_play($Audio/ReelingIn)
+		inside.modulate = Color(1, 1, 1, 1)
 	else:
 		%TextureProgressBar.value -= 3
 		$Audio/ReelingIn.stop()
+		inside.modulate = Color(1, 1, 1, 0.3)
 	if %TextureProgressBar.value >= difficulty:
 		is_active = false
 		visible = false

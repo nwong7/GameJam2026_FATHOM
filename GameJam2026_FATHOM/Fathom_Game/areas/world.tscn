@@ -95,6 +95,8 @@ position = Vector2(115, -70)
 [node name="SanityBar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
 
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
+offset_top = -3.0
+offset_bottom = -3.0
 
 [node name="CastingCounter" type="Control" parent="CanvasLayer" unique_id=2029400915]
 layout_mode = 3
@@ -107,9 +109,9 @@ offset_bottom = 122.0
 [node name="Label" type="Label" parent="CanvasLayer/CastingCounter" unique_id=880904405]
 layout_mode = 0
 offset_left = 75.0
-offset_top = 128.0
+offset_top = 127.0
 offset_right = 212.0
-offset_bottom = 191.0
+offset_bottom = 190.0
 theme = ExtResource("10_w7kh3")
 text = "Casts
 30/30"

@@ -21,12 +21,13 @@ texture = ExtResource("1_rhlvu")
 
 [node name="Label" type="Label" parent="NinePatchRect" unique_id=2090640577]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 13.0
 offset_top = 132.0
-offset_right = 114.0
-offset_bottom = 157.0
+offset_right = 115.0
+offset_bottom = 161.0
 theme = ExtResource("2_1la2e")
 text = "Bait"
+horizontal_alignment = 1
 
 [node name="Icon" type="TextureRect" parent="NinePatchRect" unique_id=377656338]
 custom_minimum_size = Vector2(80, 80)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bprd1a3rmyupf"
-path="res://.godot/imported/progress_background.png-e881aaf14718bfee8cce6824ebbefff5.ctex"
+uid="uid://dwedbh1tk4bvs"
+path="res://.godot/imported/progress_bar_fill.png-14c2b80f8534d48df9866df39fcf5119.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fishing/minigames/reeling/sprites/progress_background.png"
-dest_files=["res://.godot/imported/progress_background.png-e881aaf14718bfee8cce6824ebbefff5.ctex"]
+source_file="res://fishing/minigames/reeling/sprites/progress_bar_fill.png"
+dest_files=["res://.godot/imported/progress_bar_fill.png-14c2b80f8534d48df9866df39fcf5119.ctex"]
 
 [params]
 

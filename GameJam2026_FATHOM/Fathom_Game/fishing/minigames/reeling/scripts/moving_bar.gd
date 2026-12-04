@@ -4,7 +4,7 @@ extends ColorRect
 # Bar Speed: determines speed of moving bar, replace 200 with actual fish/item attribute when ready
 @export var bar_speed:float = 200
 @onready var target: FishingQTETarget = $"../Target"
-@onready var background: ColorRect = $"../Background"
+@onready var background: NinePatchRect = $"../Background"
 @onready var hardik_fishing: Node2D = $"../.."
 @onready var reeling_game: ReelingGameMain = $"../../../ReelingGame"
 @onready var wait_timer: Timer = $"../../WaitTime"
