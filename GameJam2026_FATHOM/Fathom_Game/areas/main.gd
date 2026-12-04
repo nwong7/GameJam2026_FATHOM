@@ -118,6 +118,8 @@ func generate() -> void:
 
 func generate_evidence() -> void:
 	
+	if detective_window.num_evidence_collected >= ItemDatabase.evidence_item_database.size():
+		return
 	
 	#create new ripple object
 	var sparkle_spawn_point: Vector2 = Vector2(randf_range(casting_bound_left, casting_bound_right), randf_range(casting_bound_top, casting_bound_bottom))

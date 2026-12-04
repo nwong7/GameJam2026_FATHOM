@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg2ejfa08jnhk"
-path="res://.godot/imported/Sky2.png-381e3de94ab4646e45376045362224f7.ctex"
+uid="uid://drfdbb4icj8gg"
+path="res://.godot/imported/Sky1.png-338bc678e01c073ac76ebf873751ba38.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/sprites/Sky2.png"
-dest_files=["res://.godot/imported/Sky2.png-381e3de94ab4646e45376045362224f7.ctex"]
+source_file="res://menus/sprites/sky/Sky1.png"
+dest_files=["res://.godot/imported/Sky1.png-338bc678e01c073ac76ebf873751ba38.ctex"]
 
 [params]
 

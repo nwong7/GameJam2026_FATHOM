@@ -20,7 +20,7 @@ var equipped_index: int = -1
 var num_evidence_collected: int = 0
 
 var ui_initial_pos: Vector2
-var ui_slide_offset: Vector2 = Vector2(1000, 0)
+var ui_slide_offset: Vector2 = Vector2(1152, 0)
 var ui_slide_time: float = 0.5
 
 
@@ -148,7 +148,7 @@ func slide_out() -> void:
 	
 func ui_drop_out() -> void:
 	var tween = get_tree().create_tween()
-	tween.tween_property(self, "global_position", global_position + Vector2(0, 20), 0.2).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "global_position", global_position + Vector2(0, 20), 0.1).set_ease(Tween.EASE_OUT)
 	tween.finished.connect(ui_reset)
 	
 func ui_reset() -> void:

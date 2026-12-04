@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxy5t2nn1e3ro"
-path="res://.godot/imported/Ocean0.png-fe3080b35095f6e7b5db59781563c0aa.ctex"
+uid="uid://pkgff2i2coc8"
+path="res://.godot/imported/Sky0.png-e04d34fa2c198b95bf38faa60c5e4ce5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://menus/sprites/Ocean0.png"
-dest_files=["res://.godot/imported/Ocean0.png-fe3080b35095f6e7b5db59781563c0aa.ctex"]
+source_file="res://menus/sprites/sky/Sky0.png"
+dest_files=["res://.godot/imported/Sky0.png-e04d34fa2c198b95bf38faa60c5e4ce5.ctex"]
 
 [params]
 
