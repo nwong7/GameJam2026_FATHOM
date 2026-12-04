@@ -19,12 +19,12 @@ func _ready() -> void:
 			child.set_color()
 			index += 1
 
-
-func _process(delta: float) -> void:
-	
-	if Input.is_action_just_pressed("ui_accept"):
-		add_evidence(EvidenceDatabase.puzzle_1_database[index])
-		index += 1
+#for puzzle testing, gives evidence automatically with space
+#func _process(delta: float) -> void:
+	#
+	#if Input.is_action_just_pressed("ui_accept"):
+		#add_evidence(EvidenceDatabase.puzzle_1_database[index])
+		#index += 1
 
 func check_solved() -> bool:
 	for child in panel_container.get_children():

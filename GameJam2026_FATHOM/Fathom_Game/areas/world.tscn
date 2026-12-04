@@ -86,12 +86,6 @@ scale = Vector2(0.99999994, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270456923]
 
-[node name="HardikFishing" parent="CanvasLayer" unique_id=214884881 instance=ExtResource("5_w7kh3")]
-position = Vector2(94, -76)
-
-[node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
-position = Vector2(115, -70)
-
 [node name="SanityBar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
 
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
@@ -180,6 +174,12 @@ Double Click to Equip Bait
 Right Click to Eat"
 script = ExtResource("10_i2psn")
 
+[node name="HardikFishing" parent="CanvasLayer" unique_id=214884881 instance=ExtResource("5_w7kh3")]
+position = Vector2(396, 456)
+
+[node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
+position = Vector2(396, 453)
+
 [node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
 unique_name_in_owner = true
 visible = false
@@ -255,6 +255,7 @@ pitch_scale = 6.0
 stream = ExtResource("24_wevk8")
 volume_db = 6.0
 
+[connection signal="align_minigames" from="." to="." method="_on_align_minigames"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/DetectiveButton" to="." method="_on_detective_button_pressed"]
 [connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]

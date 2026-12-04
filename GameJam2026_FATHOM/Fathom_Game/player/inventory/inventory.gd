@@ -76,6 +76,7 @@ func _on_item_list_item_selected(index: int) -> void:
 	_play($"Audio/Select")
 	var selected_item:Item = item_array[index]
 	icon.texture = selected_item.icon
+	title.visible = true
 	title.text = selected_item.name
 	description.text = selected_item.description
 	panel.visible = true
@@ -90,11 +91,11 @@ func _on_item_list_item_selected(index: int) -> void:
 	
 	match selected_item.rarity:
 		Item.ItemRarity.Common:
-			rarity.text = "※··"
+			rarity.text = "Common"
 		Item.ItemRarity.Rare:
-			rarity.text = "※※·"
+			rarity.text = "Rare"
 		Item.ItemRarity.Epic:
-			rarity.text = "※※※"
+			rarity.text = "Epic"
 	
 	flavors.text = "Flavors:  "
 	for flavor in selected_item.tastes:
@@ -113,6 +114,7 @@ func _on_item_list_item_activated(index: int) -> void:
 
 func reset() -> void:
 	icon.texture = null
+	title.visible = false
 	title.text = ""
 	description.text = ""
 	panel.visible = false

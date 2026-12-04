@@ -5,6 +5,7 @@ extends Node2D
 @onready var hardik_fishing: FishingQTEMovingBar = $"../CanvasLayer/HardikFishing/QTE/MovingBar"
 @onready var rod: Rod = $"../Rod"
 @onready var lifetime: Timer = $Lifetime
+@onready var world: Main = $".."
 
 
 var item:Item  #should be set to some fish value by code
@@ -17,14 +18,13 @@ func _ready() -> void:
 	
 	if item.type == Item.ItemType.Evidence:
 		sprite.play("evidence")
-		lifetime.wait_time = 20000
+		lifetime.wait_time = 20
 	
 	elif item.rarity == Item.ItemRarity.Rare:
 		sprite.play("rare")
 	
 	elif item.rarity == Item.ItemRarity.Epic:
 		sprite.play("epic")
-
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("cast"):
@@ -33,6 +33,7 @@ func _process(delta: float) -> void:
 			return
 		var cursor = get_global_mouse_position()
 		if global_position.distance_to(cursor) <= mouse_tollerance:
+			world.emit_signal("align_minigames", global_position)
 			hardik_fishing.emit_signal("begin", item)
 			rod.can_cast = false
 			queue_free()

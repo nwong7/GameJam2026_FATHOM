@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dakcs6lcjfbmp" path="res://fishing/items/fish/normal/fishy.png" id="6_qg26m"]
 [ext_resource type="Script" uid="uid://bt0go7vnti7md" path="res://fishing/minigames/reeling/scripts/fish.gd" id="6_ufnxn"]
 [ext_resource type="Texture2D" uid="uid://b1w2kgcl8jesh" path="res://fishing/minigames/reeling/sprites/progress_bar_background.png" id="7_e5q0r"]
-[ext_resource type="Texture2D" uid="uid://dwedbh1tk4bvs" path="res://fishing/minigames/reeling/sprites/progress_bar_fill.png" id="8_50ghk"]
+[ext_resource type="Texture2D" uid="uid://bu5v8c75c4oct" path="res://fishing/minigames/reeling/sprites/progress_bar_fill.png" id="8_50ghk"]
 [ext_resource type="AudioStream" uid="uid://baspioo8ewsv" path="res://fishing/minigames/reeling/audio/sadness.mp3" id="9_drff0"]
 [ext_resource type="AudioStream" uid="uid://b4rfl6xpsu8o" path="res://fishing/minigames/reeling/audio/victory.mp3" id="10_6jotc"]
 [ext_resource type="AudioStream" uid="uid://bgii06qjr34ac" path="res://fishing/minigames/reeling/audio/reeling.mp3" id="11_1dged"]
@@ -25,7 +25,7 @@ size = Vector2(400, 342.8578)
 script = ExtResource("1_h57pm")
 
 [node name="outside" type="Sprite2D" parent="." unique_id=273664537]
-position = Vector2(300, 300)
+position = Vector2(2, -196)
 texture = ExtResource("2_hbqbd")
 
 [node name="GrooveJoint2D" type="GrooveJoint2D" parent="outside" unique_id=1885132884]
@@ -38,7 +38,7 @@ initial_offset = 95.0
 [node name="StaticBody2D" type="StaticBody2D" parent="outside" unique_id=1002339063]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="outside/StaticBody2D" unique_id=1589561720]
-position = Vector2(0, 1.5)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_nuk3x")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="outside" unique_id=755961627]
@@ -53,7 +53,7 @@ scale = Vector2(1, 1.5)
 texture = ExtResource("2_sdupj")
 
 [node name="fish" type="Sprite2D" parent="." unique_id=1976442840]
-position = Vector2(300, 300)
+position = Vector2(2, -196)
 scale = Vector2(0.07, 0.07)
 vframes = 2
 frame = 1
@@ -74,10 +74,10 @@ shape = SubResource("RectangleShape2D_65mf3")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=441146652]
 unique_name_in_owner = true
-offset_left = 323.0
-offset_top = 121.0
-offset_right = 339.0
-offset_bottom = 479.0
+offset_left = 25.0
+offset_top = -375.0
+offset_right = 41.0
+offset_bottom = -17.0
 value = 25.0
 fill_mode = 3
 texture_under = ExtResource("7_e5q0r")

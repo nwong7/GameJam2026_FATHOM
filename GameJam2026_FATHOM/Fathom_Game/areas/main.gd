@@ -1,15 +1,7 @@
 class_name Main
 extends Node2D
 
-@onready var inventory: Inventory = %Inventory
-@onready var detective_window: DetectiveWindow = %DetectiveWindow
-@onready var player: Player = %Player
-@onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
-@onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
-@onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
-@onready var night_overlay: CanvasLayer = $NightOverlay
-@onready var rod: Rod = $Rod
-@onready var switch_menu_buttons: Control = $CanvasLayer/SwitchMenuButtons
+signal align_minigames(pos: Vector2)
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
 var casting_bound_top:float = 320
@@ -27,6 +19,17 @@ var _rare_rarity_chance: float = 30
 var ending_triggered: bool = false
 var pending_ending: String = ""
 var evidence_ending = false
+@onready var hardik_fishing: Node2D = $CanvasLayer/HardikFishing
+@onready var reeling_game: ReelingGameMain = $CanvasLayer/ReelingGame
+@onready var inventory: Inventory = %Inventory
+@onready var detective_window: DetectiveWindow = %DetectiveWindow
+@onready var player: Player = %Player
+@onready var sparkle_spawn_timer: Timer = $SparkleSpawnTimer
+@onready var evidence_spawn_timer: Timer = $EvidenceSpawnTimer
+@onready var cast_label: Label = $CanvasLayer/CastingCounter/Label
+@onready var night_overlay: CanvasLayer = $NightOverlay
+@onready var rod: Rod = $Rod
+@onready var switch_menu_buttons: Control = $CanvasLayer/SwitchMenuButtons
 
 func _ready() -> void:
 	inventory.visible = false
@@ -50,7 +53,10 @@ func _process(delta:float) -> void:
 	if Input.is_action_just_pressed("open_detective_window"):
 		toggle_detective_window()
 	
-
+	if Input.is_action_just_pressed("ui_accept"):
+		var database_selected = ItemDatabase.normal_common_item_database
+		var new_item := database_selected.pick_random().duplicate() as Item
+		inventory._on_new_item_added(new_item)
 
 func generate() -> void:
 	
@@ -215,3 +221,12 @@ func _on_inventory_button_pressed() -> void:
 
 func _on_detective_button_pressed() -> void:
 	toggle_detective_window()
+
+
+func _on_align_minigames(pos: Vector2) -> void:
+	hardik_fishing.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
+	#
+	#reeling_game.rigid_body.freeze = true
+	#reeling_game.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
+	#await get_tree().physics_frame
+	#reeling_game.rigid_body.freeze = false

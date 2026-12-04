@@ -7,6 +7,7 @@ extends Node2D
 @onready var player: Player = %Player
 @onready var detective_window: DetectiveWindow = %DetectiveWindow
 @onready var inside: Sprite2D = $outside/RigidBody2D/inside
+@onready var rigid_body: RigidBody2D = $outside/RigidBody2D
 
 
 var is_active:float = false
@@ -27,6 +28,9 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	is_on_bar = false
 
 func _on_timer_timeout() -> void:
+	print(rigid_body.linear_velocity)
+	print(rigid_body.angular_velocity)
+	
 	if !is_active:
 		return
 		
@@ -69,6 +73,7 @@ func _on_timer_timeout() -> void:
 		FishingManager.set_state(FishingManager.State.IDLE)
 
 func _on_begin(item: Item) -> void:
+	
 	FishingManager.set_state(FishingManager.State.REELING)
 	visible = true
 	is_active = true
