@@ -1,0 +1,10 @@
+res://menus/Intro_Scene.tscn
+res://night/scripts/analogue_clock.gd
+res://night/scripts/night_overlay.gd
+res://night/NightOverlay.tscn
+res://miscellaneous/main_theme.tres
+res://areas/world.tscn
+res://player/bait/item_selector.tscn
+res://menus/scripts/help_popup.gd
+res://player/rod/rod.gd
+res://areas/main.gd
