@@ -4,49 +4,81 @@
 [ext_resource type="Script" uid="uid://ck0a3si1g0s6m" path="res://player/sanity/sanity_bar.gd" id="1_ojd84"]
 [ext_resource type="Texture2D" uid="uid://bane1v7n1x2ce" path="res://player/sanity/rounded_banner.png" id="1_ps67j"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_mf8a4"]
+[ext_resource type="Texture2D" uid="uid://b1w2kgcl8jesh" path="res://fishing/minigames/reeling/sprites/progress_bar_background.png" id="5_1wyug"]
+[ext_resource type="Texture2D" uid="uid://bu5v8c75c4oct" path="res://fishing/minigames/reeling/sprites/progress_bar_fill.png" id="6_7l8fq"]
 
-[node name="SanityBar" type="Control" unique_id=1205025232]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Button" type="Button" unique_id=1233529281]
+offset_left = -104.0
+offset_top = -60.0
+offset_right = 109.0
+offset_bottom = 151.0
+theme = ExtResource("2_mf8a4")
+icon = ExtResource("1_ps67j")
+expand_icon = true
 script = ExtResource("1_ojd84")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=396191583]
+[node name="Icon" type="TextureRect" parent="." unique_id=1515049861]
 layout_mode = 0
-offset_left = 58.0
-offset_top = -59.0
-offset_right = 286.0
-offset_bottom = 150.0
-mouse_filter = 1
-texture = ExtResource("1_ps67j")
+offset_left = 69.0
+offset_top = 41.0
+offset_right = 137.0
+offset_bottom = 111.0
+texture = ExtResource("1_g7d6n")
+expand_mode = 1
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="NinePatchRect" unique_id=793278413]
+[node name="MoodTitle" type="Label" parent="." unique_id=1456973598]
 layout_mode = 0
-offset_left = 78.0
-offset_top = 68.0
-offset_right = 127.0
-offset_bottom = 114.0
-scale = Vector2(1.3978884, 1.5239928)
-theme = ExtResource("2_mf8a4")
-value = 50.0
-nine_patch_stretch = true
-texture_under = ExtResource("1_g7d6n")
-tint_progress = Color(0.26666668, 0.26666668, 0.26666668, 0.39215687)
-
-[node name="Mood Title" type="Label" parent="NinePatchRect" unique_id=1456973598]
-layout_mode = 0
-offset_top = 132.0
-offset_right = 227.0
-offset_bottom = 177.0
+offset_left = -9.0
+offset_top = 133.0
+offset_right = 218.0
+offset_bottom = 178.0
 mouse_filter = 1
 theme = ExtResource("2_mf8a4")
 theme_override_font_sizes/font_size = 24
 text = "Sunlit"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MainBar" type="TextureProgressBar" parent="." unique_id=1398908361]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 120.0
+offset_right = 222.0
+offset_bottom = 478.0
+rotation = 1.5707964
+scale = Vector2(1, 0.44000033)
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("5_1wyug")
+texture_progress = ExtResource("6_7l8fq")
+tint_progress = Color(1.4981923, 0.29582196, 1.4841841, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1376713083]
+layout_mode = 0
+offset_left = 39.999996
+offset_top = 120.00001
+offset_right = 80.0
+offset_bottom = 160.0
+scale = Vector2(0.039999396, 0.3599951)
+color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=275747455]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 120.0
+offset_right = 111.0
+offset_bottom = 160.0
+scale = Vector2(0.039999396, 0.3599951)
+color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=218387549]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 119.99999
+offset_right = 158.0
+offset_bottom = 160.0
+scale = Vector2(0.039999396, 0.3599951)
+color = Color(0.85490197, 0.85490197, 0.85490197, 1)
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

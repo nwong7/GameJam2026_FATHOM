@@ -28,9 +28,6 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	is_on_bar = false
 
 func _on_timer_timeout() -> void:
-	print(rigid_body.linear_velocity)
-	print(rigid_body.angular_velocity)
-	
 	if !is_active:
 		return
 		

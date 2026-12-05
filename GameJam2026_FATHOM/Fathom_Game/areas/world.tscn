@@ -86,11 +86,11 @@ scale = Vector2(0.99999994, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270456923]
 
-[node name="SanityBar" parent="CanvasLayer" unique_id=143135082 instance=ExtResource("4_qfnet")]
-
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
-offset_top = -3.0
-offset_bottom = -3.0
+offset_left = 850.0
+offset_top = 142.0
+offset_right = -302.0
+offset_bottom = 142.0
 
 [node name="CastingCounter" type="Control" parent="CanvasLayer" unique_id=2029400915]
 layout_mode = 3
@@ -110,6 +110,14 @@ theme = ExtResource("10_w7kh3")
 text = "Casts
 30/30"
 horizontal_alignment = 1
+
+[node name="SanityBar" parent="CanvasLayer" unique_id=143135082 node_paths=PackedStringArray("hover_sound", "press_sound") instance=ExtResource("4_qfnet")]
+offset_left = 109.0
+offset_top = -140.0
+offset_right = 333.0
+offset_bottom = 71.0
+hover_sound = NodePath("../../Audio/Hover")
+press_sound = NodePath("../../Audio/Select")
 
 [node name="SwitchMenuButtons" type="Control" parent="CanvasLayer" unique_id=1947291443]
 layout_mode = 3
@@ -249,6 +257,7 @@ visible = false
 
 [node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=359269672]
 stream = SubResource("AudioStreamRandomizer_umlij")
+volume_db = -8.0
 pitch_scale = 6.0
 
 [node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
