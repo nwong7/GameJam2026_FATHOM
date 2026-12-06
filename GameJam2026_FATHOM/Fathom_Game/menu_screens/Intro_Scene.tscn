@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://drfdbb4icj8gg" path="res://menu_screens/sprites/sky/Sky1.png" id="10_5crmw"]
 [ext_resource type="Texture2D" uid="uid://bg2ejfa08jnhk" path="res://menu_screens/sprites/sky/Sky2.png" id="11_vip53"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="12_aba2y"]
+[ext_resource type="FontFile" uid="uid://bgsfacqpwn8i3" path="res://miscellaneous/fonts/Pixelout.ttf" id="13_heusg"]
 [ext_resource type="Texture2D" uid="uid://bxy5t2nn1e3ro" path="res://menu_screens/sprites/ocean/Ocean0.png" id="13_s34b1"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="14_bjust"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="15_cg0xl"]
@@ -175,16 +176,18 @@ expand_mode = 1
 
 [node name="Title" type="RichTextLabel" parent="SplashScreen" unique_id=1297249770]
 layout_mode = 0
-offset_left = -2204.0
-offset_top = -1068.0
-offset_right = 2183.0
+offset_left = -2493.0
+offset_top = -719.0
+offset_right = 2626.0
+offset_bottom = 664.0
 theme = ExtResource("12_aba2y")
-theme_override_colors/default_color = Color(0, 0, 0.3647059, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_y = 60
-theme_override_font_sizes/normal_font_size = 1000
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(9.1448425e-07, 0.2479777, 0.61141104, 0.6627451)
+theme_override_constants/shadow_offset_y = 37
+theme_override_fonts/normal_font = ExtResource("13_heusg")
+theme_override_font_sizes/normal_font_size = 1200
 bbcode_enabled = true
-text = "[shake]FATHOM"
+text = "FATHOM"
 horizontal_alignment = 1
 
 [node name="Instruct" type="RichTextLabel" parent="SplashScreen" unique_id=252601293]
@@ -194,7 +197,7 @@ offset_top = 560.0
 offset_right = 1139.0
 offset_bottom = 856.0
 theme = ExtResource("12_aba2y")
-theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/default_color = Color(0.08235294, 0.3254902, 0.6509804, 0.6627451)
 theme_override_font_sizes/normal_font_size = 200
 bbcode_enabled = true
 text = "[wave amp=70.0 freq=3.0 connected=1]press any key"
