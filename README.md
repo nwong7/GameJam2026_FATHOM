@@ -9,7 +9,7 @@ Press Kit Link
 # Gameplay Explanation
 
 # Main Roles
-- [Procedural Content Generation](https://github.com/nwong7/GameJam2026_FATHOM/edit/main/README.md#procedural-content-generation-josh-tompkins-nutt) [Josh Tompkins-Nutt]
+- [Procedural Content Generation](https://github.com/nwong7/GameJam2026_FATHOM/main/README.md#procedural-content-generation-josh-tompkins-nutt) [Josh Tompkins-Nutt]
 - AI and Behavior Design [Noah Wong]
 - Vendor System Game Logic [Lucas Gobaco]
 - Night System Game Logic [Eleni Chatzigeorgiou]
