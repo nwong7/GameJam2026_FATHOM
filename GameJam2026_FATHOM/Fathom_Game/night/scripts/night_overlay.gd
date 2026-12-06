@@ -6,7 +6,6 @@ signal reset_requested
 @onready var time_label: Label = $Clock/TimeLabel
 @onready var fade: ColorRect = $Fade
 @onready var night_count: Label = $NightCount
-@onready var analog_clock: AnalogClock = $CanvasLayer/AnalogClock
 
 func _ready() -> void:
 	fade.modulate.a = 0.0
@@ -14,10 +13,6 @@ func _ready() -> void:
 	NightManager.night_start.connect(func(n): night_label.text = "Night %d" % n)
 	NightManager.time_changed.connect(func(_m): time_label.text = NightManager.get_time())
 	NightManager.night_end.connect(_on_night_end)
-
-func _on_time_changed(minutes: int) -> void:
-	time_label.text = NightManager.get_time()
-	analog_clock.set_time(NightManager.START_HOUR * 60 + minutes, minutes != 0)
 
 func _on_night_end(finished_night: int) -> void:
 	while not FishingManager.is_idle():

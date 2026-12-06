@@ -1,17 +1,17 @@
 class_name AnalogClock
 extends Control
-## Pixel-art analogue clock drawn in code
-## Call set_time() with total minutes since midnight (ex. 22*60 + minutes_passed).
+# pixel art analogue clock drawn in code
+# call set_time() with total minutes since midnight (ex. 22*60 + minutes_passed).
 
-@export_range(15, 63, 2) var grid_size: int = 31 # keep odd so there is a centre pixel
-@export var pixel_scale: int = 4 # match the scale of your other art
+@export_range(15, 63, 2) var grid_size: int = 31 # keep odd so it is centered
+@export var pixel_scale: int = 4
 @export var fill_color := Color.BLACK
 @export var rim_color := Color.WHITE
 @export var tick_color := Color.WHITE
 @export var hour_hand_color := Color.WHITE
 @export var minute_hand_color := Color(1.0, 1.0, 1.0, 1.0)
 @export var rim_thickness: int = 2
-@export var sweep_time := 1.0 # 0 = hands snap/tick; try 0.3 for a short glide
+@export var sweep_time := 1.0 # 0 = hands snap
 
 var _display_minutes := 0.0
 var _tween: Tween
@@ -20,6 +20,10 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(grid_size, grid_size) * pixel_scale
 	size = custom_minimum_size
 	_display_minutes = float(NightManager.START_HOUR * 60)
+	NightManager.time_changed.connect(_on_time_changed)
+
+func _on_time_changed(minutes: int) -> void:
+	set_time(NightManager.START_HOUR * 60 + minutes, minutes != 0)
 
 func set_time(total_minutes: float, animate := true) -> void:
 	if _tween:
@@ -38,7 +42,7 @@ func _draw() -> void:
 	var c: int = grid_size / 2
 	var center := Vector2i(c, c)
 	var r: int = c
-
+	
 	# Face + rim (pixel circle)
 	for y in range(-r, r + 1):
 		for x in range(-r, r + 1):
@@ -47,8 +51,8 @@ func _draw() -> void:
 				continue
 			var inner: int = (r - rim_thickness) * (r - rim_thickness) + (r - rim_thickness)
 			_px(center + Vector2i(x, y), rim_color if d > inner else fill_color)
-
-	# Hour ticks (longer at 12, 3, 6, 9)
+	
+	# hour ticks
 	for i in 12:
 		var dir := _dir(i / 12.0 * TAU)
 		var major := i % 3 == 0
@@ -56,7 +60,7 @@ func _draw() -> void:
 		var to_r: float = r - rim_thickness - 1.0
 		_line(center + _round(dir * from_r), center + _round(dir * to_r), tick_color)
 
-	# Hands (angle 0 = 12 o'clock, clockwise)
+	# hands
 	var hour_angle := _display_minutes / 720.0 * TAU
 	var minute_angle := _display_minutes / 60.0 * TAU
 	var hour_tip := center + _round(_dir(hour_angle) * r * 0.5)
