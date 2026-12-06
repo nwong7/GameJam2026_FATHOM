@@ -30,7 +30,7 @@ func _on_night_end(finished_night: int) -> void:
 	
 	NightManager.start_night()
 	await _fade_to(0.0, 1.5)
-	
+
 func _fade_to(alpha: float, duration: float) -> void:
 	var t := create_tween()
 	t.tween_property(fade, "modulate:a", alpha, duration)

@@ -25,7 +25,7 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("cast") and can_cast:
+	if Input.is_action_just_pressed("cast") and can_cast and not _mouse_over_blocker():
 		var cursor = get_global_mouse_position()
 		if cursor.x >= casting_bound_left and cursor.x <= casting_bound_right and cursor.y <= casting_bound_bottom and cursor.y >= casting_bound_top:
 			target = cursor
@@ -50,6 +50,14 @@ func _process(delta: float) -> void:
 		string_end_point.global_position += motion
 			
 		line_2d.set_point_position(1, line_2d.to_local(string_end_point.global_position))
+
+func _mouse_over_blocker() -> bool:
+	var hovered := get_viewport().gui_get_hovered_control()
+	while hovered:
+		if hovered.is_in_group("blocks_cast"):
+			return true
+		hovered = hovered.get_parent() as Control
+	return false
 
 func _play(player:AudioStreamPlayer2D) -> void:
 	if !player.playing:
