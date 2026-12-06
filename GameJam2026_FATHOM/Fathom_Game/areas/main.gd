@@ -30,6 +30,8 @@ var evidence_ending = false
 @onready var night_overlay: CanvasLayer = $NightOverlay
 @onready var rod: Rod = $Rod
 @onready var switch_menu_buttons: Control = $CanvasLayer/SwitchMenuButtons
+@onready var analog_clock: AnalogClock = $CanvasLayer/AnalogClock
+@onready var help_popup: HelpPopup = $CanvasLayer/HelpPopUp
 
 func _ready() -> void:
 	inventory.visible = false
@@ -47,6 +49,10 @@ func _ready() -> void:
 
 
 func _process(delta:float) -> void:
+	var screen_open := inventory.visible or detective_window.visible
+	analog_clock.visible = not screen_open
+	help_popup.visible = not screen_open
+	
 	if Input.is_action_just_pressed("open_inventory"):
 		toggle_inventory()
 
@@ -154,7 +160,7 @@ func _on_evidence_spawn_timer_timeout() -> void:
 
 # Freeze the world while a fishing minigame is running
 func _on_fishing_state_changed(new_state: int) -> void:
-	var idle := new_state == FishingManager.State.IDLE
+	var idle : bool = new_state == FishingManager.State.IDLE
 	if (idle and not NightManager.running):
 		rod.can_cast = false
 		
