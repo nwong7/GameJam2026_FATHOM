@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ee4y0np83wi3"]
+
+[ext_resource type="Script" uid="uid://jex6miqc1k65" path="res://portraits/scripts/character_portrait_system.gd" id="1_ffgsu"]
+[ext_resource type="Script" uid="uid://b4vt4g474isst" path="res://portraits/scripts/character_portrait.gd" id="2_fhiaa"]
+[ext_resource type="Texture2D" uid="uid://tlsqglvi2huj" path="res://portraits/assets/npc/Audrey.png" id="2_fwk0k"]
+
+[node name="CharacterPortraitSystem" type="CanvasLayer" unique_id=882802010]
+script = ExtResource("1_ffgsu")
+
+[node name="CharacterPortrait" type="TextureRect" parent="." unique_id=1961919149]
+texture_filter = 2
+texture_repeat = 1
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 0
+texture = ExtResource("2_fwk0k")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_fhiaa")

@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
 [ext_resource type="Texture2D" uid="uid://c156jl5grv4rn" path="res://areas/sprites/bg_stars.png" id="18_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
+[ext_resource type="PackedScene" uid="uid://ee4y0np83wi3" path="res://portraits/character_portrait_system.tscn" id="20_to5v5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -178,6 +179,9 @@ offset_bottom = 648.0
 texture = ExtResource("18_xgqkh")
 
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
+
+[node name="CharacterPortraitSystem" parent="." unique_id=882802010 instance=ExtResource("20_to5v5")]
+visible = false
 
 [connection signal="timeout" from="SparkleSpawnTimer" to="." method="_on_sparkle_spawn_timer_timeout"]
 [connection signal="timeout" from="EvidenceSpawnTimer" to="." method="_on_evidence_spawn_timer_timeout"]

@@ -2,6 +2,7 @@ extends Control
 
 @export var ending_dialogue: DialogueDefinition
 @export_file("*.tscn") var next_scene_path: String
+@export var character_portrait: Texture2D
 
 @onready var dialog_manager: DialogManager = $DialogManager
 @onready var fade: ColorRect = $Fade
@@ -20,6 +21,7 @@ func _play_cutscene() -> void:
 	tween.tween_property(fade, "modulate:a", 0.0, 2.0)
 	await tween.finished
 	await get_tree().create_timer(1.0).timeout
+	SignalBus.character_portrait_requested.emit(character_portrait)
 	dialog_manager.start_dialogue(ending_dialogue)
 
 

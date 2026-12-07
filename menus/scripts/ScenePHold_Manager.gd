@@ -20,6 +20,7 @@ func push_scene( play_scene: String):
 
 func set_canvas_layers_visible(node: Node, visible: bool):
 	if node is CanvasLayer:
+		print("ScenePHold: ", node.get_path(), " -> ", visible)
 		if visible:
 			node.show()
 		else:
