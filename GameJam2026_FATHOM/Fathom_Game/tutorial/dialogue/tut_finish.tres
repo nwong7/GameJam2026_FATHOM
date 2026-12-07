@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://cnvjas3ru3cfx"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_1gvdb"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="2_xh6ew"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="3_3neqk"]
+
+[sub_resource type="Resource" id="Resource_fk7wk"]
+script = ExtResource("2_xh6ew")
+text = "That's all I can teach you."
+characters_per_second = 45.0
+use_shake = true
+shake_level = 15.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_dfr5e"]
+script = ExtResource("2_xh6ew")
+text = "The night begins. Thirty casts. Watch your mood."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("3_3neqk")
+dialogue_id = &"\"tut_finish\""
+lines = Array[ExtResource("2_xh6ew")]([SubResource("Resource_fk7wk"), SubResource("Resource_dfr5e")])
+border_texture = ExtResource("1_1gvdb")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"

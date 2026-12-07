@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cnruxtmpassal"]
+
+[ext_resource type="PackedScene" uid="uid://dvic4vstwgw2" path="res://dialogue/dialog_manager.tscn" id="1_deg8n"]
+[ext_resource type="PackedScene" uid="uid://c667g57y4vpc" path="res://tutorial/tutorial_dialogue_system.tscn" id="2_orru6"]
+
+[node name="DialogManager" unique_id=1631786219 instance=ExtResource("1_deg8n")]
+dialog_system_scene = ExtResource("2_orru6")
