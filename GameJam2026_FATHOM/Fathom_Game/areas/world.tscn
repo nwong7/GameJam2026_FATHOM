@@ -35,6 +35,10 @@
 [ext_resource type="Resource" uid="uid://dcixjfiqu0e28" path="res://tutorial/dialogue/tut_evidence.tres" id="32_h4crp"]
 [ext_resource type="Resource" uid="uid://rcj7yiect2ay" path="res://tutorial/dialogue/tut_detective.tres" id="33_egkxo"]
 [ext_resource type="Resource" uid="uid://cnvjas3ru3cfx" path="res://tutorial/dialogue/tut_finish.tres" id="34_i6wx7"]
+[ext_resource type="Script" uid="uid://cfhirit17k6kh" path="res://enemy/enemy_director.gd" id="36_h4crp"]
+[ext_resource type="PackedScene" uid="uid://chq64qbp4aect" path="res://enemy/jumpscare_overlay.tscn" id="37_egkxo"]
+[ext_resource type="AudioStream" uid="uid://bmcmuj2qk0u8o" path="res://menu_screens/audio/distortion_horror.mp3" id="37_i6wx7"]
+[ext_resource type="PackedScene" uid="uid://w5k7qo167bbh" path="res://popup_enemy/popup_enemy_director.tscn" id="39_i6wx7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -292,6 +296,14 @@ finish = ExtResource("34_i6wx7")
 
 [node name="TutorialDialogue" parent="." unique_id=1631786219 instance=ExtResource("27_msdvn")]
 layer = 50
+
+[node name="EnemyDirector" type="Node" parent="." unique_id=966214995]
+script = ExtResource("36_h4crp")
+warning_sound = ExtResource("37_i6wx7")
+
+[node name="JumpscareOverlay" parent="." unique_id=635239559 instance=ExtResource("37_egkxo")]
+
+[node name="PopupEnemyDirector" parent="." unique_id=1160869360 instance=ExtResource("39_i6wx7")]
 
 [connection signal="align_minigames" from="." to="." method="_on_align_minigames"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]

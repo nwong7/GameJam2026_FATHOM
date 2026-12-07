@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://kwh6sunkp3uk"]
+
+[ext_resource type="Script" uid="uid://d4g487ctu2qsd" path="res://popup_enemy.gd" id="1_6x62n"]
+[ext_resource type="Texture2D" uid="uid://gnax7rg823ie" path="res://popup_enemy/sprites/Audrey.png" id="2_6s80x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqk3j"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0can3"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tdi7"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(2560, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7ebp"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(0, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bji2q"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(1280, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqin0"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(2560, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycgor"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(0, 2560, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jnlm"]
+atlas = ExtResource("2_6s80x")
+region = Rect2(1280, 2560, 1280, 1280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r17m6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqk3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0can3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tdi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7ebp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bji2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqin0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycgor")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jnlm")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="PopupEnemy" type="Control" unique_id=1958722252]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6x62n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1978766637]
+position = Vector2(60, 60)
+sprite_frames = SubResource("SpriteFrames_r17m6")
+animation = &"idle"

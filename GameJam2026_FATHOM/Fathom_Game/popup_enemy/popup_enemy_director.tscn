@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://w5k7qo167bbh"]
+
+[ext_resource type="Script" uid="uid://bq75wi4cg77sb" path="res://popup_enemy/popup_enemy_director.gd" id="1_678xs"]
+[ext_resource type="Texture2D" uid="uid://gnax7rg823ie" path="res://popup_enemy/sprites/Audrey.png" id="2_eba12"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysvuo"]
+atlas = ExtResource("2_eba12")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kkkf"]
+atlas = ExtResource("2_eba12")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et15e"]
+atlas = ExtResource("2_eba12")
+region = Rect2(2560, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2xyq"]
+atlas = ExtResource("2_eba12")
+region = Rect2(0, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utn7j"]
+atlas = ExtResource("2_eba12")
+region = Rect2(1280, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3682j"]
+atlas = ExtResource("2_eba12")
+region = Rect2(2560, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3woc"]
+atlas = ExtResource("2_eba12")
+region = Rect2(0, 2560, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bnuq"]
+atlas = ExtResource("2_eba12")
+region = Rect2(1280, 2560, 1280, 1280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_678xs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysvuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kkkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et15e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2xyq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utn7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3682j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3woc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bnuq")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PopupEnemyDirector" type="Node" unique_id=1160869360]
+script = ExtResource("1_678xs")
+
+[node name="SequenceTimer" type="Timer" parent="." unique_id=1574596831]
+one_shot = true
+
+[node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1399485257]
+layer = 30
+
+[node name="Screen" type="Control" parent="PopupLayer" unique_id=2120553439]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 646.0
+mouse_filter = 2
+
+[node name="PopupContainer" type="Control" parent="PopupLayer/Screen" unique_id=1099278191]
+anchors_preset = 0
+offset_right = 1156.0
+offset_bottom = 650.0
+mouse_filter = 2
+
+[node name="FullScreenEnemy" type="AnimatedSprite2D" parent="PopupLayer/Screen" unique_id=427215644]
+visible = false
+position = Vector2(578, 265)
+sprite_frames = SubResource("SpriteFrames_678xs")

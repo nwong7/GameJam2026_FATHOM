@@ -29,7 +29,7 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("cast") and can_cast and not _mouse_over_blocker():
+	if Input.is_action_just_pressed("cast") and can_cast and not _mouse_over_blocker() and not _mouse_over_enemy():
 		var cursor = get_global_mouse_position()
 		if cursor.x >= casting_bound_left and cursor.x <= casting_bound_right and cursor.y <= casting_bound_bottom and cursor.y >= casting_bound_top:
 			target = cursor
@@ -66,3 +66,20 @@ func _mouse_over_blocker() -> bool:
 func _play(player:AudioStreamPlayer2D) -> void:
 	if !player.playing:
 		player.play()
+
+func _mouse_over_enemy() -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = get_global_mouse_position()
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	query.collision_mask = 0x7FFFFFFF
+
+	var space_state := get_world_2d().direct_space_state
+	var results := space_state.intersect_point(query, 16)
+
+	for result in results:
+		var collider = result.collider
+		if collider is Node and collider.is_in_group("enemies"):
+			return true
+
+	return false
