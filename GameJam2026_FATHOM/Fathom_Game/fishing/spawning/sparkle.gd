@@ -21,10 +21,10 @@ func _ready() -> void:
 		lifetime.wait_time = 20
 	
 	elif item.rarity == Item.ItemRarity.Rare:
-		modulate = Color.SADDLE_BROWN
+		modulate = Color.GOLD
 	
 	elif item.rarity == Item.ItemRarity.Epic:
-		modulate = Color.DARK_GOLDENROD
+		modulate = Color.REBECCA_PURPLE
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("cast"):

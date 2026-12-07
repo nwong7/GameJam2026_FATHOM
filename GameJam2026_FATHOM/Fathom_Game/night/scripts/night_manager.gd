@@ -3,11 +3,13 @@ extends Node
 signal night_start(night: int)
 signal time_changed(minutes: int)
 signal night_end(night: int)
+signal max_nights()
 
 const START_HOUR := 22
 const TOTAL_MINUTES := 7*60 #10pm to 5am is 7 hours
 const TICK_MINUTES := 10 # 10 minutes steps
 const SEC_PER_TICK := 5.0
+const MAX_NIGHTS := 10
 
 var night: int = 1
 var minutes_passed : int = 0
@@ -20,6 +22,9 @@ func _ready() -> void:
 	add_child(_timer)
 	
 func start_night() -> void:
+	if night > MAX_NIGHTS:
+		stop()
+		max_nights.emit()
 	minutes_passed = 0
 	running = true
 	_timer.start()

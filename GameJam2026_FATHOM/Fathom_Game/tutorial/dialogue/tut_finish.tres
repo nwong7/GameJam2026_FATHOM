@@ -6,20 +6,35 @@
 
 [sub_resource type="Resource" id="Resource_fk7wk"]
 script = ExtResource("2_xh6ew")
-text = "That's all I can teach you."
+text = "Oh one more thing!"
 characters_per_second = 45.0
 use_shake = true
 shake_level = 15.0
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
+[sub_resource type="Resource" id="Resource_h26o0"]
+script = ExtResource("2_xh6ew")
+text = "After each night, you'll get a chance to visit the tackle shop.  They have a couple bits and bobs that'll hopefully make your life a little easier."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_l47li"]
+script = ExtResource("2_xh6ew")
+text = "Still, most people don't last long out here.  I'd give a hardy fisher like you 10 days before the waves break your spirits."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_h4crp"]
+script = ExtResource("2_xh6ew")
+text = "If you can, do tell me when you dive off the deep end.  It'd be a shame to let a fine boat like yours go to waste."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
 [sub_resource type="Resource" id="Resource_dfr5e"]
 script = ExtResource("2_xh6ew")
-text = "The night begins. Thirty casts. Watch your mood."
+text = "Whelp.  The night begins. 20 casts. Make em count Detective."
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [resource]
 script = ExtResource("3_3neqk")
 dialogue_id = &"\"tut_finish\""
-lines = Array[ExtResource("2_xh6ew")]([SubResource("Resource_fk7wk"), SubResource("Resource_dfr5e")])
+lines = Array[ExtResource("2_xh6ew")]([SubResource("Resource_fk7wk"), SubResource("Resource_h26o0"), SubResource("Resource_l47li"), SubResource("Resource_h4crp"), SubResource("Resource_dfr5e")])
 border_texture = ExtResource("1_1gvdb")
 metadata/_custom_type_script = "uid://ufobpvru6nx5"

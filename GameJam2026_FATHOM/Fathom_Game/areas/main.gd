@@ -12,7 +12,7 @@ var casting_bound_right:float = 1120
 
 # Keep track of casts
 var cast_count: int = 0
-const CAST_LIMIT: int = 30
+const CAST_LIMIT: int = 20
 var cast_limit: int = CAST_LIMIT
 var bonus_casts: int = 0
 
@@ -49,6 +49,7 @@ func _ready() -> void:
 	FishingManager.set_state(FishingManager.State.IDLE)
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
 	
+	NightManager.max_nights.connect(_trigger_ending.bind("res://endings/ending_bad.tscn"))
 	NightManager.night = 1
 	night_overlay.reset_requested.connect(_reset_world)
 	NightManager.night_end.connect(_stop_activity)
@@ -148,7 +149,7 @@ func count_cast() -> void:
 	cast_label.text = "Casts\n{0}/{1}".format([cast_limit - cast_count, cast_limit])
 	
 	if (cast_count == cast_limit and player.mood < 100):
-		_trigger_ending("res://endings/ending_bad.tscn")
+		$NightOverlay._on_night_end(NightManager.night)
 
 func _on_player_mood_change(_value: float) -> void:
 	if player.mood >= 100:

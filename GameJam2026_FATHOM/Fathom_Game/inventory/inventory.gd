@@ -93,9 +93,9 @@ func _on_item_list_item_selected(index: int) -> void:
 		Item.ItemRarity.Common:
 			rarity.text = "[color=WHITE]Common"
 		Item.ItemRarity.Rare:
-			rarity.text = "[color=SADDLE_BROWN]Rare"
+			rarity.text = "[color=GOLD]Rare"
 		Item.ItemRarity.Epic:
-			rarity.text = "[color=DARK_GOLDENROD]Epic"
+			rarity.text = "[color=REBECCA_PURPLE]Epic"
 	
 	flavors.text = "Flavors:  "
 	for flavor in selected_item.tastes:
