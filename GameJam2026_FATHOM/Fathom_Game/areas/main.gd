@@ -74,8 +74,8 @@ func _process(_delta:float) -> void:
 	if Input.is_action_just_pressed("open_detective_window"):
 		toggle_detective_window()
 	
-	if Input.is_action_just_pressed("ui_accept"):
-		generate_evidence()
+	#if Input.is_action_just_pressed("ui_accept"):
+		#generate_evidence()
 		#var database_selected = ItemDatabase.creepy_epic_item_database
 		#var new_item := database_selected.pick_random().duplicate() as Item
 		#inventory._on_new_item_added(new_item)
