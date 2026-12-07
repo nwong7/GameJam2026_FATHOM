@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://u43jn8d1w2wr" path="res://night/scripts/analog_clock.gd" id="3_hcik3"]
 
 [node name="NightOverlay" type="CanvasLayer" unique_id=1071488370]
-layer = 100
 script = ExtResource("1_7u5uk")
 
 [node name="Clock" type="Control" parent="." unique_id=341425260]
@@ -38,6 +37,7 @@ script = ExtResource("3_hcik3")
 metadata/_custom_type_script = "uid://u43jn8d1w2wr"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=532800162]
+visibility_layer = 7
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

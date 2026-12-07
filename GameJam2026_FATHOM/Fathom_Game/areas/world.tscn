@@ -85,6 +85,7 @@ position = Vector2(573, 220)
 scale = Vector2(0.99999994, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270456923]
+layer = 2
 
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
 offset_left = 850.0
@@ -166,9 +167,11 @@ hover_sound = NodePath("../../../Audio/Hover")
 press_sound = NodePath("../../../Audio/Select")
 
 [node name="HardikFishing" parent="CanvasLayer" unique_id=214884881 instance=ExtResource("5_w7kh3")]
+z_index = 100
 position = Vector2(396, 456)
 
 [node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
+z_index = 100
 position = Vector2(396, 453)
 
 [node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
@@ -239,6 +242,7 @@ offset_bottom = 648.0
 texture = ExtResource("18_xgqkh")
 
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
+layer = 0
 
 [node name="Audio" type="Node" parent="." unique_id=2022325607]
 
