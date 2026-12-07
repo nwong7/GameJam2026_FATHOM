@@ -3,6 +3,7 @@ extends Control
 
 var num_evidence_collected = 0
 @onready var description: NinePatchRect = $Description
+@onready var desc_background: TextureRect = $Description/Background
 @onready var desc_label: RichTextLabel = $Description/RichTextLabel
 @onready var title_label: Label = $Description/Label
 @onready var clue_grid: TileGrid = $PanelContainer/GridContainer
@@ -20,7 +21,7 @@ func _ready() -> void:
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:
 	title_label.text = evidence_btn.evidence.name
 	desc_label.text = evidence_btn.evidence.desc
-	description.texture = evidence_btn.evidence.background
+	desc_background.texture = evidence_btn.evidence.background
 	description.visible = true
 	
 	if not evidence_btn.given_clues:

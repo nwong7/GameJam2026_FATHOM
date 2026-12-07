@@ -23,6 +23,7 @@ var coins: int = 0
 @onready var mood_bar: Control = $"../CanvasLayer/SanityBar/MainBar"
 @onready var mood_title: Label = $"../CanvasLayer/SanityBar/MoodTitle"
 @onready var icon: TextureRect = $"../CanvasLayer/SanityBar/Icon"
+@onready var percentage: Label = $"../CanvasLayer/SanityBar/Percentage"
 
 func _ready() -> void:
 	_on_mood_change(0)
@@ -48,6 +49,7 @@ func _on_mood_change(value: float) -> void:
 		icon.texture = MOOD_SUNLIT
 		
 	mood_bar.value = mood
+	percentage.text = String.num(mood, 0) + "%"
 
 func add_coins(amount: int) -> void:
 	coins += amount

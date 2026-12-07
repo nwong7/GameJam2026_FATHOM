@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://bsfwrn7telys" path="res://deduction/evidence/evidence_btn.gd" id="3_hhq8p"]
 [ext_resource type="AudioStream" uid="uid://d1xjqy6yvrkg1" path="res://miscellaneous/general_audio/click.wav" id="4_0bp4d"]
 [ext_resource type="AudioStream" uid="uid://l0oy8mb400kl" path="res://deduction/evidence/audio/warble.mp3" id="4_l7ewm"]
-[ext_resource type="PackedScene" uid="uid://cepp50ddy2u2a" path="res://deduction/puzzles/thumbtack.tscn" id="6_jg8dn"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l7ewm"]
 random_volume_offset_db = 3.0
@@ -38,20 +37,6 @@ volume_db = -5.0
 
 [node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=2008469867]
 stream = SubResource("AudioStreamRandomizer_hhq8p")
-
-[node name="TextureRect" parent="." unique_id=1071582754 instance=ExtResource("6_jg8dn")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 32.0
-offset_top = 7.0
-offset_right = 72.0
-offset_bottom = 47.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]
