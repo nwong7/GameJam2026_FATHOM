@@ -6,6 +6,7 @@ signal puzzle_solved()
 
 var index = 0
 var evidence_btn_scene := preload("uid://da0meynh3bg24")
+var thumbtack_scene := preload("uid://cepp50ddy2u2a")
 @export var answers: Array[Clue] = []
 @onready var corkboard: NinePatchRect = $Corkboard
 @onready var detective_window: DetectiveWindow = $"../../.."
@@ -48,9 +49,13 @@ func add_evidence(new_evidence: Evidence) -> void:
 	new_btn.evidence = new_evidence
 	self.add_child(new_btn)
 	
+	var new_tack := thumbtack_scene.instantiate()
+	self.add_child(new_tack)
+	
 	for child in corkboard.get_children():
 		if not child.is_in_group("evidence_btn"):
 			new_btn.global_position = child.global_position
+			new_tack.global_position = child.global_position
 			new_btn.connect("pressed", _on_evidence_btn_pressed.bind(new_btn))
 			detective_window.num_evidence_collected += 1
 			child.queue_free()

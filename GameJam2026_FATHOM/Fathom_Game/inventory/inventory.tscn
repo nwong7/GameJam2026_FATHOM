@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dbs1b2gs44kkj"]
 
-[ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://player/inventory/inventory.gd" id="1_lvvmf"]
+[ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://inventory/inventory.gd" id="1_lvvmf"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_egg3t"]
 [ext_resource type="Texture2D" uid="uid://rlgat1x4ji66" path="res://miscellaneous/sprites/cancel.png" id="2_ekvhm"]
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="3_qjyq4"]
 [ext_resource type="Texture2D" uid="uid://dof6ttrpm0x01" path="res://miscellaneous/sprites/arrow_left.png" id="4_6hvyv"]
-[ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://player/inventory/audio/beepbeep.mp3" id="4_krngk"]
+[ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://inventory/audio/beepbeep.mp3" id="4_krngk"]
 [ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://fishing/items/oddities/ciggs.png" id="4_qjyq4"]
-[ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://player/inventory/audio/crunch1.mp3" id="5_kpdmy"]
-[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://player/inventory/ui_button.gd" id="5_o7g6g"]
+[ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://inventory/audio/crunch1.mp3" id="5_kpdmy"]
+[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="5_o7g6g"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="10_4gjfx"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="11_o7g6g"]
 
@@ -121,11 +121,12 @@ text = "40'"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Rarity" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer/PanelContainer" unique_id=1749116700]
+[node name="Rarity" type="RichTextLabel" parent="InventoryRect/PanelContainer/VBoxContainer/PanelContainer" unique_id=652703068]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
-text = "※※※"
-vertical_alignment = 1
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "Common"
 
 [node name="Icon" type="TextureRect" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=854463321]
 custom_minimum_size = Vector2(250, 250)
@@ -165,7 +166,7 @@ theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
 text = "Preferences:"
 
-[node name="Value" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer"]
+[node name="Value" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=1403865964]
 layout_mode = 2
 theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18

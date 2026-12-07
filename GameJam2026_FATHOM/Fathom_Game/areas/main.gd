@@ -22,6 +22,7 @@ var _rare_rarity_chance: float = 30
 var ending_triggered: bool = false
 var pending_ending: String = ""
 var evidence_ending = false
+
 @onready var hardik_fishing: Node2D = $CanvasLayer/HardikFishing
 @onready var reeling_game: ReelingGameMain = $CanvasLayer/ReelingGame
 @onready var inventory: Inventory = %Inventory

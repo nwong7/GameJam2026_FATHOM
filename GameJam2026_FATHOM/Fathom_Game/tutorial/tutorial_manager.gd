@@ -15,6 +15,7 @@ const SPARKLE_SCENE: PackedScene = preload("uid://ba6ubpiblmm01")
 @onready var main: Main = get_parent() as Main
 
 var _caught_fish := false
+var _tutorial_over: bool = false
 
 func begin() -> void:
 	if not enabled:
@@ -26,6 +27,9 @@ func begin() -> void:
 	main.rod.can_cast = false
 	_run()
 
+func _process(delta: float) -> void:
+	if not _tutorial_over and Input.is_action_just_pressed("skip_tutorial"):
+		_end_tutorial()
 
 func _run() -> void:
 	await _say(intro)
@@ -81,5 +85,12 @@ func _spawn_evidence_sparkle() -> void:
 
 
 func _end_tutorial() -> void:
+	_tutorial_over = true
 	NightManager.pause(false) #resume clock
 	main._reset_world() # reset casts, enabled rod, restart spawn timers
+	dialog_manager._on_dialogue_finished(dialog_manager.active_dialogue, dialog_manager.active_dialogue_id)
+	
+	var sparkle := main.get_child(-1) as Sparkle
+	if sparkle:
+		sparkle.queue_free()
+	queue_free()

@@ -7,7 +7,7 @@ extends Control
 @onready var description: RichTextLabel = $InventoryRect/PanelContainer/VBoxContainer/Description
 @onready var panel: PanelContainer = $InventoryRect/PanelContainer/VBoxContainer/PanelContainer
 @onready var size_label: Label = $InventoryRect/PanelContainer/VBoxContainer/PanelContainer/Size
-@onready var rarity: Label = $InventoryRect/PanelContainer/VBoxContainer/PanelContainer/Rarity
+@onready var rarity: RichTextLabel = $InventoryRect/PanelContainer/VBoxContainer/PanelContainer/Rarity
 @onready var flavors: Label = $InventoryRect/PanelContainer/VBoxContainer/Flavors
 @onready var preferences: Label = $InventoryRect/PanelContainer/VBoxContainer/Preferences
 @onready var value_label: Label = $InventoryRect/PanelContainer/VBoxContainer/Value
@@ -91,11 +91,11 @@ func _on_item_list_item_selected(index: int) -> void:
 	
 	match selected_item.rarity:
 		Item.ItemRarity.Common:
-			rarity.text = "Common"
+			rarity.text = "[color=WHITE]Common"
 		Item.ItemRarity.Rare:
-			rarity.text = "Rare"
+			rarity.text = "[color=SADDLE_BROWN]Rare"
 		Item.ItemRarity.Epic:
-			rarity.text = "Epic"
+			rarity.text = "[color=DARK_GOLDENROD]Epic"
 	
 	flavors.text = "Flavors:  "
 	for flavor in selected_item.tastes:

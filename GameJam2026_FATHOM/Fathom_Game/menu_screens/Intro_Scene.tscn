@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dfwmvp7hileqv" path="res://miscellaneous/fonts/Not Jam Mono Clean 11.ttf" id="4_081yf"]
 [ext_resource type="Texture2D" uid="uid://bi1t0eua6shdo" path="res://menu_screens/sprites/Rect_UI_BG.png" id="5_hqtoy"]
 [ext_resource type="Script" uid="uid://chgcoks5cxv7" path="res://menu_screens/scene_change_button.gd" id="6_ln3iy"]
-[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://player/inventory/ui_button.gd" id="7_heusg"]
+[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="7_heusg"]
 [ext_resource type="Script" uid="uid://d07pn860b7p8a" path="res://menu_screens/splash_screen.gd" id="8_2qkdx"]
 [ext_resource type="Texture2D" uid="uid://pkgff2i2coc8" path="res://menu_screens/sprites/sky/Sky0.png" id="9_mj488"]
 [ext_resource type="Texture2D" uid="uid://drfdbb4icj8gg" path="res://menu_screens/sprites/sky/Sky1.png" id="10_5crmw"]

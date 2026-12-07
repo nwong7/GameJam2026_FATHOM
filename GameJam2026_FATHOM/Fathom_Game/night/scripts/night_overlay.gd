@@ -7,6 +7,7 @@ signal reset_requested
 @onready var night_count: Label = $NightCount
 
 func _ready() -> void:
+	visible = true
 	fade.modulate.a = 0.0
 	night_count.modulate.a = 0.0
 	NightManager.night_start.connect(func(n): night_label.text = "Night %d" % n)

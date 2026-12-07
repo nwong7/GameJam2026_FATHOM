@@ -20,6 +20,7 @@ func _ready() -> void:
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:
 	title_label.text = evidence_btn.evidence.name
 	desc_label.text = evidence_btn.evidence.desc
+	description.texture = evidence_btn.evidence.background
 	description.visible = true
 	
 	if not evidence_btn.given_clues:

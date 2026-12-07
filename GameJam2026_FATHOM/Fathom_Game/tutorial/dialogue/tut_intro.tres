@@ -12,6 +12,11 @@ use_shake = true
 shake_level = 15.0
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
+[sub_resource type="Resource" id="Resource_h26o0"]
+script = ExtResource("2_2xyr7")
+text = "[Press Q to skip this tutorial]"
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
 [sub_resource type="Resource" id="Resource_67b4q"]
 script = ExtResource("2_2xyr7")
 text = "You may notice sparkles in the water. Click on a sparkle to cast your line."
@@ -41,6 +46,6 @@ metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 [resource]
 script = ExtResource("3_uvc1r")
 dialogue_id = &"\"tut_intro\""
-lines = Array[ExtResource("2_2xyr7")]([SubResource("Resource_fk7wk"), SubResource("Resource_67b4q"), SubResource("Resource_cak2f"), SubResource("Resource_lwkjr"), SubResource("Resource_bnoqv"), SubResource("Resource_xkksh")])
+lines = Array[ExtResource("2_2xyr7")]([SubResource("Resource_fk7wk"), SubResource("Resource_h26o0"), SubResource("Resource_67b4q"), SubResource("Resource_cak2f"), SubResource("Resource_lwkjr"), SubResource("Resource_bnoqv"), SubResource("Resource_xkksh")])
 border_texture = ExtResource("1_he0nh")
 metadata/_custom_type_script = "uid://ufobpvru6nx5"
