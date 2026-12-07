@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bfpinvw3sdn76"]
+
+[ext_resource type="Shader" uid="uid://c4p3ploncx73h" path="res://3d_cutscene_files/shaders/fisher_boy.tres" id="1_a67vv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vsxp2"]
+render_priority = 0
+shader = ExtResource("1_a67vv")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+material = SubResource("ShaderMaterial_vsxp2")
+size = Vector2(1, 1)
+
+[sub_resource type="Animation" id="Animation_a67vv"]
+resource_name = "Cutscene"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(6.633333, 6.653333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qt6tb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ea1g"]
+_data = {
+&"Cutscene": SubResource("Animation_a67vv"),
+&"RESET": SubResource("Animation_qt6tb")
+}
+
+[node name="MeshInstance3D" type="MeshInstance3D" unique_id=739300587]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1061604608]
+libraries/ = SubResource("AnimationLibrary_3ea1g")
+autoplay = &"Cutscene"
