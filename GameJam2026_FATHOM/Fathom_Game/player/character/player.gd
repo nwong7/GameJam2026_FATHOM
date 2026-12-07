@@ -52,3 +52,9 @@ func _on_mood_change(value: float) -> void:
 func add_coins(amount: int) -> void:
 	coins += amount
 	coins_change.emit(coins)
+
+func spend_coins(amount: int) -> bool:
+	if amount > coins:
+		return false
+	add_coins(-amount)
+	return true

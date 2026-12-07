@@ -13,6 +13,10 @@ var casting_bound_left:float = 70
 var casting_bound_right:float = 1120
 var can_cast:bool = true
 
+var catch_zone_bonus:float = 0
+var bar_speed_multiplier:float = 1.0
+var reel_bonus:float = 0
+
 var target: Vector2
 var direction:Vector2 = Vector2(1, 0)
 var movement_speed:float = 800

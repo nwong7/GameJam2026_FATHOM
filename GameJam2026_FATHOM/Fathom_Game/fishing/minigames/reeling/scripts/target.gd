@@ -14,5 +14,5 @@ func _ready() -> void:
 	set_green_area()
 	
 func set_green_area() -> void:
-	position.y = randf_range(qte_target_min_y, qte_target_max_y)
+	position.y = randf_range(qte_target_min_y, maxf(qte_target_min_y, 400 - fish_item_catch_size))
 	size.y = fish_item_catch_size

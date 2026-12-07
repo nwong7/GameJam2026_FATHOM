@@ -160,13 +160,17 @@ func _on_sell_button_pressed() -> void:
 	var selected := item_list.get_selected_items()
 	if selected.is_empty():
 		return
-	
-	var index: int = selected[0]
+	if sell_item(selected[0]):
+		reset()
+
+func sell_item(index: int) -> bool:
+	if index < 0 or index >= item_array.size():
+		return false
+
 	var item: Item = item_array[index]
-	
 	if item.type == Item.ItemType.Evidence:
-		return
-		
+		return false
+
 	player.add_coins(item.get_sell_price())
 	_on_item_removed(index)
-	reset()
+	return true

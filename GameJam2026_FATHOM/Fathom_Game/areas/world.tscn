@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="23_c5rhq"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="24_wevk8"]
+[ext_resource type="PackedScene" path="res://shop/shop.tscn" id="30_shop"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -254,6 +255,9 @@ texture = ExtResource("18_xgqkh")
 
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
 layer = 0
+
+[node name="Shop" parent="." instance=ExtResource("30_shop")]
+unique_name_in_owner = true
 
 [node name="Audio" type="Node" parent="." unique_id=2022325607]
 

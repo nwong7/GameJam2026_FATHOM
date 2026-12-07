@@ -12,6 +12,8 @@ var casting_bound_right:float = 1120
 # Keep track of casts
 var cast_count: int = 0
 const CAST_LIMIT: int = 30
+var cast_limit: int = CAST_LIMIT
+var bonus_casts: int = 0
 
 var _epic_rarity_chance: float = 10
 var _rare_rarity_chance: float = 30
@@ -134,9 +136,9 @@ func _on_sparkle_spawn_timer_timeout() -> void:
 func count_cast() -> void:
 	cast_count += 1
 	print("Fishing casts: ", cast_count)
-	cast_label.text = "Casts\n{0}/{1}".format([CAST_LIMIT - cast_count, CAST_LIMIT])
+	cast_label.text = "Casts\n{0}/{1}".format([cast_limit - cast_count, cast_limit])
 	
-	if (cast_count == CAST_LIMIT and player.mood < 100):
+	if (cast_count == cast_limit and player.mood < 100):
 		_trigger_ending("res://endings/ending_bad.tscn")
 
 func _on_player_mood_change(_value: float) -> void:
@@ -196,7 +198,9 @@ func _stop_activity(_night: int) -> void:
 # reset cast count after each night
 func _reset_world() -> void:
 	cast_count = 0
-	cast_label.text = "Casts\n{0}/{1}".format([CAST_LIMIT, CAST_LIMIT])
+	cast_limit = CAST_LIMIT + bonus_casts
+	bonus_casts = 0
+	cast_label.text = "Casts\n{0}/{1}".format([cast_limit, cast_limit])
 	rod.can_cast = true
 	sparkle_spawn_timer.start()
 	evidence_spawn_timer.start()

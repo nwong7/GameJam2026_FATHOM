@@ -16,6 +16,11 @@ func _on_night_end(finished_night: int) -> void:
 	while not FishingManager.is_idle():
 		await FishingManager.state_changed
 	await _fade_to(1.0,1.5)
+	
+	var shop := get_node_or_null("%Shop") as Shop
+	if shop:
+		await shop.open_shop()
+	
 	NightManager.night = finished_night +1
 	reset_requested.emit() # world reset
 	
