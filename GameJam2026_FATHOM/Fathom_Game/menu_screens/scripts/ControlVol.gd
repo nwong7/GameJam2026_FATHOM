@@ -28,7 +28,7 @@ func _ready():
 	color = lList[0].modulate
 	dark = color * 0.6
 
-func _process(delta: float):
+func _process(_delta: float):
 	for i in range(0, bars_active):
 		lList[i].modulate = color
 	for i in range(bars_active, 8):

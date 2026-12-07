@@ -6,7 +6,7 @@ const MOOD_TWILIGHT:Texture2D = preload("uid://csyhp75usrlma")
 const MOOD_MIDNIGHT:Texture2D = preload("uid://uw1egqj5axf2")
 const MOOD_ABYSS:Texture2D = preload("uid://4is4u23q0mho")
 const MOOD_TRENCHES:Texture2D = preload("uid://cir7oeb3mvmhr")
-
+@warning_ignore("unused_signal")
 signal mood_change(value:float)
 signal coins_change(value: int)
 
@@ -14,7 +14,7 @@ var _trenches_value:float = 100
 var _abyss_value:float = 60
 var _midnight_value:float = 30
 var _twilight_value:float = 10
-var _sunlit_value:float = 0
+#var _sunlit_value:float = 0
 
 var mood: float = 0
 var is_fishing:bool = false

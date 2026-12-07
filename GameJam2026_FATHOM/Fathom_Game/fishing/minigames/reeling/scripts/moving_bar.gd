@@ -23,6 +23,7 @@ var can_click:bool = false
 var was_cast_good:bool = false
 var item_trying_to_catch:Item
 	
+@warning_ignore("unused_signal")
 signal begin(item:Item)
 
 # Called when the node enters the scene tree for the first time.

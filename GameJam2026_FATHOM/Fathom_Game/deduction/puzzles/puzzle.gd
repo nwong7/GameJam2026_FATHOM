@@ -12,12 +12,12 @@ var evidence_btn_scene := preload("uid://da0meynh3bg24")
 @onready var panel_container: PanelContainer = $PanelContainer
 
 func _ready() -> void:
-	var index: int = 0
+	var slot_index: int = 0
 	for child in panel_container.get_children():
 		if child is ClueSlot:
-			child.desired_clue = answers[index]
+			child.desired_clue = answers[slot_index]
 			child.set_color()
-			index += 1
+			slot_index += 1
 
 #for puzzle testing, gives evidence automatically with space
 #func _process(delta: float) -> void:

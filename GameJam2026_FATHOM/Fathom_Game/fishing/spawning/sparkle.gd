@@ -26,7 +26,7 @@ func _ready() -> void:
 	elif item.rarity == Item.ItemRarity.Epic:
 		modulate = Color.MEDIUM_PURPLE
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("cast"):
 		# Ignore sparkle clicks while a minigame is running
 		if not FishingManager.is_idle():

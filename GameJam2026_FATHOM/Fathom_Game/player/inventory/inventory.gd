@@ -24,15 +24,16 @@ var ui_initial_pos: Vector2
 var ui_slide_offset: Vector2 = Vector2(1152, 0)
 var ui_slide_time: float = 0.5
 
-
+@warning_ignore("unused_signal")
 signal new_item_added(new_item: Item)
+@warning_ignore("unused_signal")
 signal item_removed(index_to_remove: int)
 
 func _ready() -> void:
 	ui_initial_pos = global_position
 	reset()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("eat") and visible:
 		eat()
 
@@ -80,7 +81,7 @@ func _on_item_list_item_selected(index: int) -> void:
 	description.text = selected_item.description
 	panel.visible = true
 	
-	var feet = selected_item.size / 12
+	var feet = floori(float(selected_item.size) / 12)
 	var inches = selected_item.size % 12
 	size_label.text = ""
 	if feet > 0:
@@ -126,9 +127,9 @@ func reset() -> void:
 	value_label.text = ""
 	item_list.deselect_all()
 
-func _play(player:AudioStreamPlayer) -> void:
-	if !player.playing:
-		player.play()
+func _play(audio_player:AudioStreamPlayer) -> void:
+	if !audio_player.playing:
+		audio_player.play()
 
 
 func _on_cancel_button_pressed() -> void:

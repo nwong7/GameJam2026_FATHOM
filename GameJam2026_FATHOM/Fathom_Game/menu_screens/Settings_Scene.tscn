@@ -8,6 +8,28 @@
 [ext_resource type="Script" uid="uid://7y7cr622c6bq" path="res://menu_screens/scripts/Audio-Stuff/incdec_vol.gd" id="5_rln8k"]
 [ext_resource type="Script" uid="uid://4nng3u3f5iih" path="res://menu_screens/scripts/PHold_Back.gd" id="5_rrjrp"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nglej"]
+atlas = ExtResource("1_vr8sl")
+region = Rect2(0, 0, 3584, 3584)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxe1w"]
+atlas = ExtResource("1_vr8sl")
+region = Rect2(0, 3584, 3584, 3584)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v28st"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nglej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxe1w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rrjrp"]
 size = Vector2(106, 173)
 
@@ -17,16 +39,15 @@ size = Vector2(132, 194)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48jx4"]
 size = Vector2(1202, 460)
 
-[node name="SettingsScene" type="Node2D" unique_id=748169942]
+[node name="SettingsScene" type="Node2D" unique_id=1749250370]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=911193080]
-offset_left = -2878.0
-offset_top = -1616.0
-offset_right = 2876.0
-offset_bottom = 1621.0
-color = Color(0, 0, 0, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=210313864]
+position = Vector2(-2.5, 0)
+scale = Vector2(1.7128907, 1)
+sprite_frames = SubResource("SpriteFrames_v28st")
+autoplay = "default"
 
-[node name="Label" type="Label" parent="." unique_id=300041006]
+[node name="Label" type="Label" parent="." unique_id=1559459215]
 offset_left = -1583.0
 offset_top = -1495.0
 offset_right = -1428.0
@@ -37,22 +58,22 @@ theme_override_font_sizes/font_size = 20
 text = "SETTINGS"
 metadata/_edit_use_anchors_ = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=695862944]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2097487387]
 zoom = Vector2(0.2, 0.2)
 
-[node name="Settting" type="Node2D" parent="." unique_id=72264120]
+[node name="Settting" type="Node2D" parent="." unique_id=393204479]
 
-[node name="Settings_BG" type="Sprite2D" parent="Settting" unique_id=373083202]
+[node name="Settings_BG" type="Sprite2D" parent="Settting" unique_id=1338398528]
 position = Vector2(70, 256)
 scale = Vector2(28, 17)
 texture = ExtResource("3_4hvr3")
 
-[node name="Volume" type="Node2D" parent="Settting" unique_id=644477573 node_paths=PackedStringArray("lNode")]
+[node name="Volume" type="Node2D" parent="Settting" unique_id=710106790 node_paths=PackedStringArray("lNode")]
 position = Vector2(165, -140)
 script = ExtResource("4_qgb2d")
 lNode = NodePath("Indicators")
 
-[node name="VolumeText" type="Label" parent="Settting/Volume" unique_id=582577176]
+[node name="VolumeText" type="Label" parent="Settting/Volume" unique_id=1511846416]
 offset_left = -1334.0001
 offset_top = -303.0
 offset_right = -1236.0001
@@ -62,11 +83,11 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "VOLUME: "
 
-[node name="Indicators" type="Node2D" parent="Settting/Volume" unique_id=2022115884]
+[node name="Indicators" type="Node2D" parent="Settting/Volume" unique_id=1776698640]
 position = Vector2(433, -288)
 scale = Vector2(1.5, 1.5)
 
-[node name="Label" type="Label" parent="Settting/Volume/Indicators" unique_id=1485782759]
+[node name="Label" type="Label" parent="Settting/Volume/Indicators" unique_id=982285929]
 offset_left = -468.0
 offset_right = -428.0
 offset_bottom = 23.0
@@ -75,7 +96,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label2" type="Label" parent="Settting/Volume/Indicators" unique_id=1662744406]
+[node name="Label2" type="Label" parent="Settting/Volume/Indicators" unique_id=1024374086]
 offset_left = -368.0
 offset_right = -328.0
 offset_bottom = 23.0
@@ -84,7 +105,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label3" type="Label" parent="Settting/Volume/Indicators" unique_id=1891580375]
+[node name="Label3" type="Label" parent="Settting/Volume/Indicators" unique_id=576412361]
 offset_left = -268.0
 offset_right = -228.0
 offset_bottom = 23.0
@@ -93,7 +114,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label4" type="Label" parent="Settting/Volume/Indicators" unique_id=2036821971]
+[node name="Label4" type="Label" parent="Settting/Volume/Indicators" unique_id=1921516292]
 offset_left = -168.0
 offset_right = -128.0
 offset_bottom = 23.0
@@ -102,7 +123,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label5" type="Label" parent="Settting/Volume/Indicators" unique_id=1728864656]
+[node name="Label5" type="Label" parent="Settting/Volume/Indicators" unique_id=1150920866]
 offset_left = -68.0
 offset_right = -28.0
 offset_bottom = 23.0
@@ -111,7 +132,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label6" type="Label" parent="Settting/Volume/Indicators" unique_id=1444161079]
+[node name="Label6" type="Label" parent="Settting/Volume/Indicators" unique_id=394562877]
 offset_left = 32.0
 offset_right = 72.0
 offset_bottom = 23.0
@@ -120,7 +141,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label7" type="Label" parent="Settting/Volume/Indicators" unique_id=672303195]
+[node name="Label7" type="Label" parent="Settting/Volume/Indicators" unique_id=1899858017]
 offset_left = 132.0
 offset_right = 172.0
 offset_bottom = 23.0
@@ -129,7 +150,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label8" type="Label" parent="Settting/Volume/Indicators" unique_id=767240357]
+[node name="Label8" type="Label" parent="Settting/Volume/Indicators" unique_id=1413672775]
 offset_left = 232.0
 offset_right = 272.0
 offset_bottom = 23.0
@@ -138,13 +159,13 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Increase" type="Area2D" parent="Settting/Volume" unique_id=893660354 node_paths=PackedStringArray("control")]
+[node name="Increase" type="Area2D" parent="Settting/Volume" unique_id=930235310 node_paths=PackedStringArray("control")]
 position = Vector2(20, -6)
 script = ExtResource("5_rln8k")
 back = false
 control = NodePath("..")
 
-[node name="Label3" type="Label" parent="Settting/Volume/Increase" unique_id=1575211854]
+[node name="Label3" type="Label" parent="Settting/Volume/Increase" unique_id=972530933]
 offset_left = 911.0
 offset_top = -323.0
 offset_right = 951.0
@@ -155,16 +176,16 @@ theme_override_font_sizes/font_size = 15
 text = ">
 "
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Volume/Increase" unique_id=84145463]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Volume/Increase" unique_id=633819120]
 position = Vector2(981, -232.5)
 shape = SubResource("RectangleShape2D_rrjrp")
 
-[node name="Decrease" type="Area2D" parent="Settting/Volume" unique_id=2066798882 node_paths=PackedStringArray("control")]
+[node name="Decrease" type="Area2D" parent="Settting/Volume" unique_id=1338987657 node_paths=PackedStringArray("control")]
 position = Vector2(-61, 11)
 script = ExtResource("5_rln8k")
 control = NodePath("..")
 
-[node name="Label2" type="Label" parent="Settting/Volume/Decrease" unique_id=2032014267]
+[node name="Label2" type="Label" parent="Settting/Volume/Decrease" unique_id=1935940001]
 offset_left = -393.00003
 offset_top = -346.00003
 offset_right = -353.00003
@@ -175,14 +196,14 @@ theme_override_font_sizes/font_size = 15
 text = "<
 "
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Volume/Decrease" unique_id=1047054097]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Volume/Decrease" unique_id=1444131075]
 position = Vector2(-310, -263)
 shape = SubResource("RectangleShape2D_rln8k")
 
-[node name="VFX" type="Node2D" parent="Settting" unique_id=1000696035]
+[node name="VFX" type="Node2D" parent="Settting" unique_id=1396362028]
 position = Vector2(25, 498)
 
-[node name="VFX" type="Label" parent="Settting/VFX" unique_id=780138761]
+[node name="VFX" type="Label" parent="Settting/VFX" unique_id=698215090]
 offset_left = -797.0
 offset_top = -443.0
 offset_right = -699.0
@@ -192,11 +213,11 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "VFX: "
 
-[node name="Indicators2" type="Node2D" parent="Settting/VFX" unique_id=1907039286]
+[node name="Indicators2" type="Node2D" parent="Settting/VFX" unique_id=1046058254]
 position = Vector2(598, -428)
 scale = Vector2(1.5, 1.5)
 
-[node name="Label" type="Label" parent="Settting/VFX/Indicators2" unique_id=498175688]
+[node name="Label" type="Label" parent="Settting/VFX/Indicators2" unique_id=1349809132]
 offset_left = -468.0
 offset_right = -428.0
 offset_bottom = 23.0
@@ -205,7 +226,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label2" type="Label" parent="Settting/VFX/Indicators2" unique_id=1344463418]
+[node name="Label2" type="Label" parent="Settting/VFX/Indicators2" unique_id=234408961]
 offset_left = -368.0
 offset_right = -328.0
 offset_bottom = 23.0
@@ -214,7 +235,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label3" type="Label" parent="Settting/VFX/Indicators2" unique_id=1396200721]
+[node name="Label3" type="Label" parent="Settting/VFX/Indicators2" unique_id=480041450]
 offset_left = -268.0
 offset_right = -228.0
 offset_bottom = 23.0
@@ -223,7 +244,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label4" type="Label" parent="Settting/VFX/Indicators2" unique_id=1221939245]
+[node name="Label4" type="Label" parent="Settting/VFX/Indicators2" unique_id=173138706]
 offset_left = -168.0
 offset_right = -128.0
 offset_bottom = 23.0
@@ -232,7 +253,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label5" type="Label" parent="Settting/VFX/Indicators2" unique_id=1452463449]
+[node name="Label5" type="Label" parent="Settting/VFX/Indicators2" unique_id=1148008992]
 offset_left = -68.0
 offset_right = -28.0
 offset_bottom = 23.0
@@ -241,7 +262,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label6" type="Label" parent="Settting/VFX/Indicators2" unique_id=1931113879]
+[node name="Label6" type="Label" parent="Settting/VFX/Indicators2" unique_id=1574457506]
 offset_left = 32.0
 offset_right = 72.0
 offset_bottom = 23.0
@@ -250,7 +271,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label7" type="Label" parent="Settting/VFX/Indicators2" unique_id=1427414055]
+[node name="Label7" type="Label" parent="Settting/VFX/Indicators2" unique_id=1888717383]
 offset_left = 132.0
 offset_right = 172.0
 offset_bottom = 23.0
@@ -259,7 +280,7 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Label8" type="Label" parent="Settting/VFX/Indicators2" unique_id=380291153]
+[node name="Label8" type="Label" parent="Settting/VFX/Indicators2" unique_id=1013584813]
 offset_left = 232.0
 offset_right = 272.0
 offset_bottom = 23.0
@@ -268,10 +289,10 @@ theme_override_fonts/font = ExtResource("4_v28st")
 theme_override_font_sizes/font_size = 15
 text = "X"
 
-[node name="Increase2" type="Area2D" parent="Settting/VFX" unique_id=1015985452]
+[node name="Increase2" type="Area2D" parent="Settting/VFX" unique_id=294192057]
 position = Vector2(185, -146)
 
-[node name="Label3" type="Label" parent="Settting/VFX/Increase2" unique_id=1843260131]
+[node name="Label3" type="Label" parent="Settting/VFX/Increase2" unique_id=1175687048]
 offset_left = 911.0
 offset_top = -323.0
 offset_right = 951.0
@@ -282,10 +303,10 @@ theme_override_font_sizes/font_size = 15
 text = ">
 "
 
-[node name="Decrease2" type="Area2D" parent="Settting/VFX" unique_id=480492313]
+[node name="Decrease2" type="Area2D" parent="Settting/VFX" unique_id=82015216]
 position = Vector2(104, -129)
 
-[node name="Label2" type="Label" parent="Settting/VFX/Decrease2" unique_id=901331064]
+[node name="Label2" type="Label" parent="Settting/VFX/Decrease2" unique_id=527182668]
 offset_left = -393.00003
 offset_top = -346.00003
 offset_right = -353.00003
@@ -296,19 +317,19 @@ theme_override_font_sizes/font_size = 15
 text = "<
 "
 
-[node name="Area2D" type="Area2D" parent="Settting" unique_id=981169913]
+[node name="Area2D" type="Area2D" parent="Settting" unique_id=1720785283]
 position = Vector2(4, 1035)
 script = ExtResource("5_rrjrp")
 
-[node name="Sprite2D" type="Sprite2D" parent="Settting/Area2D" unique_id=9253163]
+[node name="Sprite2D" type="Sprite2D" parent="Settting/Area2D" unique_id=317453592]
 scale = Vector2(3, 3)
 texture = ExtResource("5_48jx4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Area2D" unique_id=35434992]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settting/Area2D" unique_id=433086918]
 position = Vector2(1, -2)
 shape = SubResource("RectangleShape2D_48jx4")
 
-[node name="Label" type="Label" parent="Settting/Area2D" unique_id=1304367380]
+[node name="Label" type="Label" parent="Settting/Area2D" unique_id=325645412]
 offset_left = -338.0
 offset_top = -88.0
 offset_right = -282.0

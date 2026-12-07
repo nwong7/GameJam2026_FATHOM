@@ -50,8 +50,8 @@ func _on_tick() -> void:
 func get_time() -> String:
 	var total := START_HOUR * 60 + minutes_passed
 	var hour := floori(total/60.0) % 24
-	var min := total % 60
+	var minute := total % 60
 	var hour12 := hour % 12
 	if (hour12 == 0):
 		hour12 = 12
-	return "%d:%02d %s" % [hour12, min, "AM" if hour < 12 else "PM"] 
+	return "%d:%02d %s" % [hour12, minute, "AM" if hour < 12 else "PM"] 
