@@ -35,6 +35,9 @@
 [ext_resource type="Resource" uid="uid://dcixjfiqu0e28" path="res://tutorial/dialogue/tut_evidence.tres" id="32_h4crp"]
 [ext_resource type="Resource" uid="uid://rcj7yiect2ay" path="res://tutorial/dialogue/tut_detective.tres" id="33_egkxo"]
 [ext_resource type="Resource" uid="uid://cnvjas3ru3cfx" path="res://tutorial/dialogue/tut_finish.tres" id="34_i6wx7"]
+[ext_resource type="Script" uid="uid://cfhirit17k6kh" path="res://enemy/enemy_director.gd" id="36_egkxo"]
+[ext_resource type="AudioStream" uid="uid://bmcmuj2qk0u8o" path="res://menu_screens/audio/distortion_horror.mp3" id="37_i6wx7"]
+[ext_resource type="PackedScene" uid="uid://chq64qbp4aect" path="res://enemy/jumpscare_overlay.tscn" id="38_nym4d"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -294,6 +297,12 @@ pitch_scale = 6.0
 [node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
 stream = ExtResource("24_wevk8")
 volume_db = 6.0
+
+[node name="EnemyDirector" type="Node" parent="." unique_id=399176684]
+script = ExtResource("36_egkxo")
+warning_sound = ExtResource("37_i6wx7")
+
+[node name="JumpscareOverlay" parent="." unique_id=635239559 instance=ExtResource("38_nym4d")]
 
 [connection signal="align_minigames" from="." to="." method="_on_align_minigames"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]
