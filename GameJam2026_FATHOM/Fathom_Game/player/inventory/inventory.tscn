@@ -159,28 +159,17 @@ theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
 text = "Flavors:"
 
-[node name="PreferencesRow" type="HBoxContainer" parent="InventoryRect/PanelContainer/VBoxContainer"]
+[node name="Preferences" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=2005209013]
 layout_mode = 2
-
-[node name="Preferences" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer/PreferencesRow" unique_id=2005209013]
-layout_mode = 2
-size_flags_horizontal = 3
 theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
 text = "Preferences:"
 
-[node name="SellButton" type="Button" parent="InventoryRect/PanelContainer/VBoxContainer/PreferencesRow" unique_id=1434552096 node_paths=PackedStringArray("hover_sound", "press_sound")]
-custom_minimum_size = Vector2(100, 0)
+[node name="Value" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-pivot_offset = Vector2(50, 12)
 theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
-text = "sell"
-script = ExtResource("5_o7g6g")
-hover_sound = NodePath("../../../../../Audio/Hover")
-press_sound = NodePath("../../../../../Audio/Select")
+text = "Value:"
 
 [node name="Audio" type="Node" parent="." unique_id=1424354302]
 
@@ -206,4 +195,3 @@ volume_db = 6.0
 [connection signal="pressed" from="InventoryRect/CancelButton" to="." method="_on_cancel_button_pressed"]
 [connection signal="item_activated" from="InventoryRect/ItemList" to="." method="_on_item_list_item_activated"]
 [connection signal="item_selected" from="InventoryRect/ItemList" to="." method="_on_item_list_item_selected"]
-[connection signal="pressed" from="InventoryRect/PanelContainer/VBoxContainer/PreferencesRow/SellButton" to="." method="_on_sell_button_pressed"]

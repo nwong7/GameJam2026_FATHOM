@@ -9,7 +9,8 @@ extends Control
 @onready var size_label: Label = $InventoryRect/PanelContainer/VBoxContainer/PanelContainer/Size
 @onready var rarity: Label = $InventoryRect/PanelContainer/VBoxContainer/PanelContainer/Rarity
 @onready var flavors: Label = $InventoryRect/PanelContainer/VBoxContainer/Flavors
-@onready var preferences: Label = $InventoryRect/PanelContainer/VBoxContainer/PreferencesRow/Preferences
+@onready var preferences: Label = $InventoryRect/PanelContainer/VBoxContainer/Preferences
+@onready var value_label: Label = $InventoryRect/PanelContainer/VBoxContainer/Value
 
 @onready var player: Player = %Player
 @onready var item_selector: Control = $"../Item Selector/NinePatchRect/Icon"
@@ -102,6 +103,8 @@ func _on_item_list_item_selected(index: int) -> void:
 	preferences.text = "Prefers:  "
 	for flavor in selected_item.preferences:
 		preferences.text += Item.FlavorTags.keys()[flavor] + " "
+	
+	value_label.text = "Value:  {0}c".format([selected_item.get_sell_price()])
 
 
 func _on_item_list_item_activated(index: int) -> void:
@@ -120,6 +123,7 @@ func reset() -> void:
 	rarity.text = ""
 	flavors.text = ""
 	preferences.text = ""
+	value_label.text = ""
 	item_list.deselect_all()
 
 func _play(player:AudioStreamPlayer) -> void:
@@ -155,13 +159,6 @@ func ui_reset() -> void:
 	visible = false
 	global_position = ui_initial_pos
 
-
-func _on_sell_button_pressed() -> void:
-	var selected := item_list.get_selected_items()
-	if selected.is_empty():
-		return
-	if sell_item(selected[0]):
-		reset()
 
 func sell_item(index: int) -> bool:
 	if index < 0 or index >= item_array.size():
