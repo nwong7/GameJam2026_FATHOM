@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://player/inventory/satchel.png" id="13_wevk8"]
 [ext_resource type="Texture2D" uid="uid://cmc7ij5bekvlb" path="res://areas/sprites/bg_moon_reflection.png" id="14_7iits"]
 [ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
-[ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/magnify.png" id="15_umlij"]
+[ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/sprites/magnify.png" id="15_umlij"]
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
 [ext_resource type="Script" uid="uid://kgwmd67c5c0i" path="res://menu_screens/scripts/help_pop_up.gd" id="17_msdvn"]
