@@ -1,140 +1,36 @@
 [gd_scene format=3 uid="uid://ba6ubpiblmm01"]
 
-[ext_resource type="Texture2D" uid="uid://cognlxgm6hlmh" path="res://fishing/spawning/sparkles/temp/pixil-frame-0.png" id="1_c28pj"]
 [ext_resource type="Script" uid="uid://dhnqw031kgyde" path="res://fishing/spawning/sparkle.gd" id="1_iextf"]
-[ext_resource type="Texture2D" uid="uid://bnx8q3l5400yc" path="res://fishing/spawning/sparkles/temp/pixil-frame-1.png" id="2_iextf"]
-[ext_resource type="Texture2D" uid="uid://o614chphjnfr" path="res://fishing/spawning/sparkles/temp/pixil-frame-2.png" id="3_cyhng"]
-[ext_resource type="Texture2D" uid="uid://d2bh64lb7l3e2" path="res://fishing/spawning/sparkles/temp/pixil-frame-3.png" id="4_2bblp"]
-[ext_resource type="Texture2D" uid="uid://b2kltqbgqcixw" path="res://fishing/spawning/sparkles/temp_pink/pixil-frame-0.png" id="6_e27qw"]
-[ext_resource type="Texture2D" uid="uid://bds8np2yxta00" path="res://fishing/spawning/sparkles/temp_pink/pixil-frame-1.png" id="7_hyxm5"]
-[ext_resource type="Texture2D" uid="uid://dgkxae0tulbrh" path="res://fishing/spawning/sparkles/temp_pink/pixil-frame-2.png" id="8_ekku6"]
-[ext_resource type="Texture2D" uid="uid://7jybe0qarlqs" path="res://fishing/spawning/sparkles/temp_pink/pixil-frame-3.png" id="9_pn2ki"]
-[ext_resource type="Texture2D" uid="uid://b77ssbmi70vux" path="res://fishing/spawning/sparkles/temp_evidence/pixil-frame-0.png" id="10_10svt"]
-[ext_resource type="Texture2D" uid="uid://dmqql442un7a7" path="res://fishing/spawning/sparkles/temp_green/pixil-frame-0.png" id="10_wadg7"]
-[ext_resource type="Texture2D" uid="uid://d2iesh4dunfag" path="res://fishing/spawning/sparkles/temp_green/pixil-frame-1.png" id="11_10svt"]
-[ext_resource type="Texture2D" uid="uid://j7om64kua4r1" path="res://fishing/spawning/sparkles/temp_evidence/pixil-frame-1.png" id="11_ex6ml"]
-[ext_resource type="Texture2D" uid="uid://dvwq0t3uw71e2" path="res://fishing/spawning/sparkles/temp_green/pixil-frame-2.png" id="12_ex6ml"]
-[ext_resource type="Texture2D" uid="uid://dmrhdn5m3d6d3" path="res://fishing/spawning/sparkles/temp_evidence/pixil-frame-2.png" id="12_q11mt"]
-[ext_resource type="Texture2D" uid="uid://b22k2vn1eexio" path="res://fishing/spawning/sparkles/temp_evidence/pixil-frame-3.png" id="13_o4kr5"]
-[ext_resource type="Texture2D" uid="uid://c81wx2jaddqjn" path="res://fishing/spawning/sparkles/temp_green/pixil-frame-3.png" id="13_q11mt"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6wv43"]
-atlas = ExtResource("1_c28pj")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p0g5p"]
-atlas = ExtResource("2_iextf")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p8svl"]
-atlas = ExtResource("3_cyhng")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qrxtj"]
-atlas = ExtResource("4_2bblp")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4kr5"]
-atlas = ExtResource("6_e27qw")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fudl5"]
-atlas = ExtResource("7_hyxm5")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i7ype"]
-atlas = ExtResource("8_ekku6")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ojbe5"]
-atlas = ExtResource("9_pn2ki")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wr8cm"]
-atlas = ExtResource("10_wadg7")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fuxmd"]
-atlas = ExtResource("11_10svt")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_28gje"]
-atlas = ExtResource("12_ex6ml")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s7a0c"]
-atlas = ExtResource("13_q11mt")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="Texture2D" uid="uid://b1jqk268ucro5" path="res://fishing/spawning/sprites/sparkle0.png" id="2_m1c60"]
+[ext_resource type="Texture2D" uid="uid://d037n7cb16bax" path="res://fishing/spawning/sprites/sparkle1.png" id="3_43823"]
+[ext_resource type="Texture2D" uid="uid://b6lwhao0sdgjp" path="res://fishing/spawning/sprites/sparkle2.png" id="4_bcq4j"]
+[ext_resource type="Texture2D" uid="uid://x12u6p4720te" path="res://fishing/spawning/sprites/sparkle3.png" id="5_h023q"]
+[ext_resource type="Texture2D" uid="uid://dyfk61v1xt5m5" path="res://fishing/spawning/sprites/sparkle4.png" id="6_08mff"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cquhs"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6wv43")
+"texture": ExtResource("2_m1c60")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p0g5p")
+"texture": ExtResource("3_43823")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p8svl")
+"texture": ExtResource("4_bcq4j")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qrxtj")
+"texture": ExtResource("5_h023q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_08mff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_08mff")
 }],
 "loop": 1,
-"name": &"common",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o4kr5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fudl5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i7ype")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ojbe5")
-}],
-"loop": 1,
-"name": &"epic",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10_10svt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_ex6ml")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_q11mt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_o4kr5")
-}],
-"loop": 1,
-"name": &"evidence",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wr8cm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fuxmd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_28gje")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s7a0c")
-}],
-"loop": 1,
-"name": &"rare",
-"speed": 10.0
+"name": &"glint",
+"speed": 12.0
 }]
 
 [node name="Sparkle" type="Node2D" unique_id=4798281]
@@ -143,9 +39,9 @@ script = ExtResource("1_iextf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1726592353]
 sprite_frames = SubResource("SpriteFrames_cquhs")
-animation = &"evidence"
-autoplay = "common"
-frame_progress = 0.49069136
+animation = &"glint"
+autoplay = "glint"
+frame_progress = 0.22537239
 
 [node name="Lifetime" type="Timer" parent="." unique_id=1145266691]
 wait_time = 2.0

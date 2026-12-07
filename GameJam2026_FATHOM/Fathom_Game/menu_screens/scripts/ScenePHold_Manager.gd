@@ -15,9 +15,6 @@ func push_scene( play_scene: String):
 	get_tree().root.add_child(load_scene)
 	get_tree().current_scene = load_scene
 	
-	
-
-
 func set_canvas_layers_visible(node: Node, visible: bool):
 	if node is CanvasLayer:
 		if visible:

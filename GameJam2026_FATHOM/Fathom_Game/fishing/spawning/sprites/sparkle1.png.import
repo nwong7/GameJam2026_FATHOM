@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://j7om64kua4r1"
-path="res://.godot/imported/pixil-frame-1.png-aed3f61c7441cff200619cc003180932.ctex"
+uid="uid://d037n7cb16bax"
+path="res://.godot/imported/sparkle1.png-af5fa6ab49599e2b94438070fced1292.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fishing/spawning/sparkles/temp_evidence/pixil-frame-1.png"
-dest_files=["res://.godot/imported/pixil-frame-1.png-aed3f61c7441cff200619cc003180932.ctex"]
+source_file="res://fishing/spawning/sprites/sparkle1.png"
+dest_files=["res://.godot/imported/sparkle1.png-af5fa6ab49599e2b94438070fced1292.ctex"]
 
 [params]
 
