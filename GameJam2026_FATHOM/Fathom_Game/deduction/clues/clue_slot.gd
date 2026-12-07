@@ -5,7 +5,7 @@ extends Node2D
 var mouse_on: bool = false
 var contained_clue: Clue = null
 var desired_clue: Clue
-var is_solved: bool = false
+var is_active: bool = false
 @onready var sprite = $TextureRect
 @onready var label: Label = $Label
 
@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 func _process(_delta):
-	if not is_solved:
+	if is_active:
 		if is_mouse_over_sprite():
 			_on_mouse_entered()
 			mouse_on = true
@@ -48,4 +48,5 @@ func solved() -> void:
 	
 	if desired_clue.type == Clue.ClueType.Name:
 		label.text = label.text.capitalize()
-		is_solved = true
+
+	is_active = false

@@ -58,6 +58,8 @@ func _ready() -> void:
 	_on_player_coins_change(player.coins)
 	if tutorial and NightManager.night == 1:
 		tutorial.begin()
+	
+	EvidenceDatabase.current_puzzle_database = EvidenceDatabase.puzzle_1_database
 
 
 func _process(_delta:float) -> void:

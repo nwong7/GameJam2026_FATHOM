@@ -39,8 +39,8 @@ func _process(_delta: float) -> void:
 		elif Input.is_action_just_released("drag_click"):
 			ClueDatabase.is_dragging = false
 			
-			var tween = get_tree().create_tween()
 			if ClueDatabase.selected_slot != null and ClueDatabase.selected_slot.contained_clue == null and ClueDatabase.selected_slot.desired_clue.type == clue.type:
+				var tween = get_tree().create_tween()
 				tween.tween_property(self, "global_position", ClueDatabase.selected_slot.global_position, 0.2).set_ease(Tween.EASE_OUT)
 				if current_slot:
 					current_slot.clear_clue()

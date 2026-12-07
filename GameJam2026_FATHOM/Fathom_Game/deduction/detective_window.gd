@@ -26,6 +26,7 @@ func _ready() -> void:
 	ui_initial_pos = global_position
 	puzzle = $DetectiveRect/PuzzleBox/Puzzle1
 	puzzle.visible = true
+	puzzle.activate_platforms()
 	update_puzzle_arrows()
 
 func _on_puzzle_evidence_pressed(evidence_btn: EvidenceButton) -> void:

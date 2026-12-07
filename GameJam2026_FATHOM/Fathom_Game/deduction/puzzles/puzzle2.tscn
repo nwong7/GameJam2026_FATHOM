@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_hhgd3"]
 script = ExtResource("2_ru5qe")
-word = "shawn"
+word = "amanda"
 type = 1
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
@@ -20,12 +20,24 @@ metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
 [sub_resource type="Resource" id="Resource_77u2i"]
 script = ExtResource("2_ru5qe")
-word = "lethe"
+word = "spouse"
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
 [sub_resource type="Resource" id="Resource_sofuw"]
 script = ExtResource("2_ru5qe")
-word = "beach"
+word = "police"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_h26o0"]
+script = ExtResource("2_ru5qe")
+word = "jasper"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_l47li"]
+script = ExtResource("2_ru5qe")
+word = "young"
+type = 1
 metadata/_custom_type_script = "uid://dh2n67rtjvin5"
 
 [node name="Puzzle" type="Control" unique_id=93294506]
@@ -37,7 +49,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_vfk0o")
-answers = Array[ExtResource("2_ru5qe")]([SubResource("Resource_hhgd3"), SubResource("Resource_0wo5a"), SubResource("Resource_77u2i"), SubResource("Resource_sofuw")])
+answers = Array[ExtResource("2_ru5qe")]([SubResource("Resource_hhgd3"), SubResource("Resource_0wo5a"), SubResource("Resource_77u2i"), SubResource("Resource_sofuw"), SubResource("Resource_h26o0"), SubResource("Resource_l47li")])
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2137348700]
 layout_mode = 0
@@ -51,19 +63,28 @@ theme = ExtResource("3_1xip1")
 layout_mode = 2
 mouse_filter = 2
 theme = ExtResource("3_1xip1")
-theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
-text = "------ ------ went to ------ ------ and was never heard from again."
+text = "------ ------ grew increasingly manic after they lost their ------.  They enlisted the help of many in the search, including the ------, but only ------ ------ found any leads."
 vertical_alignment = 1
 
 [node name="Platform" parent="PanelContainer" unique_id=707376377 instance=ExtResource("4_trm85")]
-position = Vector2(13, 105)
+position = Vector2(7, 19)
 
 [node name="Platform2" parent="PanelContainer" unique_id=401813699 instance=ExtResource("4_trm85")]
-position = Vector2(176, 105)
+position = Vector2(159, 19)
 
 [node name="Platform3" parent="PanelContainer" unique_id=573335623 instance=ExtResource("4_trm85")]
-position = Vector2(13, 144)
+position = Vector2(7, 125)
+
+[node name="Platform4" parent="PanelContainer" unique_id=213692289 instance=ExtResource("4_trm85")]
+position = Vector2(96, 232)
+
+[node name="Platform5" parent="PanelContainer" unique_id=1632225968 instance=ExtResource("4_trm85")]
+position = Vector2(10, 272)
+
+[node name="Platform6" parent="PanelContainer" unique_id=938984602 instance=ExtResource("4_trm85")]
+position = Vector2(159, 272)
 
 [node name="Corkboard" type="NinePatchRect" parent="." unique_id=1845195891]
 layout_mode = 0
@@ -76,14 +97,35 @@ texture = ExtResource("5_dr10w")
 
 [node name="Pin1" type="Control" parent="Corkboard" unique_id=555492810]
 anchors_preset = 0
-offset_left = 15.255375
-offset_top = 7.031249
-offset_right = 55.255375
-offset_bottom = 47.03125
+offset_left = 4.704296
+offset_top = 5.078124
+offset_right = 44.704296
+offset_bottom = 45.078125
 
 [node name="Pin2" type="Control" parent="Corkboard" unique_id=86667586]
 anchors_preset = 0
-offset_left = 26.411283
-offset_top = 15.527343
-offset_right = 66.411285
-offset_bottom = 55.527344
+offset_left = 25.40322
+offset_top = 5.078125
+offset_right = 65.40322
+offset_bottom = 45.078125
+
+[node name="Pin3" type="Control" parent="Corkboard" unique_id=497349950]
+anchors_preset = 0
+offset_left = 7.0564466
+offset_top = 24.316404
+offset_right = 47.056446
+offset_bottom = 64.31641
+
+[node name="Pin4" type="Control" parent="Corkboard" unique_id=135200735]
+anchors_preset = 0
+offset_left = 24.126339
+offset_top = 26.562498
+offset_right = 64.12634
+offset_bottom = 66.5625
+
+[node name="Pin5" type="Control" parent="Corkboard" unique_id=867297356]
+anchors_preset = 0
+offset_left = 17.271503
+offset_top = 15.4296875
+offset_right = 57.271503
+offset_bottom = 55.429688

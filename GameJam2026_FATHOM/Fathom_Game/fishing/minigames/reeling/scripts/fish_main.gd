@@ -50,7 +50,7 @@ func _on_timer_timeout() -> void:
 		
 		if item_trying_to_reel.type == Item.ItemType.Evidence:
 			player.emit_signal("mood_change", item_trying_to_reel.happiness)
-			detective_window.puzzle.add_evidence(EvidenceDatabase.puzzle_1_database[num_evidence_collected])
+			detective_window.puzzle.add_evidence(EvidenceDatabase.current_puzzle_database[num_evidence_collected])
 			
 			num_evidence_collected += 1
 

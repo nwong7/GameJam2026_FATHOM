@@ -5,6 +5,7 @@ signal evidence_pressed(evidence_btn: EvidenceButton)
 signal puzzle_solved()
 
 var index = 0
+@export var database :=  1
 var evidence_btn_scene := preload("uid://da0meynh3bg24")
 @export var answers: Array[Clue] = []
 @onready var corkboard: NinePatchRect = $Corkboard
@@ -20,11 +21,14 @@ func _ready() -> void:
 			slot_index += 1
 
 #for puzzle testing, gives evidence automatically with space
-#func _process(delta: float) -> void:
-	#
-	#if Input.is_action_just_pressed("ui_accept"):
-		#add_evidence(EvidenceDatabase.puzzle_1_database[index])
-		#index += 1
+func _process(delta: float) -> void:
+	
+	if Input.is_action_just_pressed("ui_accept"):
+		if database == 1:
+			add_evidence(EvidenceDatabase.puzzle_1_database[index])
+		if database == 2:
+			add_evidence(EvidenceDatabase.puzzle_2_database[index])
+		index += 1
 
 func check_solved() -> bool:
 	for child in panel_container.get_children():
@@ -55,6 +59,11 @@ func add_evidence(new_evidence: Evidence) -> void:
 			detective_window.num_evidence_collected += 1
 			child.queue_free()
 			return
+
+func activate_platforms() -> void:
+	for child in panel_container.get_children():
+		if child is ClueSlot:
+			child.is_active = true
 
 func _on_evidence_btn_pressed(btn: EvidenceButton) -> void:
 	emit_signal("evidence_pressed", btn)

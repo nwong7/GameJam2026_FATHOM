@@ -88,6 +88,18 @@ offset_left = 6.0
 offset_right = 1106.0
 offset_bottom = 392.0
 
+[node name="Puzzle2" parent="DetectiveRect/PuzzleBox" unique_id=2131734177 instance=ExtResource("8_5yrev")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 6.0
+offset_right = 6.0
+grow_horizontal = 1
+grow_vertical = 1
+database = 2
+
 [node name="Control" type="Control" parent="DetectiveRect" unique_id=1650361930]
 visible = false
 anchors_preset = 0
@@ -95,10 +107,6 @@ offset_left = 6.0
 offset_top = 5.0
 offset_right = 46.0
 offset_bottom = 45.0
-
-[node name="Puzzle2" parent="DetectiveRect/Control" unique_id=2131734177 instance=ExtResource("8_5yrev")]
-layout_mode = 0
-anchors_preset = 0
 
 [node name="SlottedTileContainer" type="Container" parent="." unique_id=801370973]
 layout_mode = 0
@@ -226,8 +234,8 @@ stream = ExtResource("11_6ubs7")
 [connection signal="pressed" from="DetectiveRect/CancelButton" to="." method="_on_cancel_button_pressed"]
 [connection signal="evidence_pressed" from="DetectiveRect/PuzzleBox/Puzzle1" to="." method="_on_puzzle_evidence_pressed"]
 [connection signal="puzzle_solved" from="DetectiveRect/PuzzleBox/Puzzle1" to="." method="_on_puzzle_solved"]
-[connection signal="evidence_pressed" from="DetectiveRect/Control/Puzzle2" to="." method="_on_puzzle_evidence_pressed"]
-[connection signal="puzzle_solved" from="DetectiveRect/Control/Puzzle2" to="." method="_on_puzzle_solved"]
+[connection signal="evidence_pressed" from="DetectiveRect/PuzzleBox/Puzzle2" to="." method="_on_puzzle_evidence_pressed"]
+[connection signal="puzzle_solved" from="DetectiveRect/PuzzleBox/Puzzle2" to="." method="_on_puzzle_solved"]
 [connection signal="pressed" from="RightButton" to="." method="_on_right_button_pressed"]
 [connection signal="pressed" from="LeftButton" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="Description/Button" to="." method="_on_close_button_pressed"]
