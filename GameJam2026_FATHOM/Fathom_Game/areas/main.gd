@@ -30,8 +30,9 @@ var evidence_ending = false
 @onready var night_overlay: CanvasLayer = $NightOverlay
 @onready var rod: Rod = $Rod
 @onready var switch_menu_buttons: Control = $CanvasLayer/SwitchMenuButtons
-@onready var analog_clock: AnalogClock = $CanvasLayer/AnalogClock
+@onready var analog_clock: AnalogClock = $NightOverlay/Clock/AnalogClock
 @onready var help_popup: HelpPopup = $CanvasLayer/HelpPopUp
+@onready var night_clock: Control = $NightOverlay/Clock
 
 func _ready() -> void:
 	inventory.visible = false
@@ -51,6 +52,7 @@ func _ready() -> void:
 func _process(delta:float) -> void:
 	var screen_open := inventory.visible or detective_window.visible
 	analog_clock.visible = not screen_open
+	night_clock.visible = not screen_open
 	help_popup.visible = not screen_open
 	
 	if Input.is_action_just_pressed("open_inventory"):
