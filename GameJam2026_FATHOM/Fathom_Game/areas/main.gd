@@ -22,6 +22,26 @@ var _rare_rarity_chance: float = 30
 var ending_triggered: bool = false
 var pending_ending: String = ""
 var evidence_ending = false
+
+# Background Warning
+const NORMAL_BACKGROUND: Texture2D = preload("res://areas/sprites/bg_color.png")
+const WARNING_BACKGROUND_1: Texture2D = preload("res://areas/sprites/bg_color-warn.png")
+const WARNING_BACKGROUND_2: Texture2D = preload("res://areas/sprites/bg_color-warn2.png")
+
+const RAPID_CAST_THRESHOLD: int = 5
+const RAPID_CAST_INTERVAL: float = 0.75
+const WARNING_RESET_DELAY: float = 0.45
+const WARNING_FLASH_INTERVAL: float = 0.2
+
+var rapid_cast_count: int = 0
+var last_cast_time_msec: int = -1
+
+var warning_active: bool = false
+var warning_flash_state: bool = false
+
+var warning_reset_timer: Timer
+var warning_flash_timer: Timer
+
 @onready var hardik_fishing: Node2D = $CanvasLayer/HardikFishing
 @onready var reeling_game: ReelingGameMain = $CanvasLayer/ReelingGame
 @onready var inventory: Inventory = %Inventory
@@ -38,8 +58,26 @@ var evidence_ending = false
 @onready var night_clock: Control = $NightOverlay/Clock
 @onready var coin_label: Label = %CoinLabel
 @onready var tutorial: TutorialManager = get_node_or_null("TutorialManager")
+#Background Warning
+@onready var background: TextureRect = $BG/Color
 
 func _ready() -> void:
+	# Set the normal background
+	background.texture = NORMAL_BACKGROUND
+
+	# Create warning reset timer
+	warning_reset_timer = Timer.new()
+	warning_reset_timer.one_shot = true
+	warning_reset_timer.wait_time = WARNING_RESET_DELAY
+	add_child(warning_reset_timer)
+	warning_reset_timer.timeout.connect(_stop_warning)
+
+	# Create background flashing timer
+	warning_flash_timer = Timer.new()
+	warning_flash_timer.wait_time = WARNING_FLASH_INTERVAL
+	add_child(warning_flash_timer)
+	warning_flash_timer.timeout.connect(_on_warning_flash_timeout)
+	
 	inventory.visible = false
 	detective_window.visible = false
 	
@@ -144,9 +182,33 @@ func _on_sparkle_spawn_timer_timeout() -> void:
 func count_cast() -> void:
 	cast_count += 1
 	print("Fishing casts: ", cast_count)
+
 	cast_label.text = "Casts\n{0}/{1}".format([cast_limit - cast_count, cast_limit])
-	
-	if (cast_count == cast_limit and player.mood < 100):
+
+	# Detect rapid consecutive casts
+	var current_time := Time.get_ticks_msec()
+
+	if last_cast_time_msec >= 0:
+		var time_since_last_cast := float(current_time - last_cast_time_msec) / 1000.0
+
+		if time_since_last_cast <= RAPID_CAST_INTERVAL:
+			rapid_cast_count += 1
+		else:
+			rapid_cast_count = 1
+	else:
+		rapid_cast_count = 1
+
+	last_cast_time_msec = current_time
+
+	# Activate warning after enough rapid casts
+	if rapid_cast_count >= RAPID_CAST_THRESHOLD:
+		if not warning_active:
+			_start_warning()
+
+		# Keep warning active while rapid casting continues
+		warning_reset_timer.start()
+
+	if cast_count == cast_limit and player.mood < 100:
 		_trigger_ending("res://endings/ending_bad.tscn")
 
 func _on_player_mood_change(_value: float) -> void:
@@ -255,3 +317,39 @@ func _on_align_minigames(pos: Vector2) -> void:
 	#reeling_game.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
 	#await get_tree().physics_frame
 	#reeling_game.rigid_body.freeze = false
+
+# Start the background warning effect
+func _start_warning() -> void:
+	warning_active = true
+	warning_flash_state = true
+
+	background.texture = WARNING_BACKGROUND_1
+	background.modulate = Color.WHITE
+
+	warning_flash_timer.start()
+
+
+#Alternate between warning backgrounds and adjust brightness
+func _on_warning_flash_timeout() -> void:
+	warning_flash_state = not warning_flash_state
+
+	if warning_flash_state:
+		background.texture = WARNING_BACKGROUND_1
+		background.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	else:
+		background.texture = WARNING_BACKGROUND_2
+		background.modulate = Color(0.65, 0.65, 0.65, 1.0)
+
+
+#Stop warning and restore original background
+func _stop_warning() -> void:
+	warning_active = false
+	warning_flash_state = false
+
+	warning_flash_timer.stop()
+
+	background.texture = NORMAL_BACKGROUND
+	background.modulate = Color.WHITE
+
+	rapid_cast_count = 0
+	last_cast_time_msec = -1

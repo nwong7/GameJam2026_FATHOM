@@ -26,11 +26,11 @@
 [ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="23_c5rhq"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="24_wevk8"]
-[ext_resource type="PackedScene" path="res://shop/shop.tscn" id="30_shop"]
 [ext_resource type="PackedScene" uid="uid://cnruxtmpassal" path="res://tutorial/tutorial_dialogue.tscn" id="27_msdvn"]
 [ext_resource type="Script" uid="uid://ojre5lgnt8wk" path="res://tutorial/tutorial_manager.gd" id="28_msdvn"]
 [ext_resource type="Resource" uid="uid://b055hmhfcya76" path="res://tutorial/dialogue/tut_intro.tres" id="29_pvp7n"]
 [ext_resource type="Resource" uid="uid://ndigf7veygav" path="res://tutorial/dialogue/tut_retry.tres" id="30_h26o0"]
+[ext_resource type="PackedScene" path="res://shop/shop.tscn" id="30_shop"]
 [ext_resource type="Resource" uid="uid://dy24qwuuiii6l" path="res://tutorial/dialogue/tut_caught.tres" id="31_l47li"]
 [ext_resource type="Resource" uid="uid://dcixjfiqu0e28" path="res://tutorial/dialogue/tut_evidence.tres" id="32_h4crp"]
 [ext_resource type="Resource" uid="uid://rcj7yiect2ay" path="res://tutorial/dialogue/tut_detective.tres" id="33_egkxo"]
@@ -264,7 +264,7 @@ texture = ExtResource("18_xgqkh")
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
 layer = 0
 
-[node name="Shop" parent="." instance=ExtResource("30_shop")]
+[node name="Shop" parent="." unique_id=1440541262 instance=ExtResource("30_shop")]
 unique_name_in_owner = true
 
 [node name="Audio" type="Node" parent="." unique_id=2022325607]
