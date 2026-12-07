@@ -73,7 +73,7 @@ func _process(_delta:float) -> void:
 		toggle_detective_window()
 	
 	#if Input.is_action_just_pressed("ui_accept"):
-		#var database_selected = ItemDatabase.normal_common_item_database
+		#var database_selected = ItemDatabase.creepy_epic_item_database
 		#var new_item := database_selected.pick_random().duplicate() as Item
 		#inventory._on_new_item_added(new_item)
 

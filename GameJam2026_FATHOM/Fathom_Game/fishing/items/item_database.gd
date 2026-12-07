@@ -108,7 +108,7 @@ var normal_rare_item_database: Array[Item] = [
 	Item.new(
 		"Old Chum",
 		"A fish only a mother could love…… Ew Ew Ew Ew Kill it Kill it Kill it",
-		CLOWNFISH,
+		GUTS,
 		Item.ItemType.Fish,
 		Item.ItemRarity.Rare,
 		100,

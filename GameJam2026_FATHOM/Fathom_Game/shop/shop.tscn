@@ -1,27 +1,51 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qrp8pvoyw7t2"]
 
 [ext_resource type="Script" uid="uid://b8fmui0lgg62r" path="res://shop/shop.gd" id="1_shop"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="3_frame"]
+[ext_resource type="Texture2D" uid="uid://chppw6ocqtngg" path="res://shop/sprites/shopkeeper0.png" id="3_q4g17"]
 [ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="4_uibtn"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="5_select"]
+[ext_resource type="Texture2D" uid="uid://dnnmyn3xd5ncc" path="res://shop/sprites/shopkeeper1.png" id="6_bv5vx"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="6_click"]
+[ext_resource type="Texture2D" uid="uid://cftln4lpn816p" path="res://shop/sprites/shopkeeper2.png" id="7_mmyc1"]
+[ext_resource type="Texture2D" uid="uid://d2y8wy5ct0p62" path="res://shop/sprites/shopkeeper3.png" id="8_orod7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title"]
 bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4g17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_q4g17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bv5vx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mmyc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_orod7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hover"]
 random_volume_offset_db = 2.0
 streams_count = 1
 stream_0/stream = ExtResource("6_click")
 
-[node name="Shop" type="CanvasLayer"]
+[node name="Shop" type="CanvasLayer" unique_id=1235536719]
 layer = 10
 script = ExtResource("1_shop")
 
-[node name="Root" type="Control" parent="." groups=["blocks_cast"]]
+[node name="Root" type="Control" parent="." unique_id=943689577 groups=["blocks_cast"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +53,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ShopRect" type="NinePatchRect" parent="Root"]
+[node name="ShopRect" type="NinePatchRect" parent="Root" unique_id=1397573765]
 layout_mode = 0
 offset_right = 1151.0
 offset_bottom = 648.0
@@ -40,7 +64,7 @@ patch_margin_top = 10
 patch_margin_right = 10
 patch_margin_bottom = 10
 
-[node name="Margin" type="MarginContainer" parent="Root/ShopRect"]
+[node name="Margin" type="MarginContainer" parent="Root/ShopRect" unique_id=1668312799]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,11 +72,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Root/ShopRect/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/ShopRect/Margin" unique_id=1436765305]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Root/ShopRect/Margin/VBox"]
+[node name="Title" type="Label" parent="Root/ShopRect/Margin/VBox" unique_id=1666022948]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
@@ -60,60 +84,60 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_title")
 text = "Vendor"
 horizontal_alignment = 1
 
-[node name="Columns" type="HBoxContainer" parent="Root/ShopRect/Margin/VBox"]
+[node name="Columns" type="HBoxContainer" parent="Root/ShopRect/Margin/VBox" unique_id=1953959897]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="BuyColumn" type="VBoxContainer" parent="Root/ShopRect/Margin/VBox/Columns"]
+[node name="BuyColumn" type="VBoxContainer" parent="Root/ShopRect/Margin/VBox/Columns" unique_id=167748019]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="BuyHeader" type="Label" parent="Root/ShopRect/Margin/VBox/Columns/BuyColumn"]
+[node name="BuyHeader" type="Label" parent="Root/ShopRect/Margin/VBox/Columns/BuyColumn" unique_id=693227414]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Buy"
 
-[node name="BuyPanel" type="PanelContainer" parent="Root/ShopRect/Margin/VBox/Columns/BuyColumn"]
+[node name="BuyPanel" type="PanelContainer" parent="Root/ShopRect/Margin/VBox/Columns/BuyColumn" unique_id=728171615]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="BuyList" type="ItemList" parent="Root/ShopRect/Margin/VBox/Columns/BuyColumn/BuyPanel"]
+[node name="BuyList" type="ItemList" parent="Root/ShopRect/Margin/VBox/Columns/BuyColumn/BuyPanel" unique_id=821408505]
 unique_name_in_owner = true
 layout_mode = 2
 allow_search = false
 fixed_icon_size = Vector2i(40, 40)
 
-[node name="SellColumn" type="VBoxContainer" parent="Root/ShopRect/Margin/VBox/Columns"]
+[node name="SellColumn" type="VBoxContainer" parent="Root/ShopRect/Margin/VBox/Columns" unique_id=97555434]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SellHeader" type="Label" parent="Root/ShopRect/Margin/VBox/Columns/SellColumn"]
+[node name="SellHeader" type="Label" parent="Root/ShopRect/Margin/VBox/Columns/SellColumn" unique_id=501111649]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Sell"
 
-[node name="SellPanel" type="PanelContainer" parent="Root/ShopRect/Margin/VBox/Columns/SellColumn"]
+[node name="SellPanel" type="PanelContainer" parent="Root/ShopRect/Margin/VBox/Columns/SellColumn" unique_id=2048237747]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SellList" type="ItemList" parent="Root/ShopRect/Margin/VBox/Columns/SellColumn/SellPanel"]
+[node name="SellList" type="ItemList" parent="Root/ShopRect/Margin/VBox/Columns/SellColumn/SellPanel" unique_id=596483686]
 unique_name_in_owner = true
 layout_mode = 2
 allow_search = false
 fixed_icon_size = Vector2i(40, 40)
 
-[node name="Details" type="RichTextLabel" parent="Root/ShopRect/Margin/VBox"]
+[node name="Details" type="RichTextLabel" parent="Root/ShopRect/Margin/VBox" unique_id=905293391]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 fit_content = true
 
-[node name="BottomRow" type="HBoxContainer" parent="Root/ShopRect/Margin/VBox"]
+[node name="BottomRow" type="HBoxContainer" parent="Root/ShopRect/Margin/VBox" unique_id=1938266501]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="CoinsLabel" type="Label" parent="Root/ShopRect/Margin/VBox/BottomRow"]
+[node name="CoinsLabel" type="Label" parent="Root/ShopRect/Margin/VBox/BottomRow" unique_id=1872638985]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -121,42 +145,50 @@ theme_override_font_sizes/font_size = 18
 text = "Coins: 0"
 vertical_alignment = 1
 
-[node name="BuyButton" type="Button" parent="Root/ShopRect/Margin/VBox/BottomRow" node_paths=PackedStringArray("hover_sound", "press_sound")]
+[node name="BuyButton" type="Button" parent="Root/ShopRect/Margin/VBox/BottomRow" unique_id=492197265 node_paths=PackedStringArray("hover_sound", "press_sound")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "buy"
 script = ExtResource("4_uibtn")
 hover_sound = NodePath("../../../../../../Audio/Hover")
 press_sound = NodePath("../../../../../../Audio/Select")
 
-[node name="SellButton" type="Button" parent="Root/ShopRect/Margin/VBox/BottomRow" node_paths=PackedStringArray("hover_sound", "press_sound")]
+[node name="SellButton" type="Button" parent="Root/ShopRect/Margin/VBox/BottomRow" unique_id=313536457 node_paths=PackedStringArray("hover_sound", "press_sound")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "sell"
 script = ExtResource("4_uibtn")
 hover_sound = NodePath("../../../../../../Audio/Hover")
 press_sound = NodePath("../../../../../../Audio/Select")
 
-[node name="DoneButton" type="Button" parent="Root/ShopRect/Margin/VBox/BottomRow" node_paths=PackedStringArray("hover_sound", "press_sound")]
+[node name="DoneButton" type="Button" parent="Root/ShopRect/Margin/VBox/BottomRow" unique_id=973261699 node_paths=PackedStringArray("hover_sound", "press_sound")]
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "done"
 script = ExtResource("4_uibtn")
 hover_sound = NodePath("../../../../../../Audio/Hover")
 press_sound = NodePath("../../../../../../Audio/Select")
 
-[node name="Audio" type="Node" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Root/ShopRect/Margin" unique_id=556704832]
+modulate = Color(1, 1, 1, 0.14117648)
+position = Vector2(576, 290.5)
+scale = Vector2(1.125, 0.61816406)
+sprite_frames = SubResource("SpriteFrames_q4g17")
+autoplay = "default"
+frame_progress = 0.7340225
 
-[node name="Hover" type="AudioStreamPlayer" parent="Audio"]
+[node name="Audio" type="Node" parent="." unique_id=2033060289]
+
+[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=949924541]
 stream = SubResource("AudioStreamRandomizer_hover")
 pitch_scale = 6.0
 
-[node name="Select" type="AudioStreamPlayer" parent="Audio"]
+[node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=1473217766]
 stream = ExtResource("5_select")
 volume_db = 6.0
 

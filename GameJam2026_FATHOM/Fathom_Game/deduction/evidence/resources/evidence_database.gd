@@ -7,6 +7,7 @@ const KNIFE = preload("uid://bp0adn3x0qmyo")
 
 const POSTER_B = preload("uid://do1mv4cpwy1yy")
 const GARBAGE_B = preload("uid://ddhsf2bb1jxby")
+const KNIFE_B = preload("uid://b112fxb6i1btx")
 
 var puzzle_1_database: Array[Evidence] = [
 	Evidence.new(
@@ -21,7 +22,7 @@ Everything else on the page is ruined beyond recognition.",
 		"Old Garbage", 
 		"A soggy plastic bag filled with rotten trash.
 It holds all manner of dismal delights, from spoiled take-out to a rather nice looking watch.
-The only thing of real interest seems to be an incredible number of paper cups from [color=SKY_BLUE]Lethe[/color] Cafe.", 
+The only thing of real interest seems to be an incredible number of paper cups from [color=SKY_BLUE]Lethe Beach[/color] Cafe.", 
 		GARBAGE, GARBAGE_B, [Clue.new("lethe", Clue.ClueType.Basic), Clue.new("beach", Clue.ClueType.Basic)]
 	),
 	Evidence.new(
@@ -31,6 +32,6 @@ It looks impracticle for actual combat.
 Perhaps it serves a more ceramonial purpose.
 Words are enscribed along the underside of the handle:
 'None deserve another [color=DARK_RED]Morrow[/color]'", 
-		KNIFE, POSTER_B, [Clue.new("morrow", Clue.ClueType.Name)]
+		KNIFE, KNIFE_B, [Clue.new("morrow", Clue.ClueType.Name)]
 	),
 ]
