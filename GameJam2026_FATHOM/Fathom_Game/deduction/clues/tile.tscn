@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cjx1l2rg40nxv"]
+
+[ext_resource type="Script" uid="uid://bgq8wqr2hyga5" path="res://deduction/clues/tile.gd" id="1_3oggn"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="2_x0xcu"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="3_3a26e"]
+[ext_resource type="AudioStream" uid="uid://dm6q82sqe4aat" path="res://deduction/clues/audio/clank.mp3" id="4_x0xcu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xe1yl"]
+size = Vector2(19.236, 19.89833)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_piq1f"]
+random_volume_offset_db = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("4_x0xcu")
+
+[node name="Tile" type="Control" unique_id=666146892]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3oggn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=632607536]
+layout_mode = 0
+offset_right = 133.0
+offset_bottom = 33.0
+texture = ExtResource("2_x0xcu")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1094955776]
+layout_mode = 0
+offset_right = 133.0
+offset_bottom = 33.0
+theme = ExtResource("3_3a26e")
+theme_override_font_sizes/font_size = 20
+text = "123456"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=68237850]
+scale = Vector2(6.9141192, -1.6584306)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=846241745]
+position = Vector2(9.618, -9.949165)
+shape = SubResource("RectangleShape2D_xe1yl")
+
+[node name="Audio" type="Node" parent="." unique_id=759871545]
+
+[node name="Slot" type="AudioStreamPlayer" parent="Audio" unique_id=278803610]
+stream = SubResource("AudioStreamRandomizer_piq1f")
+volume_db = 2.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

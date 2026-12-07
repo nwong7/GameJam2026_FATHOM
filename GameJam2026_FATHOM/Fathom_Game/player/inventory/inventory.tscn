@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://dbs1b2gs44kkj"]
+
+[ext_resource type="Script" uid="uid://bcjdll3ip0khy" path="res://player/inventory/inventory.gd" id="1_lvvmf"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_egg3t"]
+[ext_resource type="Texture2D" uid="uid://rlgat1x4ji66" path="res://miscellaneous/sprites/cancel.png" id="2_ekvhm"]
+[ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="3_qjyq4"]
+[ext_resource type="Texture2D" uid="uid://dof6ttrpm0x01" path="res://miscellaneous/sprites/arrow_left.png" id="4_6hvyv"]
+[ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://player/inventory/audio/beepbeep.mp3" id="4_krngk"]
+[ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://fishing/items/oddities/ciggs.png" id="4_qjyq4"]
+[ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://player/inventory/audio/crunch1.mp3" id="5_kpdmy"]
+[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://player/inventory/ui_button.gd" id="5_o7g6g"]
+[ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="10_4gjfx"]
+[ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="11_o7g6g"]
+[ext_resource type="FontFile" uid="uid://dgngevd3yuvqr" path="res://miscellaneous/fonts/dogicapixelbold.ttf" id="12_sellf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rsqv4"]
+texture = ExtResource("3_qjyq4")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i48ml"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vw0w2"]
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("11_o7g6g")
+
+[node name="Inventory" type="Control" unique_id=440037583]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lvvmf")
+
+[node name="InventoryRect" type="NinePatchRect" parent="." unique_id=1952705404]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+theme = ExtResource("2_egg3t")
+texture = ExtResource("3_qjyq4")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="ArrowButton" type="Button" parent="InventoryRect" unique_id=1304926964 node_paths=PackedStringArray("hover_sound", "press_sound")]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 177.0
+offset_bottom = 63.0
+theme = ExtResource("2_egg3t")
+text = "mystery"
+icon = ExtResource("4_6hvyv")
+alignment = 2
+expand_icon = true
+script = ExtResource("5_o7g6g")
+hover_sound = NodePath("../../Audio/Hover")
+press_sound = NodePath("../../Audio/Select")
+
+[node name="CancelButton" type="Button" parent="InventoryRect" unique_id=1432330335 node_paths=PackedStringArray("hover_sound", "press_sound")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = 7.0
+offset_right = -7.0
+offset_bottom = 62.0
+grow_horizontal = 0
+pivot_offset = Vector2(55, 0)
+icon = ExtResource("2_ekvhm")
+expand_icon = true
+script = ExtResource("5_o7g6g")
+hover_sound = NodePath("../../Audio/Hover")
+press_sound = NodePath("../../Audio/Select")
+
+[node name="ItemPanel" type="PanelContainer" parent="InventoryRect" unique_id=1327059488]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 72.0
+offset_right = 533.0
+offset_bottom = 615.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rsqv4")
+
+[node name="ItemList" type="ItemList" parent="InventoryRect" unique_id=1409661123]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 82.0
+offset_right = 522.0
+offset_bottom = 605.0
+theme = ExtResource("2_egg3t")
+allow_search = false
+max_columns = 4
+same_column_width = true
+icon_mode = 0
+fixed_icon_size = Vector2i(120, 120)
+
+[node name="PanelContainer" type="PanelContainer" parent="InventoryRect" unique_id=1729063336]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 72.0
+offset_right = 1117.0
+offset_bottom = 615.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryRect/PanelContainer" unique_id=1407499842]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+
+[node name="PanelContainer" type="PanelContainer" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=1842439893]
+layout_mode = 2
+
+[node name="Size" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer/PanelContainer" unique_id=1024303630]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "40'"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Rarity" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer/PanelContainer" unique_id=1749116700]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+text = "※※※"
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=854463321]
+custom_minimum_size = Vector2(250, 250)
+custom_maximum_size = Vector2(320, 320)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("2_egg3t")
+texture = ExtResource("4_qjyq4")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=178072569]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_i48ml")
+text = "Test"
+horizontal_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=1263674404]
+layout_mode = 2
+text = "lorsem
+lorsem
+lorsem"
+fit_content = true
+
+[node name="Flavors" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer" unique_id=503578949]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 18
+text = "Flavors:"
+
+[node name="PreferencesRow" type="HBoxContainer" parent="InventoryRect/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Preferences" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer/PreferencesRow" unique_id=2005209013]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 18
+text = "Preferences:"
+
+[node name="SellButton" type="Button" parent="InventoryRect/PanelContainer/VBoxContainer/PreferencesRow" unique_id=1434552096 node_paths=PackedStringArray("hover_sound", "press_sound")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+pivot_offset = Vector2(50, 12)
+theme = ExtResource("2_egg3t")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_sellf")
+theme_override_font_sizes/font_size = 18
+text = "Sell"
+script = ExtResource("5_o7g6g")
+hover_sound = NodePath("../../../../../Audio/Hover")
+press_sound = NodePath("../../../../../Audio/Select")
+
+[node name="Audio" type="Node" parent="." unique_id=1424354302]
+
+[node name="Chomp" type="AudioStreamPlayer" parent="Audio" unique_id=419626118]
+stream = ExtResource("5_kpdmy")
+bus = &"SFX"
+
+[node name="Equip" type="AudioStreamPlayer" parent="Audio" unique_id=1585010533]
+stream = ExtResource("4_krngk")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=1328166653]
+stream = SubResource("AudioStreamRandomizer_vw0w2")
+pitch_scale = 6.0
+
+[node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=1991641057]
+stream = ExtResource("10_4gjfx")
+volume_db = 6.0
+
+[connection signal="item_removed" from="." to="." method="_on_item_removed"]
+[connection signal="new_item_added" from="." to="." method="_on_new_item_added"]
+[connection signal="pressed" from="InventoryRect/ArrowButton" to="." method="_on_arrow_button_pressed"]
+[connection signal="pressed" from="InventoryRect/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="item_activated" from="InventoryRect/ItemList" to="." method="_on_item_list_item_activated"]
+[connection signal="item_selected" from="InventoryRect/ItemList" to="." method="_on_item_list_item_selected"]
+[connection signal="pressed" from="InventoryRect/PanelContainer/VBoxContainer/PreferencesRow/SellButton" to="." method="_on_sell_button_pressed"]

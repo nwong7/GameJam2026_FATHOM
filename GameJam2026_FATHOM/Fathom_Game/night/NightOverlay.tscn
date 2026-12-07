@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://vd0173msyj4n"]
+
+[ext_resource type="Script" uid="uid://bynxt8cb16a66" path="res://night/scripts/night_overlay.gd" id="1_7u5uk"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_hcik3"]
+[ext_resource type="Script" uid="uid://u43jn8d1w2wr" path="res://night/scripts/analog_clock.gd" id="3_hcik3"]
+
+[node name="NightOverlay" type="CanvasLayer" unique_id=1071488370]
+script = ExtResource("1_7u5uk")
+
+[node name="Clock" type="Control" parent="." unique_id=341425260]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 21.0
+offset_top = 15.0
+offset_right = 282.0
+offset_bottom = 244.0
+theme = ExtResource("2_hcik3")
+
+[node name="NightLabel" type="Label" parent="Clock" unique_id=592489656]
+unique_name_in_owner = true
+z_index = -1
+layout_mode = 0
+offset_left = 82.0
+offset_top = 175.0
+offset_right = 225.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Night 1"
+
+[node name="AnalogClock" type="Control" parent="Clock" unique_id=1467993128]
+anchors_preset = 0
+offset_left = 79.0
+offset_top = 43.0
+offset_right = 119.0
+offset_bottom = 83.0
+script = ExtResource("3_hcik3")
+metadata/_custom_type_script = "uid://u43jn8d1w2wr"
+
+[node name="Fade" type="ColorRect" parent="." unique_id=532800162]
+visibility_layer = 7
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NightCount" type="Label" parent="." unique_id=938841153]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_hcik3")
+horizontal_alignment = 1
+vertical_alignment = 1
