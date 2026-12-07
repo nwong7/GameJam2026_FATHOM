@@ -97,3 +97,10 @@ offset_left = 5.9811797
 offset_top = 24.023436
 offset_right = 45.981182
 offset_bottom = 64.02344
+
+[node name="Pin4" type="Control" parent="Corkboard" unique_id=690325769]
+anchors_preset = 0
+offset_left = 17.06989
+offset_top = 24.023436
+offset_right = 57.069893
+offset_bottom = 64.02344

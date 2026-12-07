@@ -272,7 +272,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		180,
 		20,
-		30.0,
+		35.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Meaty]
 	),
@@ -284,7 +284,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		40,
-		35.0,
+		55.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Meaty]
 	),
@@ -296,7 +296,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Rare,
 		180,
 		30,
-		40.0,
+		70.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Chewy]
 	),

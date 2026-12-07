@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_dfr5e"]
 script = ExtResource("2_xh6ew")
-text = "Whelp.  The night begins. 20 casts. Make em count Detective."
+text = "Whelp.  The night begins. 15 casts. Make em count Detective."
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [resource]
