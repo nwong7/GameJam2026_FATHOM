@@ -1,6 +1,7 @@
 class_name Main
 extends Node2D
 
+@warning_ignore("unused_signal")
 signal align_minigames(pos: Vector2)
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
@@ -11,7 +12,7 @@ var casting_bound_right:float = 1120
 
 # Keep track of casts
 var cast_count: int = 0
-const CAST_LIMIT: int = 30
+const CAST_LIMIT: int = 20
 var cast_limit: int = CAST_LIMIT
 var bonus_casts: int = 0
 
@@ -21,6 +22,7 @@ var _rare_rarity_chance: float = 30
 var ending_triggered: bool = false
 var pending_ending: String = ""
 var evidence_ending = false
+
 @onready var hardik_fishing: Node2D = $CanvasLayer/HardikFishing
 @onready var reeling_game: ReelingGameMain = $CanvasLayer/ReelingGame
 @onready var inventory: Inventory = %Inventory
@@ -47,6 +49,7 @@ func _ready() -> void:
 	FishingManager.set_state(FishingManager.State.IDLE)
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
 	
+	NightManager.max_nights.connect(_trigger_ending.bind("res://endings/ending_bad.tscn"))
 	NightManager.night = 1
 	night_overlay.reset_requested.connect(_reset_world)
 	NightManager.night_end.connect(_stop_activity)
@@ -57,7 +60,7 @@ func _ready() -> void:
 		tutorial.begin()
 
 
-func _process(delta:float) -> void:
+func _process(_delta:float) -> void:
 	var screen_open := inventory.visible or detective_window.visible
 	analog_clock.visible = not screen_open
 	night_clock.visible = not screen_open
@@ -70,7 +73,7 @@ func _process(delta:float) -> void:
 		toggle_detective_window()
 	
 	#if Input.is_action_just_pressed("ui_accept"):
-		#var database_selected = ItemDatabase.normal_common_item_database
+		#var database_selected = ItemDatabase.creepy_epic_item_database
 		#var new_item := database_selected.pick_random().duplicate() as Item
 		#inventory._on_new_item_added(new_item)
 
@@ -146,7 +149,7 @@ func count_cast() -> void:
 	cast_label.text = "Casts\n{0}/{1}".format([cast_limit - cast_count, cast_limit])
 	
 	if (cast_count == cast_limit and player.mood < 100):
-		_trigger_ending("res://endings/ending_bad.tscn")
+		$NightOverlay._on_night_end(NightManager.night)
 
 func _on_player_mood_change(_value: float) -> void:
 	if player.mood >= 100:
@@ -249,8 +252,3 @@ func _on_detective_button_pressed() -> void:
 
 func _on_align_minigames(pos: Vector2) -> void:
 	hardik_fishing.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
-	#
-	#reeling_game.rigid_body.freeze = true
-	#reeling_game.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
-	#await get_tree().physics_frame
-	#reeling_game.rigid_body.freeze = false

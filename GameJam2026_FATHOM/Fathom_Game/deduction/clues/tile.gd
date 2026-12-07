@@ -27,7 +27,7 @@ func _ready() -> void:
 	grid = get_parent()
 	
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 		
 	if draggable:
 		if Input.is_action_just_pressed("drag_click"):

@@ -16,15 +16,16 @@ var difficulty:float = 10
 var item_trying_to_reel:Item
 var num_evidence_collected = 0
 
+@warning_ignore("unused_signal")
 signal begin(item:Item)
 
 func _ready() -> void:
 	visible = false
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_area_2d_body_entered(_body: Node2D) -> void:
 	is_on_bar = true
 	
-func _on_area_2d_body_exited(body: Node2D) -> void:
+func _on_area_2d_body_exited(_body: Node2D) -> void:
 	is_on_bar = false
 
 func _on_timer_timeout() -> void:
@@ -86,6 +87,6 @@ func _on_begin(item: Item) -> void:
 	icon.texture = item.icon
 	
 	
-func _play(player:AudioStreamPlayer) -> void:
-	if !player.playing:
-		player.play()
+func _play(audio_player:AudioStreamPlayer) -> void:
+	if !audio_player.playing:
+		audio_player.play()

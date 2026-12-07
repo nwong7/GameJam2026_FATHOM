@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cj6866vumrgyq" path="res://deduction/puzzles/puzzle.gd" id="1_njhmq"]
 [ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="2_0wo5a"]
 [ext_resource type="PackedScene" uid="uid://5l67l375e2hn" path="res://deduction/clues/clue_slot.tscn" id="2_hhgd3"]
-[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menu_screens/sprites/Square_UI_BG.png" id="5_77u2i"]
+[ext_resource type="Texture2D" uid="uid://c1sutbulm86cp" path="res://deduction/sprites/corkboard.png" id="5_77u2i"]
 
 [sub_resource type="Resource" id="Resource_hhgd3"]
 script = ExtResource("2_0wo5a")
@@ -57,16 +57,16 @@ text = "------ ------ went to ------ ------ and was never heard from again."
 vertical_alignment = 1
 
 [node name="Platform" parent="PanelContainer" unique_id=707376377 instance=ExtResource("2_hhgd3")]
-position = Vector2(10, 105)
+position = Vector2(13, 105)
 
 [node name="Platform2" parent="PanelContainer" unique_id=401813699 instance=ExtResource("2_hhgd3")]
-position = Vector2(173, 105)
+position = Vector2(176, 105)
 
 [node name="Platform3" parent="PanelContainer" unique_id=573335623 instance=ExtResource("2_hhgd3")]
-position = Vector2(10, 144)
+position = Vector2(13, 144)
 
 [node name="Platform4" parent="PanelContainer" unique_id=1032977361 instance=ExtResource("2_hhgd3")]
-position = Vector2(173, 144)
+position = Vector2(176, 144)
 
 [node name="Corkboard" type="NinePatchRect" parent="." unique_id=1845195891]
 layout_mode = 0
@@ -87,13 +87,20 @@ offset_bottom = 47.03125
 [node name="Pin2" type="Control" parent="Corkboard" unique_id=86667586]
 anchors_preset = 0
 offset_left = 26.411283
-offset_top = 24.218748
+offset_top = 15.527343
 offset_right = 66.411285
-offset_bottom = 64.21875
+offset_bottom = 55.527344
 
 [node name="Pin3" type="Control" parent="Corkboard" unique_id=493548001]
 anchors_preset = 0
 offset_left = 5.9811797
 offset_top = 26.074217
 offset_right = 45.981182
+offset_bottom = 66.07422
+
+[node name="Pin4" type="Control" parent="Corkboard" unique_id=807747900]
+anchors_preset = 0
+offset_left = 23.38709
+offset_top = 26.074215
+offset_right = 63.387093
 offset_bottom = 66.07422

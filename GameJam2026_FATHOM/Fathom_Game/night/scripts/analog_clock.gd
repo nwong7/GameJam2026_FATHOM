@@ -39,7 +39,7 @@ func _set_display(value: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var c: int = grid_size / 2
+	var c: int = floori(float(grid_size) / 2)
 	var center := Vector2i(c, c)
 	var r: int = c
 	

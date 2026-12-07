@@ -2,11 +2,12 @@ class_name SplashScreen
 extends Control
 
 @onready var divider: TextureRect = $"../SolidBlack"
-
+var is_triggered: bool = false
 
 func _process(delta: float) -> void:
-	if Input.is_anything_pressed():
+	if not is_triggered && Input.is_anything_pressed():
 		slide_out()
+		is_triggered = true
 
 func slide_out() -> void:
 	_play($"../Audio/Bubbles")
@@ -26,7 +27,6 @@ func _after_slide() -> void:
 func _after_fade() -> void:
 	visible = false
 	divider.visible = false
-	queue_free()
 
 
 func _play(player:AudioStreamPlayer) -> void:

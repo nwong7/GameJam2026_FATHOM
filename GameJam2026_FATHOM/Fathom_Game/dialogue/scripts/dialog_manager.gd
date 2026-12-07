@@ -65,5 +65,5 @@ func _on_dialogue_finished(source_instance: Control, dialogue_id: StringName) ->
 
 	if is_instance_valid(source_instance):
 		source_instance.queue_free()
-
+		
 	dialogue_completed.emit(dialogue_id)

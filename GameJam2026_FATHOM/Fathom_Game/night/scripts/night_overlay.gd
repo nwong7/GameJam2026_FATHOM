@@ -5,8 +5,10 @@ signal reset_requested
 @onready var night_label: Label = $Clock/NightLabel
 @onready var fade: ColorRect = $Fade
 @onready var night_count: Label = $NightCount
+@onready var player: Player = %Player
 
 func _ready() -> void:
+	visible = true
 	fade.modulate.a = 0.0
 	night_count.modulate.a = 0.0
 	NightManager.night_start.connect(func(n): night_label.text = "Night %d" % n)
@@ -20,6 +22,10 @@ func _on_night_end(finished_night: int) -> void:
 	var shop := get_node_or_null("%Shop") as Shop
 	if shop:
 		await shop.open_shop()
+		
+	player.emit_signal("mood_change", 3 * NightManager.night)
+	if player.mood >= 100:
+		return
 	
 	NightManager.night = finished_night +1
 	reset_requested.emit() # world reset

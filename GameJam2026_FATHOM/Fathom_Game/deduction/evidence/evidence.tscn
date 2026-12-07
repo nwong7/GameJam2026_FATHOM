@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bdkf0fgaypgo7" path="res://fishing/items/evidence/poster.png" id="1_u8pp2"]
 [ext_resource type="Script" uid="uid://bsfwrn7telys" path="res://deduction/evidence/evidence_btn.gd" id="3_hhq8p"]
 [ext_resource type="AudioStream" uid="uid://d1xjqy6yvrkg1" path="res://miscellaneous/general_audio/click.wav" id="4_0bp4d"]
-[ext_resource type="AudioStream" uid="uid://l0oy8mb400kl" path="res://deduction/evidence/warble.mp3" id="4_l7ewm"]
+[ext_resource type="AudioStream" uid="uid://l0oy8mb400kl" path="res://deduction/evidence/audio/warble.mp3" id="4_l7ewm"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l7ewm"]
 random_volume_offset_db = 3.0
@@ -17,8 +17,10 @@ streams_count = 1
 stream_0/stream = ExtResource("4_l7ewm")
 
 [node name="evidence" type="Button" unique_id=1099816430 groups=["evidence_btn"]]
-offset_right = 97.0
+offset_left = -48.0
+offset_right = 49.0
 offset_bottom = 97.0
+pivot_offset = Vector2(48, 0)
 theme = ExtResource("1_j1b5s")
 theme_override_colors/icon_normal_color = Color(0.6190818, 0.6190819, 0.6190818, 1)
 theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)

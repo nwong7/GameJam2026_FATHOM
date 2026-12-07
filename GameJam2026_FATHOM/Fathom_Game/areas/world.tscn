@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b70psmjrxwfid"]
 
-[ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://player/inventory/inventory.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://inventory/inventory.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://areas/main.gd" id="1_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://areas/sprites/background_beta.png" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://player/character/player.tscn" id="2_k0juu"]
@@ -14,11 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
 [ext_resource type="Texture2D" uid="uid://daenyy2ugm3xg" path="res://areas/sprites/bg_moon.png" id="12_pm21f"]
 [ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
-[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://player/inventory/ui_button.gd" id="13_4sd1c"]
-[ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://player/inventory/satchel.png" id="13_wevk8"]
+[ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="13_4sd1c"]
+[ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://inventory/satchel.png" id="13_wevk8"]
 [ext_resource type="Texture2D" uid="uid://cmc7ij5bekvlb" path="res://areas/sprites/bg_moon_reflection.png" id="14_7iits"]
 [ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
-[ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/magnify.png" id="15_umlij"]
+[ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/sprites/magnify.png" id="15_umlij"]
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
 [ext_resource type="Script" uid="uid://kgwmd67c5c0i" path="res://menu_screens/scripts/help_pop_up.gd" id="17_msdvn"]
@@ -26,11 +26,11 @@
 [ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="23_c5rhq"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="24_wevk8"]
-[ext_resource type="PackedScene" path="res://shop/shop.tscn" id="30_shop"]
 [ext_resource type="PackedScene" uid="uid://cnruxtmpassal" path="res://tutorial/tutorial_dialogue.tscn" id="27_msdvn"]
 [ext_resource type="Script" uid="uid://ojre5lgnt8wk" path="res://tutorial/tutorial_manager.gd" id="28_msdvn"]
 [ext_resource type="Resource" uid="uid://b055hmhfcya76" path="res://tutorial/dialogue/tut_intro.tres" id="29_pvp7n"]
 [ext_resource type="Resource" uid="uid://ndigf7veygav" path="res://tutorial/dialogue/tut_retry.tres" id="30_h26o0"]
+[ext_resource type="PackedScene" uid="uid://qrp8pvoyw7t2" path="res://shop/shop.tscn" id="30_shop"]
 [ext_resource type="Resource" uid="uid://dy24qwuuiii6l" path="res://tutorial/dialogue/tut_caught.tres" id="31_l47li"]
 [ext_resource type="Resource" uid="uid://dcixjfiqu0e28" path="res://tutorial/dialogue/tut_evidence.tres" id="32_h4crp"]
 [ext_resource type="Resource" uid="uid://rcj7yiect2ay" path="res://tutorial/dialogue/tut_detective.tres" id="33_egkxo"]
@@ -108,10 +108,10 @@ text = "Coins
 horizontal_alignment = 1
 
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
-offset_left = 850.0
+offset_left = 840.0
 offset_top = 142.0
-offset_right = -302.0
-offset_bottom = 142.0
+offset_right = -312.0
+offset_bottom = -506.0
 
 [node name="CastingCounter" type="Control" parent="CanvasLayer" unique_id=2029400915]
 layout_mode = 3
@@ -129,7 +129,7 @@ offset_right = 212.0
 offset_bottom = 190.0
 theme = ExtResource("10_w7kh3")
 text = "Casts
-30/30"
+20/20"
 horizontal_alignment = 1
 
 [node name="SanityBar" parent="CanvasLayer" unique_id=143135082 node_paths=PackedStringArray("hover_sound", "press_sound") instance=ExtResource("4_qfnet")]
@@ -263,22 +263,11 @@ texture = ExtResource("18_xgqkh")
 
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
 layer = 0
+visible = false
 
-[node name="Shop" parent="." instance=ExtResource("30_shop")]
+[node name="Shop" parent="." unique_id=463475211 instance=ExtResource("30_shop")]
 unique_name_in_owner = true
-
-[node name="Audio" type="Node" parent="." unique_id=2022325607]
-
-[node name="EvidenceSpawn" type="AudioStreamPlayer" parent="Audio" unique_id=2066680344]
-
-[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=359269672]
-stream = SubResource("AudioStreamRandomizer_umlij")
-volume_db = -8.0
-pitch_scale = 6.0
-
-[node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
-stream = ExtResource("24_wevk8")
-volume_db = 6.0
+visible = false
 
 [node name="TutorialManager" type="Node" parent="." unique_id=1052663826 node_paths=PackedStringArray("dialog_manager")]
 script = ExtResource("28_msdvn")
@@ -292,6 +281,19 @@ finish = ExtResource("34_i6wx7")
 
 [node name="TutorialDialogue" parent="." unique_id=1631786219 instance=ExtResource("27_msdvn")]
 layer = 50
+
+[node name="Audio" type="Node" parent="." unique_id=2022325607]
+
+[node name="EvidenceSpawn" type="AudioStreamPlayer" parent="Audio" unique_id=2066680344]
+
+[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=359269672]
+stream = SubResource("AudioStreamRandomizer_umlij")
+volume_db = -8.0
+pitch_scale = 6.0
+
+[node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
+stream = ExtResource("24_wevk8")
+volume_db = 6.0
 
 [connection signal="align_minigames" from="." to="." method="_on_align_minigames"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]

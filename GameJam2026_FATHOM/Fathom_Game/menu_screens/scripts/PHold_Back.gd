@@ -24,7 +24,7 @@ func _on_mouse_exited():
 # ----------------------------------------------------------------------------------------------------------------------------------------
 # SCENE-CHANGING ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-func _input_event(viewport, event, shape_idx):
+func _input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			call_deferred("switch_scene")
 
@@ -33,5 +33,5 @@ func switch_scene():
 	
 
 
-func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	pass # Replace with function body.

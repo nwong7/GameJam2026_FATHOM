@@ -6,10 +6,16 @@
 
 [sub_resource type="Resource" id="Resource_fk7wk"]
 script = ExtResource("2_2xyr7")
-text = "Welcome, Detective."
+text = "Welcome, Detective.
+Press Space to continue."
 characters_per_second = 45.0
 use_shake = true
 shake_level = 15.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_h26o0"]
+script = ExtResource("2_2xyr7")
+text = "Press Q to skip this tutorial."
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_67b4q"]
@@ -19,7 +25,7 @@ metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
 [sub_resource type="Resource" id="Resource_cak2f"]
 script = ExtResource("2_2xyr7")
-text = "Click on empty water and you will waste a cast. You only get 30 casts per night."
+text = "Click on empty water and you will waste a cast. You only get 20 casts per night."
 characters_per_second = 9.0
 metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 
@@ -41,6 +47,6 @@ metadata/_custom_type_script = "uid://bwdsh7smdvl30"
 [resource]
 script = ExtResource("3_uvc1r")
 dialogue_id = &"\"tut_intro\""
-lines = Array[ExtResource("2_2xyr7")]([SubResource("Resource_fk7wk"), SubResource("Resource_67b4q"), SubResource("Resource_cak2f"), SubResource("Resource_lwkjr"), SubResource("Resource_bnoqv"), SubResource("Resource_xkksh")])
+lines = Array[ExtResource("2_2xyr7")]([SubResource("Resource_fk7wk"), SubResource("Resource_h26o0"), SubResource("Resource_67b4q"), SubResource("Resource_cak2f"), SubResource("Resource_lwkjr"), SubResource("Resource_bnoqv"), SubResource("Resource_xkksh")])
 border_texture = ExtResource("1_he0nh")
 metadata/_custom_type_script = "uid://ufobpvru6nx5"

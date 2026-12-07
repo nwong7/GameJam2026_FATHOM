@@ -17,16 +17,16 @@ func _ready() -> void:
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
 	
 	if item.type == Item.ItemType.Evidence:
-		sprite.play("evidence")
+		modulate = Color.DARK_RED
 		lifetime.wait_time = 20
 	
 	elif item.rarity == Item.ItemRarity.Rare:
-		sprite.play("rare")
+		modulate = Color.GOLD
 	
 	elif item.rarity == Item.ItemRarity.Epic:
-		sprite.play("epic")
+		modulate = Color.REBECCA_PURPLE
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("cast"):
 		# Ignore sparkle clicks while a minigame is running
 		if not FishingManager.is_idle():
