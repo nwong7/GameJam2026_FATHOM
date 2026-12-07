@@ -1,6 +1,7 @@
 class_name Main
 extends Node2D
 
+@warning_ignore("unused_signal")
 signal align_minigames(pos: Vector2)
 
 var sparkle_scene:PackedScene = preload("uid://ba6ubpiblmm01")
@@ -57,7 +58,7 @@ func _ready() -> void:
 		tutorial.begin()
 
 
-func _process(delta:float) -> void:
+func _process(_delta:float) -> void:
 	var screen_open := inventory.visible or detective_window.visible
 	analog_clock.visible = not screen_open
 	night_clock.visible = not screen_open

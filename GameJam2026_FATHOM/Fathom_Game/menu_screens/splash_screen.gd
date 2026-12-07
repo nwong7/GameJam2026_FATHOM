@@ -4,7 +4,7 @@ extends Control
 @onready var divider: TextureRect = $"../SolidBlack"
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_anything_pressed():
 		slide_out()
 

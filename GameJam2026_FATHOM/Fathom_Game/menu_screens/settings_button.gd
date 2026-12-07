@@ -7,5 +7,5 @@ func _on_pressed() -> void:
 	call_deferred("switch_scene")
 
 func switch_scene():
-	var path = "res://menus/" + fileName + ".tscn"
+	var path = "res://menu_screens/" + fileName + ".tscn"
 	ScenePHoldManager.push_scene(path)
