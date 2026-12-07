@@ -250,8 +250,3 @@ func _on_detective_button_pressed() -> void:
 
 func _on_align_minigames(pos: Vector2) -> void:
 	hardik_fishing.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
-	#
-	#reeling_game.rigid_body.freeze = true
-	#reeling_game.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
-	#await get_tree().physics_frame
-	#reeling_game.rigid_body.freeze = false

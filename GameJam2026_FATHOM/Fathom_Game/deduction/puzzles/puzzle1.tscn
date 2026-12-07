@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cj6866vumrgyq" path="res://deduction/puzzles/puzzle.gd" id="1_njhmq"]
 [ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="2_0wo5a"]
 [ext_resource type="PackedScene" uid="uid://5l67l375e2hn" path="res://deduction/clues/clue_slot.tscn" id="2_hhgd3"]
-[ext_resource type="Texture2D" uid="uid://d0adgn88hk6lu" path="res://menu_screens/sprites/Square_UI_BG.png" id="5_77u2i"]
+[ext_resource type="Texture2D" uid="uid://c1sutbulm86cp" path="res://deduction/sprites/corkboard.png" id="5_77u2i"]
 
 [sub_resource type="Resource" id="Resource_hhgd3"]
 script = ExtResource("2_0wo5a")

@@ -16,6 +16,9 @@ func _on_mouse_exited() -> void:
 	ui_slide_out()
 
 func ui_slide_in() -> void:
+	if global_position != ui_initial_pos:
+		global_position = ui_initial_pos
+		
 	var tween = get_tree().create_tween()
 	tween.tween_property(self, "global_position", global_position + ui_slide_offset, ui_slide_time).set_ease(Tween.EASE_OUT)
 

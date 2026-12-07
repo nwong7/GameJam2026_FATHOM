@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://orhxrwrrmmgy"
-path="res://.godot/imported/magnify.png-79c0818574a636a53b82dbe6b546ab03.ctex"
+uid="uid://c1sutbulm86cp"
+path="res://.godot/imported/corkboard.png-809944010347e3234a6aa1f5c53ae0dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://deduction/magnify.png"
-dest_files=["res://.godot/imported/magnify.png-79c0818574a636a53b82dbe6b546ab03.ctex"]
+source_file="res://deduction/sprites/corkboard.png"
+dest_files=["res://.godot/imported/corkboard.png-809944010347e3234a6aa1f5c53ae0dc.ctex"]
 
 [params]
 
