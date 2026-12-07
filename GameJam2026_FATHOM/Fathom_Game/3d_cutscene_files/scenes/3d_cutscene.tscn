@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://c3l7p6jg3f6ae"]
+
+[ext_resource type="Shader" uid="uid://cggop0ko3lye1" path="res://3d_cutscene_files/shaders/water.tres" id="1_nvxkv"]
+[ext_resource type="Shader" uid="uid://1qhdoitfq8uk" path="res://3d_cutscene_files/shaders/bg.tres" id="2_vot7u"]
+[ext_resource type="PackedScene" uid="uid://dcb1p17gqmud3" path="res://3d_cutscene_files/scenes/benjh_model.tscn" id="3_p8ynp"]
+[ext_resource type="PackedScene" uid="uid://bfpinvw3sdn76" path="res://3d_cutscene_files/scenes/fisher_boy.tscn" id="4_vot7u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_etjur"]
+render_priority = 0
+shader = ExtResource("1_nvxkv")
+shader_parameter/Vector4Parameter = Vector4(1.25, 1.25, 1.25, 1.25)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_15n48"]
+material = SubResource("ShaderMaterial_etjur")
+size = Vector2(10, 10)
+subdivide_width = 20
+subdivide_depth = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1n2c"]
+render_priority = 0
+shader = ExtResource("2_vot7u")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gtd1r"]
+material = SubResource("ShaderMaterial_p1n2c")
+size = Vector2(12, 6.75)
+
+[sub_resource type="Animation" id="Animation_dckob"]
+resource_name = "new_animation"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6.3333335, 6.3924065, 6.4333334, 6.4679637, 6.499446, 6.529354, 6.5639844, 6.5986147, 6.630097, 6.660005, 6.693062),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.4552338, 4.3393555), Vector3(0, 0.4552338, 3.2109885), Vector3(0, 0.4552338, 3.210958), Vector3(-0.014242142, 0.4635973, 3.2109885), Vector3(0.012485594, 0.45561498, 3.2109885), Vector3(-0.03773518, 0.46585393, 3.2109885), Vector3(-0.046081536, 0.45631927, 3.2109885), Vector3(-0.014242142, 0.4635973, 3.2109885), Vector3(0.012485594, 0.45561498, 3.2109885), Vector3(-0.03773518, 0.46585393, 3.2109885), Vector3(-0.046081536, 0.45631927, 3.2109885), Vector3(0, 0.4552338, 3.2109885)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 1.6666666, 10.071159, 11.566667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uyk70"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.4552338, 4.3393555)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eygh0"]
+_data = {
+&"Cutscene": SubResource("Animation_dckob"),
+&"RESET": SubResource("Animation_uyk70")
+}
+
+[node name="Node3D" type="Node3D" unique_id=1048791534]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1636889708]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=624485419]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 1169.0
+offset_bottom = 664.0
+color = Color(0, 0, 0, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=464912773]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=452342673]
+handle_input_locally = false
+size = Vector2i(288, 162)
+size_2d_override = Vector2i(288, 162)
+render_target_update_mode = 4
+
+[node name="Water" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=969805366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009831667, 2.3841858e-07, -0.00066185)
+mesh = SubResource("PlaneMesh_15n48")
+skeleton = NodePath("../../..")
+
+[node name="BG" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=908810520]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4859283, -5.389288)
+mesh = SubResource("PlaneMesh_gtd1r")
+skeleton = NodePath("../../..")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=192796130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4552338, 4.3393555)
+fov = 35.6
+
+[node name="SceneAnim" type="AnimationPlayer" parent="SubViewportContainer/SubViewport" unique_id=970263491]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_eygh0")
+autoplay = &"Cutscene"
+
+[node name="Benjh" parent="SubViewportContainer/SubViewport" unique_id=1016620020 instance=ExtResource("3_p8ynp")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.21073806, -0.1622262, -0.056312084)
+
+[node name="Light" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1903836455]
+transform = Transform3D(1, 0, 0, 0, -0.80473083, 0.59363997, 0, -0.59363997, -0.80473083, 0, 2.9520316, 0)
+light_energy = 0.21
+light_angular_distance = 36.35
+
+[node name="FisherBoy" parent="SubViewportContainer/SubViewport" unique_id=739300587 instance=ExtResource("4_vot7u")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.26838267, 0)
+skeleton = NodePath("../../..")
