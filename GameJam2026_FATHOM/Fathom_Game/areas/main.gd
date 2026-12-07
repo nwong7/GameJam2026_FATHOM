@@ -33,6 +33,7 @@ var evidence_ending = false
 @onready var analog_clock: AnalogClock = $NightOverlay/Clock/AnalogClock
 @onready var help_popup: HelpPopup = $CanvasLayer/HelpPopUp
 @onready var night_clock: Control = $NightOverlay/Clock
+@onready var tutorial: TutorialManager = get_node_or_null("TutorialManager")
 
 func _ready() -> void:
 	inventory.visible = false
@@ -47,6 +48,8 @@ func _ready() -> void:
 	night_overlay.reset_requested.connect(_reset_world)
 	NightManager.night_end.connect(_stop_activity)
 	NightManager.start_night()
+	if tutorial and NightManager.night == 1:
+		tutorial.begin()
 
 
 func _process(delta:float) -> void:
@@ -61,10 +64,10 @@ func _process(delta:float) -> void:
 	if Input.is_action_just_pressed("open_detective_window"):
 		toggle_detective_window()
 	
-	if Input.is_action_just_pressed("ui_accept"):
-		var database_selected = ItemDatabase.normal_common_item_database
-		var new_item := database_selected.pick_random().duplicate() as Item
-		inventory._on_new_item_added(new_item)
+	#if Input.is_action_just_pressed("ui_accept"):
+		#var database_selected = ItemDatabase.normal_common_item_database
+		#var new_item := database_selected.pick_random().duplicate() as Item
+		#inventory._on_new_item_added(new_item)
 
 func generate() -> void:
 	
