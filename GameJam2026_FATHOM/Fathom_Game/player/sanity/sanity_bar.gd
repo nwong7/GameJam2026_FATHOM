@@ -2,7 +2,7 @@ class_name SanityBar
 extends UIButton
 
 var ui_initial_pos: Vector2
-var ui_slide_offset: Vector2 = Vector2(0, 100)
+var ui_slide_offset: Vector2 = Vector2(0, -100)
 var ui_slide_time: float = 0.5
 
 func _ready() -> void:

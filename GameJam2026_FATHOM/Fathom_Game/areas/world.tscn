@@ -113,10 +113,10 @@ text = "Casts
 horizontal_alignment = 1
 
 [node name="SanityBar" parent="CanvasLayer" unique_id=143135082 node_paths=PackedStringArray("hover_sound", "press_sound") instance=ExtResource("4_qfnet")]
-offset_left = 109.0
-offset_top = -137.0
-offset_right = 333.0
-offset_bottom = 74.0
+offset_left = 36.0
+offset_top = 550.0
+offset_right = 260.0
+offset_bottom = 761.0
 hover_sound = NodePath("../../Audio/Hover")
 press_sound = NodePath("../../Audio/Select")
 
