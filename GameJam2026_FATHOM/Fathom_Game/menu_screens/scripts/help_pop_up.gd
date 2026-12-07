@@ -3,7 +3,7 @@ extends Control
 # A '?' button in the bottom-right corner
 # Clicking it shows/hides a panel with the game's controls
 
-@export_multiline var help_text: String = "Click to Cast\n\nPress 'E' to Open Inventory\n\nDouble Click to Equip Bait\n\nRight Click to Eat"
+@export_multiline var help_text: String = "Click to Cast\n\nPress 'E' to Open Inventory\n\nPress 'R' to Open the Detective Window\n\nDouble Click to Equip Bait\n\nRight Click to Eat"
 @export var margin: int = 12
 @export var button_font: Font
 @export var button_font_size: int = 16

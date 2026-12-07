@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
 [ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/magnify.png" id="15_umlij"]
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
-[ext_resource type="Script" uid="uid://u43jn8d1w2wr" path="res://night/scripts/analog_clock.gd" id="16_ryivk"]
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
 [ext_resource type="Script" uid="uid://kgwmd67c5c0i" path="res://menu_screens/scripts/help_pop_up.gd" id="17_msdvn"]
 [ext_resource type="Texture2D" uid="uid://c156jl5grv4rn" path="res://areas/sprites/bg_stars.png" id="18_xgqkh"]
@@ -86,6 +85,7 @@ position = Vector2(573, 220)
 scale = Vector2(0.99999994, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=270456923]
+layer = 2
 
 [node name="Item Selector" parent="CanvasLayer" unique_id=28122849 instance=ExtResource("5_i7141")]
 offset_left = 850.0
@@ -167,9 +167,11 @@ hover_sound = NodePath("../../../Audio/Hover")
 press_sound = NodePath("../../../Audio/Select")
 
 [node name="HardikFishing" parent="CanvasLayer" unique_id=214884881 instance=ExtResource("5_w7kh3")]
+z_index = 100
 position = Vector2(396, 456)
 
 [node name="ReelingGame" parent="CanvasLayer" unique_id=130670411 instance=ExtResource("6_e3hyu")]
+z_index = 100
 position = Vector2(396, 453)
 
 [node name="Inventory" parent="CanvasLayer" unique_id=1767006142 instance=ExtResource("1_nnsk1")]
@@ -180,16 +182,6 @@ visible = false
 unique_name_in_owner = true
 visible = false
 mouse_filter = 0
-
-[node name="AnalogClock" type="Control" parent="CanvasLayer" unique_id=1084122939]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 152.0
-offset_top = 82.0
-offset_right = 192.0
-offset_bottom = 122.0
-script = ExtResource("16_ryivk")
-metadata/_custom_type_script = "uid://u43jn8d1w2wr"
 
 [node name="HelpPopUp" type="Control" parent="CanvasLayer" unique_id=698420496]
 layout_mode = 3
@@ -250,7 +242,7 @@ offset_bottom = 648.0
 texture = ExtResource("18_xgqkh")
 
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
-visible = false
+layer = 0
 
 [node name="Audio" type="Node" parent="." unique_id=2022325607]
 

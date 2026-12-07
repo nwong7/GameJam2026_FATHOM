@@ -2,38 +2,42 @@
 
 [ext_resource type="Script" uid="uid://bynxt8cb16a66" path="res://night/scripts/night_overlay.gd" id="1_7u5uk"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_hcik3"]
+[ext_resource type="Script" uid="uid://u43jn8d1w2wr" path="res://night/scripts/analog_clock.gd" id="3_hcik3"]
 
 [node name="NightOverlay" type="CanvasLayer" unique_id=1071488370]
-layer = 100
 script = ExtResource("1_7u5uk")
 
 [node name="Clock" type="Control" parent="." unique_id=341425260]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 480.0
-offset_top = 16.0
-offset_right = 675.0
-offset_bottom = 56.0
+offset_left = 21.0
+offset_top = 15.0
+offset_right = 282.0
+offset_bottom = 244.0
 theme = ExtResource("2_hcik3")
 
 [node name="NightLabel" type="Label" parent="Clock" unique_id=592489656]
 unique_name_in_owner = true
+z_index = -1
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 82.0
+offset_top = 175.0
+offset_right = 225.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Night 1"
 
-[node name="TimeLabel" type="Label" parent="Clock" unique_id=986159244]
-unique_name_in_owner = true
-layout_mode = 0
-offset_top = 30.0
-offset_right = 126.0
-offset_bottom = 55.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "00:00"
+[node name="AnalogClock" type="Control" parent="Clock" unique_id=1467993128]
+anchors_preset = 0
+offset_left = 79.0
+offset_top = 43.0
+offset_right = 119.0
+offset_bottom = 83.0
+script = ExtResource("3_hcik3")
+metadata/_custom_type_script = "uid://u43jn8d1w2wr"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=532800162]
+visibility_layer = 7
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
