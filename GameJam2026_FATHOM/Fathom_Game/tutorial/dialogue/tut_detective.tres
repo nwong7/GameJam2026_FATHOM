@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://rcj7yiect2ay"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_2eele"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="2_necsl"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="3_7y3bk"]
+
+[sub_resource type="Resource" id="Resource_fk7wk"]
+script = ExtResource("2_necsl")
+text = "Press R to open the detective window."
+characters_per_second = 45.0
+use_shake = true
+shake_level = 15.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_67b4q"]
+script = ExtResource("2_necsl")
+text = "Click the evidence to read it. The clues will transform into tiles."
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[sub_resource type="Resource" id="Resource_cak2f"]
+script = ExtResource("2_necsl")
+text = "Drag each tile into a slot of the same color to work on solving the case. Press R to close the menu."
+characters_per_second = 9.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("3_7y3bk")
+dialogue_id = &"\"tut_detective\""
+lines = Array[ExtResource("2_necsl")]([SubResource("Resource_fk7wk"), SubResource("Resource_67b4q"), SubResource("Resource_cak2f")])
+border_texture = ExtResource("1_2eele")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"

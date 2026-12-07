@@ -36,6 +36,7 @@ var evidence_ending = false
 @onready var help_popup: HelpPopup = $CanvasLayer/HelpPopUp
 @onready var night_clock: Control = $NightOverlay/Clock
 @onready var coin_label: Label = %CoinLabel
+@onready var tutorial: TutorialManager = get_node_or_null("TutorialManager")
 
 func _ready() -> void:
 	inventory.visible = false
@@ -52,6 +53,8 @@ func _ready() -> void:
 	NightManager.start_night()
 	player.coins_change.connect(_on_player_coins_change)
 	_on_player_coins_change(player.coins)
+	if tutorial and NightManager.night == 1:
+		tutorial.begin()
 
 
 func _process(delta:float) -> void:
@@ -66,10 +69,10 @@ func _process(delta:float) -> void:
 	if Input.is_action_just_pressed("open_detective_window"):
 		toggle_detective_window()
 	
-	if Input.is_action_just_pressed("ui_accept"):
-		var database_selected = ItemDatabase.normal_common_item_database
-		var new_item := database_selected.pick_random().duplicate() as Item
-		inventory._on_new_item_added(new_item)
+	#if Input.is_action_just_pressed("ui_accept"):
+		#var database_selected = ItemDatabase.normal_common_item_database
+		#var new_item := database_selected.pick_random().duplicate() as Item
+		#inventory._on_new_item_added(new_item)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_N:

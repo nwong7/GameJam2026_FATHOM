@@ -27,6 +27,14 @@
 [ext_resource type="AudioStream" uid="uid://b02h8d2itq5ri" path="res://miscellaneous/general_audio/click2.mp3" id="23_c5rhq"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="24_wevk8"]
 [ext_resource type="PackedScene" path="res://shop/shop.tscn" id="30_shop"]
+[ext_resource type="PackedScene" uid="uid://cnruxtmpassal" path="res://tutorial/tutorial_dialogue.tscn" id="27_msdvn"]
+[ext_resource type="Script" uid="uid://ojre5lgnt8wk" path="res://tutorial/tutorial_manager.gd" id="28_msdvn"]
+[ext_resource type="Resource" uid="uid://b055hmhfcya76" path="res://tutorial/dialogue/tut_intro.tres" id="29_pvp7n"]
+[ext_resource type="Resource" uid="uid://ndigf7veygav" path="res://tutorial/dialogue/tut_retry.tres" id="30_h26o0"]
+[ext_resource type="Resource" uid="uid://dy24qwuuiii6l" path="res://tutorial/dialogue/tut_caught.tres" id="31_l47li"]
+[ext_resource type="Resource" uid="uid://dcixjfiqu0e28" path="res://tutorial/dialogue/tut_evidence.tres" id="32_h4crp"]
+[ext_resource type="Resource" uid="uid://rcj7yiect2ay" path="res://tutorial/dialogue/tut_detective.tres" id="33_egkxo"]
+[ext_resource type="Resource" uid="uid://cnvjas3ru3cfx" path="res://tutorial/dialogue/tut_finish.tres" id="34_i6wx7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
 atlas = ExtResource("2_4wyf3")
@@ -271,6 +279,19 @@ pitch_scale = 6.0
 [node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
 stream = ExtResource("24_wevk8")
 volume_db = 6.0
+
+[node name="TutorialManager" type="Node" parent="." unique_id=1052663826 node_paths=PackedStringArray("dialog_manager")]
+script = ExtResource("28_msdvn")
+dialog_manager = NodePath("../TutorialDialogue")
+intro = ExtResource("29_pvp7n")
+retry = ExtResource("30_h26o0")
+caught = ExtResource("31_l47li")
+evidence = ExtResource("32_h4crp")
+detective = ExtResource("33_egkxo")
+finish = ExtResource("34_i6wx7")
+
+[node name="TutorialDialogue" parent="." unique_id=1631786219 instance=ExtResource("27_msdvn")]
+layer = 50
 
 [connection signal="align_minigames" from="." to="." method="_on_align_minigames"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" format=3 uid="uid://ndigf7veygav"]
+
+[ext_resource type="Texture2D" uid="uid://cwmdk47gmfs5r" path="res://dialogue/sprites/dialogue_box.png" id="1_7ra1p"]
+[ext_resource type="Script" uid="uid://bwdsh7smdvl30" path="res://dialogue/dialogue_line.gd" id="2_smbjk"]
+[ext_resource type="Script" uid="uid://ufobpvru6nx5" path="res://dialogue/dialogue_definition.gd" id="3_0j3re"]
+
+[sub_resource type="Resource" id="Resource_fk7wk"]
+script = ExtResource("2_smbjk")
+text = "Aww, the item slipped away. Another sparkle is rising. Try again."
+characters_per_second = 45.0
+use_shake = true
+shake_level = 15.0
+metadata/_custom_type_script = "uid://bwdsh7smdvl30"
+
+[resource]
+script = ExtResource("3_0j3re")
+dialogue_id = &"\"tut_retry\""
+lines = Array[ExtResource("2_smbjk")]([SubResource("Resource_fk7wk")])
+border_texture = ExtResource("1_7ra1p")
+metadata/_custom_type_script = "uid://ufobpvru6nx5"
