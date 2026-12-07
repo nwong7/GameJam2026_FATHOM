@@ -60,6 +60,8 @@ var warning_flash_timer: Timer
 @onready var tutorial: TutorialManager = get_node_or_null("TutorialManager")
 #Background Warning
 @onready var background: TextureRect = $BG/Color
+#Enemy Logic
+@onready var enemy_director: EnemyDirector = $EnemyDirector
 
 func _ready() -> void:
 	# Set the normal background
@@ -219,6 +221,7 @@ func _on_player_coins_change(value: int) -> void:
 	coin_label.text = "Coins\n{0}".format([value])
 
 func _trigger_ending(scene_path: String) -> void:
+	enemy_director.stop_encounters()
 	# Hold the ending until fishing is done
 	if not FishingManager.is_idle():
 		pending_ending = scene_path
@@ -299,6 +302,7 @@ func toggle_detective_window() -> void:
 		if detective_window.visible:
 			detective_window.ui_drop_out()
 			rod.can_cast = true
+
 		else:
 			rod.can_cast = false
 			detective_window.visible = true
