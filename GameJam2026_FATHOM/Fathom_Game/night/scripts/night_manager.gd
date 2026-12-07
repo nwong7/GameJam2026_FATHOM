@@ -9,7 +9,7 @@ const START_HOUR := 22
 const TOTAL_MINUTES := 7*60 #10pm to 5am is 7 hours
 const TICK_MINUTES := 10 # 10 minutes steps
 const SEC_PER_TICK := 5.0
-const MAX_NIGHTS := 10
+const MAX_NIGHTS := 6
 
 var night: int = 1
 var minutes_passed : int = 0

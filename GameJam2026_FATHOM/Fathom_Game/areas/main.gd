@@ -49,7 +49,7 @@ func _ready() -> void:
 	FishingManager.set_state(FishingManager.State.IDLE)
 	FishingManager.state_changed.connect(_on_fishing_state_changed)
 	
-	NightManager.max_nights.connect(_trigger_ending.bind("res://endings/ending_bad.tscn"))
+	NightManager.max_nights.connect(_trigger_ending.bind("res://3d_cutscene_files/scenes/3d_cutscene.tscn"))
 	NightManager.night = 1
 	night_overlay.reset_requested.connect(_reset_world)
 	NightManager.night_end.connect(_stop_activity)

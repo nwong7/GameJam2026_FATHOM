@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c3l7p6jg3f6ae"]
 
+[ext_resource type="Script" uid="uid://bkudyn800jhne" path="res://3d_cutscene_files/scenes/3d_cutscene.gd" id="1_dckob"]
 [ext_resource type="Shader" uid="uid://cggop0ko3lye1" path="res://3d_cutscene_files/shaders/water.tres" id="1_nvxkv"]
 [ext_resource type="Shader" uid="uid://1qhdoitfq8uk" path="res://3d_cutscene_files/shaders/bg.tres" id="2_vot7u"]
 [ext_resource type="PackedScene" uid="uid://dcb1p17gqmud3" path="res://3d_cutscene_files/scenes/benjh_model.tscn" id="3_p8ynp"]
@@ -86,6 +87,8 @@ _data = {
 }
 
 [node name="Node3D" type="Node3D" unique_id=1048791534]
+script = ExtResource("1_dckob")
+next_scene_path = "uid://b6kjaldhr7sd"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1636889708]
 
@@ -142,3 +145,5 @@ light_angular_distance = 36.35
 [node name="FisherBoy" parent="SubViewportContainer/SubViewport" unique_id=739300587 instance=ExtResource("4_vot7u")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.26838267, 0)
 skeleton = NodePath("../../..")
+
+[connection signal="animation_finished" from="SubViewportContainer/SubViewport/SceneAnim" to="." method="_on_scene_anim_animation_finished"]
