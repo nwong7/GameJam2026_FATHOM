@@ -58,7 +58,7 @@ func _build_stock() -> Array[ShopItem]:
 
 func _lure(lure_name: String, price: int, icon: Texture2D, tastes: Array[Item.FlavorTags], description: String) -> ShopItem:
 	var bait := Item.new(lure_name, description, icon, Item.ItemType.Oddity, Item.ItemRarity.Common, 200, 6, 0, tastes, [])
-	return ShopItem.new(lure_name, description, icon, price, 0, 0, ShopItem.Effect.BAIT, 0, bait)
+	return ShopItem.new(lure_name, description, null, price, 0, 0, ShopItem.Effect.BAIT, 0, bait)
 
 
 func _apply(entry: ShopItem) -> void:

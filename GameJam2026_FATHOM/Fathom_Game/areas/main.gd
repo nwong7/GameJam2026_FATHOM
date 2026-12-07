@@ -71,6 +71,10 @@ func _process(delta:float) -> void:
 		var new_item := database_selected.pick_random().duplicate() as Item
 		inventory._on_new_item_added(new_item)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_N:
+		NightManager.end_night()
+
 func generate() -> void:
 	
 	#create new ripple object
