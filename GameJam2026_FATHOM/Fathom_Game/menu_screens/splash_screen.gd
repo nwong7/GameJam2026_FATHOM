@@ -5,7 +5,7 @@ extends Control
 var is_triggered: bool = false
 
 func _process(delta: float) -> void:
-	if not is_triggered && Input.is_anything_pressed():
+	if not is_triggered && Input.is_action_just_pressed("cast"):
 		slide_out()
 		is_triggered = true
 

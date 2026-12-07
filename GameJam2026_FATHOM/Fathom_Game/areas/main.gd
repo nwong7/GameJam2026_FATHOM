@@ -75,6 +75,7 @@ func _process(_delta:float) -> void:
 		toggle_detective_window()
 	
 	#if Input.is_action_just_pressed("ui_accept"):
+		#generate_evidence()
 		#var database_selected = ItemDatabase.creepy_epic_item_database
 		#var new_item := database_selected.pick_random().duplicate() as Item
 		#inventory._on_new_item_added(new_item)
@@ -127,13 +128,13 @@ func generate() -> void:
 
 func generate_evidence() -> void:
 	
-	if detective_window.num_evidence_collected >= ItemDatabase.evidence_item_database.size():
+	if EvidenceDatabase.num_evidence_collected >= EvidenceDatabase.current_puzzle_database.size():
 		return
 	
 	#create new ripple object
 	var sparkle_spawn_point: Vector2 = Vector2(randf_range(casting_bound_left, casting_bound_right), randf_range(casting_bound_top, casting_bound_bottom))
 	var sparkle := sparkle_scene.instantiate() as Node2D
-	var new_item := ItemDatabase.evidence_item_database[detective_window.num_evidence_collected].duplicate() as Item
+	var new_item := ItemDatabase.evidence_item_database[EvidenceDatabase.num_evidence_collected].duplicate() as Item
 	sparkle.item = new_item
 	
 	get_tree().current_scene.add_child(sparkle)
@@ -147,6 +148,10 @@ func _on_sparkle_spawn_timer_timeout() -> void:
 	
 func count_cast() -> void:
 	cast_count += 1
+	
+	if cast_count > cast_limit:
+		return
+		
 	print("Fishing casts: ", cast_count)
 	cast_label.text = "Casts\n{0}/{1}".format([cast_limit - cast_count, cast_limit])
 	

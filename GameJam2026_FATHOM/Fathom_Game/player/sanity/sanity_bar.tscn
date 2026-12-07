@@ -51,7 +51,7 @@ value = 100.0
 fill_mode = 3
 texture_under = ExtResource("5_1wyug")
 texture_progress = ExtResource("6_7l8fq")
-tint_progress = Color(0, 0.19006453, 0.5738924, 1)
+tint_progress = Color(0.12539595, 0.56409955, 0.84826475, 1)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1376713083]
 layout_mode = 0

@@ -86,7 +86,7 @@ _data = {
 &"RESET": SubResource("Animation_uyk70")
 }
 
-[node name="Node3D" type="Node3D" unique_id=1048791534]
+[node name="3d Cutscene" type="Node3D" unique_id=1048791534]
 script = ExtResource("1_dckob")
 next_scene_path = "uid://b6kjaldhr7sd"
 

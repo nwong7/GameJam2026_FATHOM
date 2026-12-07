@@ -1,7 +1,6 @@
 class_name DetectiveWindow
 extends Control
 
-var num_evidence_collected: int = 0
 var num_puzzles_unlocked: int = 1
 var current_puzzle_index: int = 0
 
@@ -56,7 +55,11 @@ func _on_puzzle_solved() -> void:
 	else:
 		num_puzzles_unlocked += 1
 		update_puzzle_arrows()
-
+		
+		if num_puzzles_unlocked == 2:
+			EvidenceDatabase.current_puzzle_database = EvidenceDatabase.puzzle_2_database
+			EvidenceDatabase.num_evidence_collected = 0
+			puzzle = $DetectiveRect/PuzzleBox/Puzzle2
 
 func _on_cancel_button_pressed() -> void:
 	ui_drop_out()

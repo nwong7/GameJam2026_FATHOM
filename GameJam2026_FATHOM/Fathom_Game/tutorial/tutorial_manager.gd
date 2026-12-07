@@ -38,7 +38,7 @@ func _run() -> void:
 	await _wait_for_window(main.inventory)
 	await _say(evidence)
 	await _fish_tut(_spawn_evidence_sparkle,
-		func() -> bool: return main.detective_window.num_evidence_collected >= 1)
+		func() -> bool: return EvidenceDatabase.num_evidence_collected >= 1)
 	await _say(detective)
 	await _wait_for_window(main.detective_window)
 	await _say(finish)

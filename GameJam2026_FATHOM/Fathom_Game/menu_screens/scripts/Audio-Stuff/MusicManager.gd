@@ -5,13 +5,13 @@ var cur_scene
 var current_music 
 var music_positions = {}
 var music_scene = {
-	"temp": ["IntroScene"],
+	"suitsyou": ["IntroScene"],
 	"sunlit": ["World", "Ending Happy"],
-	"midnight": ["Ending Bad"],
+	"midnight": ["Ending Bad", "3d Cutscene"],
 	"abyss": ["Ending Insane"]
 }
 var music = {
-	"temp": preload("uid://c6o43xjakinar"),
+	"suitsyou": preload("uid://c6o43xjakinar"),
 	"sunlit": preload("uid://bsxg5t1mmdctd"),
 	"midnight": preload("uid://cdq87gsm6sm5e"),
 	"abyss": preload("uid://ctb4idj72uyx8")

@@ -23,11 +23,11 @@ func _ready() -> void:
 #for puzzle testing, gives evidence automatically with space
 #func _process(delta: float) -> void:
 	#
-	#if Input.is_action_just_pressed("ui_accept"):
-		#if database == 1:
-			#add_evidence(EvidenceDatabase.puzzle_1_database[index])
-		#if database == 2:
-			#add_evidence(EvidenceDatabase.puzzle_2_database[index])
+	#if database == 1 and Input.is_action_just_pressed("ui_accept"):
+		#add_evidence(EvidenceDatabase.puzzle_1_database[index])
+		#index += 1
+	#if database == 2 and Input.is_action_just_pressed("eat"):
+		#add_evidence(EvidenceDatabase.puzzle_2_database[index])
 		#index += 1
 
 func check_solved() -> bool:
@@ -56,7 +56,6 @@ func add_evidence(new_evidence: Evidence) -> void:
 		if not child.is_in_group("evidence_btn"):
 			new_btn.global_position = child.global_position
 			new_btn.connect("pressed", _on_evidence_btn_pressed.bind(new_btn))
-			detective_window.num_evidence_collected += 1
 			child.queue_free()
 			return
 

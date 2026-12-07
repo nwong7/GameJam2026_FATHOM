@@ -106,6 +106,7 @@ hover_sound = NodePath("../../Audio/Hover")
 press_sound = NodePath("../../Audio/Select")
 
 [node name="SettingsButton" type="Button" parent="IntroScreen" unique_id=2085664644 node_paths=PackedStringArray("hover_sound", "press_sound")]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -192,15 +193,15 @@ horizontal_alignment = 1
 
 [node name="Instruct" type="RichTextLabel" parent="SplashScreen" unique_id=252601293]
 layout_mode = 0
-offset_left = -1133.0
+offset_left = -1709.0
 offset_top = 560.0
-offset_right = 1139.0
+offset_right = 1724.0
 offset_bottom = 856.0
 theme = ExtResource("12_aba2y")
 theme_override_colors/default_color = Color(0.08235294, 0.3254902, 0.6509804, 0.6627451)
 theme_override_font_sizes/normal_font_size = 200
 bbcode_enabled = true
-text = "[wave amp=70.0 freq=3.0 connected=1]press any key"
+text = "[wave amp=70.0 freq=3.0 connected=1]press left mouse button"
 horizontal_alignment = 1
 
 [node name="Ocean" type="TextureRect" parent="SplashScreen" unique_id=709746907]

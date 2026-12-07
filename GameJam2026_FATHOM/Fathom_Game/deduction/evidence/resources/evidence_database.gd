@@ -9,7 +9,7 @@ const POSTER_B = preload("uid://do1mv4cpwy1yy")
 const GARBAGE_B = preload("uid://ddhsf2bb1jxby")
 const KNIFE_B = preload("uid://dmya1cg1emlsq")
 
-
+var num_evidence_collected: int = 0
 var current_puzzle_database: Array
 
 var puzzle_1_database: Array[Evidence] = [
@@ -43,10 +43,10 @@ var puzzle_2_database: Array[Evidence] = [
 	Evidence.new(
 		"The Lethe Ledger", 
 		"An old copy of the local newspaper.
-The headline reads '[color=DARK_RED]Morrow[/color] Manhunt.
-He was last seen in August.
+The headline reads '[color=DARK_RED]Morrow[/color] Manhunt Continues Cluelessly.
+The finer text has been blurred by the waves.
 Everything else on the page is ruined beyond recognition.", 
-		POSTER, POSTER_B, [Clue.new("morrow", Clue.ClueType.Name)]
+		POSTER, POSTER_B, [Clue.new("morrow", Clue.ClueType.Name), Clue.new("fortune", Clue.ClueType.Basic)]
 	),
 	Evidence.new(
 		"Old Garbage", 
