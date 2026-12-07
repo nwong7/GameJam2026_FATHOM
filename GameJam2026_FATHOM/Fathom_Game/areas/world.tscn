@@ -184,10 +184,10 @@ mouse_filter = 0
 [node name="AnalogClock" type="Control" parent="CanvasLayer" unique_id=1084122939]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 152.0
-offset_top = 82.0
-offset_right = 192.0
-offset_bottom = 122.0
+offset_left = 75.0
+offset_top = 50.0
+offset_right = 115.0
+offset_bottom = 90.0
 script = ExtResource("16_ryivk")
 metadata/_custom_type_script = "uid://u43jn8d1w2wr"
 
