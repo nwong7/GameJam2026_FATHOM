@@ -80,8 +80,9 @@ func _on_begin(item:Item) -> void:
 		target.fish_item_catch_size += 7
 	elif item.rarity == Item.ItemRarity.Rare:
 		target.fish_item_catch_size += 5
-		
-	bar_speed = item.speed
+	target.fish_item_catch_size += rod.catch_zone_bonus
+
+	bar_speed = item.speed * rod.bar_speed_multiplier
 	item_trying_to_catch = item
 	target.set_green_area()
 	hardik_fishing.visible = true

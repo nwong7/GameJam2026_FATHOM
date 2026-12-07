@@ -33,6 +33,12 @@ func stop() -> void:
 	running = false
 	_timer.stop()
 
+func end_night() -> void:
+	if not running:
+		return
+	minutes_passed = TOTAL_MINUTES - TICK_MINUTES
+	_on_tick()
+
 func _on_tick() -> void:
 	minutes_passed += TICK_MINUTES
 	time_changed.emit(minutes_passed)

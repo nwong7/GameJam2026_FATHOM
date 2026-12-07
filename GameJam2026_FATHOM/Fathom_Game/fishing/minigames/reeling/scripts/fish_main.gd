@@ -32,7 +32,7 @@ func _on_timer_timeout() -> void:
 		return
 		
 	if is_on_bar:
-		%TextureProgressBar.value += 2
+		%TextureProgressBar.value += 2 + rod.reel_bonus
 		_play($Audio/ReelingIn)
 		inside.modulate = Color(1, 1, 1, 1)
 	else:

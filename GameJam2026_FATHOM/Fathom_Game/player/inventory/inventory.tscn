@@ -165,6 +165,12 @@ theme = ExtResource("2_egg3t")
 theme_override_font_sizes/font_size = 18
 text = "Preferences:"
 
+[node name="Value" type="Label" parent="InventoryRect/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_egg3t")
+theme_override_font_sizes/font_size = 18
+text = "Value:"
+
 [node name="Audio" type="Node" parent="." unique_id=1424354302]
 
 [node name="Chomp" type="AudioStreamPlayer" parent="Audio" unique_id=419626118]

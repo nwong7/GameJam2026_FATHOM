@@ -30,6 +30,12 @@ enum FlavorTags {
 	Plain
 }
 
+const BASE_PRICE := {
+		ItemRarity.Common: 5,
+		ItemRarity.Rare: 15,
+		ItemRarity.Epic: 40,
+}
+
 @export var name: String
 @export var description: String
 @export var icon: Texture2D
@@ -52,3 +58,6 @@ func _init(p_name:String = "", p_description:String = "", p_icon:Texture2D = nul
 	happiness = p_happiness
 	tastes = p_tastes
 	preferences = p_preferences
+
+func get_sell_price() -> int:
+	return BASE_PRICE[rarity]

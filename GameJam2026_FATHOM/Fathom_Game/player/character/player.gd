@@ -8,6 +8,7 @@ const MOOD_ABYSS:Texture2D = preload("uid://4is4u23q0mho")
 const MOOD_TRENCHES:Texture2D = preload("uid://cir7oeb3mvmhr")
 
 signal mood_change(value:float)
+signal coins_change(value: int)
 
 var _trenches_value:float = 100
 var _abyss_value:float = 60
@@ -17,6 +18,7 @@ var _sunlit_value:float = 0
 
 var mood: float = 0
 var is_fishing:bool = false
+var coins: int = 0
 
 @onready var mood_bar: Control = $"../CanvasLayer/SanityBar/MainBar"
 @onready var mood_title: Label = $"../CanvasLayer/SanityBar/MoodTitle"
@@ -46,3 +48,13 @@ func _on_mood_change(value: float) -> void:
 		icon.texture = MOOD_SUNLIT
 		
 	mood_bar.value = mood
+
+func add_coins(amount: int) -> void:
+	coins += amount
+	coins_change.emit(coins)
+
+func spend_coins(amount: int) -> bool:
+	if amount > coins:
+		return false
+	add_coins(-amount)
+	return true
