@@ -272,7 +272,7 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		180,
 		20,
-		35.0,
+		15.0,
 		[Item.FlavorTags.Wicked],
 		[Item.FlavorTags.Meaty]
 	),
@@ -284,9 +284,21 @@ var evidence_item_database: Array[Item] = [
 		Item.ItemRarity.Common,
 		200,
 		40,
+		35.0,
+		[Item.FlavorTags.Wicked],
+		[Item.FlavorTags.Smoky, Item.FlavorTags.Rancid]
+	),
+	Item.new(
+		"Hanger",
+		"Hanger",
+		CLOTHING_HANGER,
+		Item.ItemType.Evidence,
+		Item.ItemRarity.Rare,
+		180,
+		30,
 		55.0,
 		[Item.FlavorTags.Wicked],
-		[Item.FlavorTags.Meaty]
+		[Item.FlavorTags.Metallic]
 	),
 	Item.new(
 		"Knife",

@@ -4,9 +4,11 @@ extends Node
 const POSTER = preload("uid://bdkf0fgaypgo7")
 const GARBAGE = preload("uid://dq5wh0v6k3b40")
 const KNIFE = preload("uid://bp0adn3x0qmyo")
+const HANGER = preload("uid://iabtdhcug6yc")
 
 const POSTER_B = preload("uid://do1mv4cpwy1yy")
 const GARBAGE_B = preload("uid://ddhsf2bb1jxby")
+const HANGER_B = preload("uid://cj6ybkm0wfaf")
 const KNIFE_B = preload("uid://dmya1cg1emlsq")
 
 var num_evidence_collected: int = 0
@@ -25,8 +27,15 @@ Everything else on the page is ruined beyond recognition.",
 		"Old Garbage", 
 		"A soggy plastic bag filled with rotten trash.
 It holds all manner of dismal delights, from spoiled take-out to a rather nice looking watch.
-The only thing of real interest seems to be an incredible number of paper cups from [color=SKY_BLUE]Lethe Beach[/color] Cafe.", 
-		GARBAGE, GARBAGE_B, [Clue.new("lethe", Clue.ClueType.Basic), Clue.new("beach", Clue.ClueType.Basic)]
+The only thing of real interest seems to be an incredible number of paper cups from [color=SKY_BLUE]Beach Mist[/color] Cafe.", 
+		GARBAGE, GARBAGE_B, [Clue.new("beach", Clue.ClueType.Basic), Clue.new("mist", Clue.ClueType.Basic)]
+	),
+	Evidence.new(
+		"Twisted Hanger", 
+		"A simple wire coat hanger that's been partially undone.
+One end is jagged and geometric, like a key that would fit in an old lock.
+There's a small label on it, asking that if found, this be returned to the [color=SKY_BLUE]Lethe[/color] Inn.", 
+		HANGER, HANGER_B, [Clue.new("lethe", Clue.ClueType.Basic)]
 	),
 	Evidence.new(
 		"Stained Knife", 
