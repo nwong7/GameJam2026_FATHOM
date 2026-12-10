@@ -31,7 +31,15 @@ signal item_removed(index_to_remove: int)
 
 func _ready() -> void:
 	ui_initial_pos = global_position
+	_setup_selection_box()
 	reset()
+
+func _setup_selection_box() -> void:
+	var box: StyleBox = panel.get_theme_stylebox("panel").duplicate()
+	item_list.add_theme_stylebox_override("selected", box)
+	item_list.add_theme_stylebox_override("selected_focus", box)
+	item_list.add_theme_stylebox_override("hovered_selected", box)
+	item_list.add_theme_stylebox_override("hovered_selected_focus", box)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("eat") and visible:
