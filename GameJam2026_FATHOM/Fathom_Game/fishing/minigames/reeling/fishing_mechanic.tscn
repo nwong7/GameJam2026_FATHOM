@@ -18,6 +18,9 @@ size = Vector2(28, 339)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a83gu"]
 size = Vector2(22, 121)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ypey"]
+size = Vector2(60, 20)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65mf3"]
 size = Vector2(400, 342.8578)
 
@@ -51,6 +54,16 @@ shape = SubResource("RectangleShape2D_a83gu")
 [node name="inside" type="Sprite2D" parent="outside/RigidBody2D" unique_id=272798168]
 scale = Vector2(1, 1.5)
 texture = ExtResource("2_sdupj")
+
+[node name="Walls" type="StaticBody2D" parent="outside" unique_id=1532797531]
+
+[node name="Ceiling" type="CollisionShape2D" parent="outside/Walls" unique_id=1055674269]
+position = Vector2(-2, -185)
+shape = SubResource("RectangleShape2D_8ypey")
+
+[node name="Floor" type="CollisionShape2D" parent="outside/Walls" unique_id=2032878939]
+position = Vector2(-1, 183)
+shape = SubResource("RectangleShape2D_8ypey")
 
 [node name="fish" type="Sprite2D" parent="." unique_id=1976442840]
 position = Vector2(2, -196)
