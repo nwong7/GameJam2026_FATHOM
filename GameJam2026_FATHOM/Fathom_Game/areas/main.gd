@@ -23,6 +23,9 @@ var ending_triggered: bool = false
 var pending_ending: String = ""
 var evidence_ending = false
 
+var moon_start_y: float = -320      # starting pos of moon
+var moon_end_y: float = -40        # end pos of moon
+
 @onready var hardik_fishing: Node2D = $CanvasLayer/HardikFishing
 @onready var reeling_game: ReelingGameMain = $CanvasLayer/ReelingGame
 @onready var inventory: Inventory = %Inventory
@@ -39,6 +42,7 @@ var evidence_ending = false
 @onready var night_clock: Control = $NightOverlay/Clock
 @onready var coin_label: Label = %CoinLabel
 @onready var tutorial: TutorialManager = get_node_or_null("TutorialManager")
+@onready var moon: Control = $BG/Moon
 
 func _ready() -> void:
 	inventory.visible = false
@@ -61,8 +65,9 @@ func _ready() -> void:
 	
 	EvidenceDatabase.current_puzzle_database = EvidenceDatabase.puzzle_1_database
 
-
 func _process(_delta:float) -> void:
+	_set_moon(clampf(NightManager.get_smooth_minutes() / NightManager.TOTAL_MINUTES, 0.0, 1.0))
+	
 	var screen_open := inventory.visible or detective_window.visible
 	analog_clock.visible = not screen_open
 	night_clock.visible = not screen_open
@@ -259,3 +264,6 @@ func _on_detective_button_pressed() -> void:
 
 func _on_align_minigames(pos: Vector2) -> void:
 	hardik_fishing.global_position = pos.clamp(Vector2(0, 455.0), Vector2(2000, 2000))
+
+func _set_moon(t: float) -> void:
+	moon.position.y = lerpf(moon_start_y, moon_end_y, t)

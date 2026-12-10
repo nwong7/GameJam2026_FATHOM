@@ -12,7 +12,6 @@
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="10_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://dmv1qflwxh4xn" path="res://deduction/detective_window.tscn" id="11_dn48c"]
 [ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
-[ext_resource type="Texture2D" uid="uid://daenyy2ugm3xg" path="res://areas/sprites/bg_moon.png" id="12_pm21f"]
 [ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
 [ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="13_4sd1c"]
 [ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://inventory/satchel.png" id="13_wevk8"]
@@ -21,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/sprites/magnify.png" id="15_umlij"]
 [ext_resource type="Texture2D" uid="uid://d4hnmwkkkjrhb" path="res://areas/sprites/bg_water.png" id="16_kpybi"]
 [ext_resource type="Texture2D" uid="uid://5xcvayyiiod8" path="res://areas/sprites/bg_cloud.png" id="17_ctatt"]
+[ext_resource type="Texture2D" uid="uid://c6ntoupjojwg8" path="res://areas/sprites/moon.png" id="17_h26o0"]
 [ext_resource type="Script" uid="uid://kgwmd67c5c0i" path="res://menu_screens/scripts/help_pop_up.gd" id="17_msdvn"]
 [ext_resource type="Texture2D" uid="uid://c156jl5grv4rn" path="res://areas/sprites/bg_stars.png" id="18_xgqkh"]
 [ext_resource type="PackedScene" uid="uid://vd0173msyj4n" path="res://night/NightOverlay.tscn" id="19_dn48c"]
@@ -229,7 +229,7 @@ texture = ExtResource("11_lakw3")
 [node name="Moon" type="TextureRect" parent="BG" unique_id=742897192]
 offset_right = 1152.0
 offset_bottom = 648.0
-texture = ExtResource("12_pm21f")
+texture = ExtResource("17_h26o0")
 
 [node name="MoonReflection" type="TextureRect" parent="BG" unique_id=1499475644]
 z_index = 1
@@ -260,6 +260,10 @@ texture = ExtResource("17_ctatt")
 offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("18_xgqkh")
+
+[node name="TextureRect" type="TextureRect" parent="BG" unique_id=1171213322]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="NightOverlay" parent="." unique_id=1071488370 instance=ExtResource("19_dn48c")]
 layer = 0
