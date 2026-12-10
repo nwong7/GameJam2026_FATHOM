@@ -60,3 +60,9 @@ func get_time() -> String:
 	if (hour12 == 0):
 		hour12 = 12
 	return "%d:%02d %s" % [hour12, minute, "AM" if hour < 12 else "PM"] 
+
+func get_smooth_minutes() -> float:
+	if not running:
+		return float(minutes_passed)
+	var progress := 1.0 - _timer.time_left / SEC_PER_TICK
+	return minutes_passed + TICK_MINUTES * progress
