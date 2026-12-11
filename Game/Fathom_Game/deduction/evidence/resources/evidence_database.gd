@@ -50,9 +50,9 @@ There's a small label on it, asking that if found, this be returned to the [colo
 	Evidence.new(
 		"Stained Knife", 
 		"An ornate knife.
-It looks impracticle for actual combat.  
-Perhaps it serves a more ceramonial purpose.
-Words are enscribed along the underside of the handle:
+It looks impractical for actual combat.  
+Perhaps it serves a more ceremonial purpose.
+Words are inscribed along the underside of the handle:
 'So we see another [color=DARK_RED]Morrow[/color]'", 
 		KNIFE, KNIFE_B, [Clue.new("morrow", Clue.ClueType.Name)]
 	),
