@@ -149,7 +149,7 @@ Ultimately, my goal was to contribute a system that makes the player question th
 
 ## Eleni Chatzigeorgiou
 ### Main Role: Fishing System and Night System Game Logic
-During the game jam, when we started making this game, I tackle mostly the fishing mechanic and modeled it after Stardew's fishing game. We combined the Stardew fishing mechanic with another fishing mini-game to make the fishing more challenging, especially since fishing was the main focus of our game. I crafted the main night system logic and it was inspired by both [*Stardew Valley*](https://store.steampowered.com/app/413150/Stardew_Valley/) and [*Five Nights at Freddy's (FNAF)*](https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/). I loved Stardew's day system where the player can wander freely during the day and they automatically pass out (if they haven't already gone to sleep) once the clock reaches 2am. Furthermore, any time the user is fishing or has any UI open, the clock also pauses. On the other hand, FNAF's mechanic of nights, is much more ominous because the player loses more control over the night time and the time keeps ticking no matter what the player is doing. To combine these two feelings, I incorporated a clock that runs from 10pm to 5am. At first, I tested out how the game feels if the clock does pause when the player is fishing. However, this made the game feel too slow and wasn't as fitting to the horror-side of our game. This is where I added in more of a FNAF implementation where the clock never stops ticking. At the end of the night, the player is also presented with a black screen that says "Night Two", so that it is obvious that the previous night ended.
+During the game jam, when we started making this game, I tackle mostly the fishing mechanic and modeled it after Stardew's fishing game. We combined the Stardew fishing mechanic with another fishing mini-game to make the fishing more challenging, especially since fishing was the main focus of our game. I crafted the main night system logic and it was inspired by both [*Stardew Valley*](https://store.steampowered.com/app/413150/Stardew_Valley/) and [*Five Nights at Freddy's (FNAF)*](https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/). I was also inspired by [PUMKIN PANIC](https://store.steampowered.com/app/3177920/PUMPKIN_PANIC/) because it takes a similar spin on a horror and cozy farming game. I loved Stardew's day system where the player can wander freely during the day and they automatically pass out (if they haven't already gone to sleep) once the clock reaches 2am. Furthermore, any time the user is fishing or has any UI open, the clock also pauses. On the other hand, FNAF's mechanic of nights, is much more ominous because the player loses more control over the night time and the time keeps ticking no matter what the player is doing. To combine these two feelings, I incorporated a clock that runs from 10pm to 5am. At first, I tested out how the game feels if the clock does pause when the player is fishing. However, this made the game feel too slow and wasn't as fitting to the horror-side of our game. This is where I added in more of a FNAF implementation where the clock never stops ticking. At the end of the night, the player is also presented with a black screen that says "Night Two", so that it is obvious that the previous night ended.
 
 ### Sub-Role: Tutorial and Onboarding
 While I originally planned to do sound effects as my sub role, after playtesting, it was clear that having a tutorial was higher priority for our game. So, I took up on this role and investigated how to make an effective tutorial. Our game includes many mechanics that work together, which is why it can be difficult for the player to know how to use each mechanic. So the goal of the tutorial for our game is to make each mechanic seem less overwhelming for the player and to quickly give the player a run-down of how the game works.
@@ -424,6 +424,43 @@ Using a git and discord combination worked really well for the team because ther
 I made sure to communicate regularly to the team and mostly used the two branches above to make any fixes and update my work on those systems.
   
 ### Competency Claim: Game Systems [Mastered]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Fishing system, night system, tutorial system.
+
+#### Claim
+I am claiming a mastery because I worked on debugging the fishing system, I built up my own fishing minigame, I built up a night system from scratch, and I also developed the tutorial system for our game.
+
+#### Technical Approach
+- Fishing system: wanted an interactive minigame
+    - See all relevant scripts in [this folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling)
+    - Technical considerations: balance difficulty and giving the player a challenge
+    - [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/fishing_manager.gd) handles the states
+    - Connected fishing manager to main.gd through [_on_fishing_state_changed() function](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283)
+- Night system: created a clock system that ends
+    - See all relevant scripts in the [night folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night)
+    - Technical considerations: at the end of the night, the game pauses and the player is transferred to a vendor system, game gets more difficult as nights go on
+    - Linked up the last night with the bad ending
+    - Developed the bad ending and insane ending in the original version of our game, which was then transferred over to this version, you can find that work [here](https://github.com/nwong7/GameJam2026_FATHOM/commit/c2db5494f011a75ba382848cf74f325f8947c558)
+    - Connected endings to main through [_trigger_ending() function](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L267)
+ - Tutorial system: walk the player step by step through core game mechanics
+    - Technical considerations: had to link up the tutorial system with the actual gameplay, removed random spawning to teach player core game controls
+    - Functions to spawn fish and spawn evidence, [here](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/tutorial/tutorial_manager.gd)
+    - Connected tutorial to main at [line 122](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L122)
+
+#### Development and Iteration
+I further developed the fishing system from our game jam version and changed it to use a state machine. I made this choice after watching [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs) because it seemed like a logical and clean way to transition from the main game into the fishing minigame.
+
+For the night system, I experimented on different clock systems, but decided to use the analog clock + fade-in screen in order to give the player the feeling of a time crunch, but to also be able to incorporate the vendor system at the end of each night.
+
+We didn't have a tutorial when we first developed the game during the game jam, but I decided to add it in because a key issue between play testers was that they were unfamiliar with the game controls.
+
+#### Testing and Evaluation
+
+I believe my implementation of these systems allowed me to grow on my Game Systems knowledge and I'm very happy with how they turned out. The night system, tutorial, and fishing system are all three really well integrated into the final game. Of course, I can think of so many ways in which I could expand on these systems to make them more interesting and fun if only I had more time. One of my ideas is to have about 3 or 4 different fishing minigames and, each time the player catches a fish, two random games spawn in. This random generation of minigames would only happen after night 4 in order to get the user more familiar with the mechanics before they have to worry about new minigames, but it would also break out of the core loop which could make the game more interesting.
+
+#### Your Contribution
+All the work I linked above was done by me and I utilized the youtube videos already mentioned as help for the fishing game and the state machines. Nicky helped with the UI of the night system and Noah made the original dialogue system and sprites that I incorporated into the tutorial system.
 
 ### Competency Claim: System Interrelations [Mastered]
 
