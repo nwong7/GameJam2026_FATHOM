@@ -482,7 +482,6 @@ The research, design direction, and implementation decisions surrounding my enem
 This research helped inform the design direction for the enemy encounter system and its integration into *FATHOM*.
 
 ## Lucas Gobaco
-
 ## Eleni Chatzigeorgiou
 ### Competency Claim: Engine Usage [Mastered]
 
@@ -524,71 +523,33 @@ Instead of spawning an evidence piece, if I had time, I would let the player exp
 ### Competency Claim: Design Patterns[Developed]
 
 **GitHub Username:** courageousstrawberry
-**Relevant Game System(s):**
+**Relevant Game System(s):** Fishing system (state machine), night system (signals and autoload), and how both connect to main.gd
 
 #### Claim
-What competency are you claiming? Briefly describe the work you did on the game that demonstrates this competency. Be specific
-about what you are claiming to know and be able to do.
+I am claiming Developed in Design Patterns. On FATHOM I applied three patterns to real problems in the game: a state machine for the fishing minigames and the observer pattern (Godot signals) for the night system.
 
 #### Technical Approach
-Describe the problem you were trying to solve and how you went
-about solving it.
-- What were the gameplay and technical considerations?
-- What techniques, algorithms, data structures, or software
-  design patterns did you make use of?
-- Why did you choose this approach? What other approaches did
-  you consider?
-- How does your work fit into the other systems of the game?
+State Machine: fishing
+In the game jam version, nothing tracked whether a minigame was running. During a minigame the player could still cast, open the inventory, or click sparkles. The reeling animation could also play while another minigame was open.
+- [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/fishing_manager.gd) holds one state (`IDLE`, `QTE` or `REELING`), changes it through `set_state()`, and emits a `state_changed` signal.
 
-Include links to the relevant portions of the codebase as part
-of your explanation. Use links to specific lines of code,
-functions, scenes, and resources where appropriate.
-
-#### Development and Iteration
-Describe the evolution of your work over the course of the project. The final implementation is only part of what we are
-interested in here. How did you arrive at it?
-
-Some things worth discussing:
-
-- Your initial approach to the problem.
-- Problems you encountered and how you went about solving them.
-- Changes to your implementation and the reasoning behind them.
-- Approaches that did not work out.
-- Changes made as a result of playtesting or feedback from
-  your teammates.
-- Refactoring and integration with other game systems.
-
-Make liberal use of links to commits, comparisons between
-commits, pull requests, issues, prototypes, and other artifacts
-of your development process. Explain what is of interest in
-each of the things you link to.
+Observer: signals
+The night system was added after most of the game already existed, so it had to affect existing systems (spawning, casting, the HUD, the endings) without rewriting each one.
+- `NightManager` (in the [night folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night)) emits `night_start`, `time_changed`, `night_end` and `max_nights`.
+- The night overlay ([NightOverlay.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/NightOverlay.tscn)) listens to update its labels and run the fade, the analog clock listens to `time_changed`, and `main.gd` connects `night_end` to `_stop_activity()` and `max_nights` to `_trigger_ending()`.
+- Changed problem: When the final-night ending was added, it needed one more signal and one connection, with no change to the clock logic. The Godot [signals guide](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/signals.html) was my reference.
 
 #### Testing and Evaluation
-
-How do you know your implementation works? Does it accomplish
-what you wanted it to from both a technical and a game design
-perspective?
-
-Include evidence of testing, debugging, and/or playtesting.
-Discuss any interesting edge cases, shortcomings of your
-implementation, or problems that remain unsolved.
+- Fishing: I tried every action during each minigame (casting, opening the inventory, clicking sparkles) and confirmed only the minigame responded.
+- Night: confirmed that when the clock reset, the black rectangle would fade in and redirect player to the shop
 
 #### Your Contribution
+I implemented this changes myself with some help from AI to debug and [this page](https://www.geeksforgeeks.org/system-design/observer-pattern-set-1-introduction/) to learn about the observer design pattern.
 
-Be clear about what work was yours, particularly when working
-on a system with other members of your team.
-
-Identify any significant use of existing code, engine
-functionality, third-party libraries, tutorials, or generative
-AI. What did you make use of and what did you have to figure
-out or implement yourself?
-
-Include any additional evidence that would be useful in
-assessing your claim that has not already been linked above.
-
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
+- [Fishing state machine commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb) - Shows the move from the jam version to a state machine.
+- [night-system branch](https://github.com/nwong7/GameJam2026_FATHOM/tree/night-system) - Shows the signal-based night system being built.
+- [fishing-fix branch](https://github.com/nwong7/GameJam2026_FATHOM/tree/fishing-fix) - Shows the fishing work in isolation.
+- [main.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd) - Shows how the managers connect to the rest of the game.
 
 ### Competency Claim: Debugging and Testing [Developed]
 **GitHub Username:** courageousstrawberry
@@ -730,7 +691,6 @@ With more time I would expand the fishing system. My idea is 3 or 4 different fi
 All the work I linked above was done by me and I utilized the youtube videos already mentioned as help for the fishing game and the state machines. Nicky helped with the UI of the night system and Noah made the original dialogue system and sprites that I incorporated into the tutorial system.
 
 ### Competency Claim: Design Context [Developed]
-
 
 ## Hardik Sharma
 
