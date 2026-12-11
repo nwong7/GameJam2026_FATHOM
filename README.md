@@ -202,7 +202,7 @@ Although the tutorial was effective during the game festival at the end of the q
 
 Instead of spawning an evidence piece, if I had time, I would let the player experiment with the game first. Then, once they catch a piece of evidence, it would trigger the tutorial for the detective and evidence system.
 
-### Your Contribution
+#### Your Contribution
 - [Night System](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night) - This folder encompasses the entirety of the night system that I worked on. I created all of the mechanics for it, except for the UI of the analog clock, which was completed by Nicky. I had to set up some signaling, which I referenced [this guide](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/signals.html) to do so.
 - [Fishing Minigame](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling/scripts) - These are all the scripts that I created and worked with to create the core logic of the fishing minigame and it demonstrates how I coordinated the inner rectangle bar to show the progress of the user when catching the fish. I utilized this [tutorial](https://youtu.be/eHBPw8Z3l0w?si=j2Q9zJmQkdEPqOLV) to help me set it up and also had some issues with the nodes falling outside of the collision box so I used AI to help troubleshoot that.
 - [Tutorial](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/tutorial) - I created the entirety of the tutorial system. The core dialogue system that I used was actually created by Noah and I copied it over to use it for the tutorial as well.
@@ -259,7 +259,7 @@ Include evidence of testing, debugging, and/or playtesting.
 Discuss any interesting edge cases, shortcomings of your
 implementation, or problems that remain unsolved.
 
-### Your Contribution
+#### Your Contribution
 
 Be clear about what work was yours, particularly when working
 on a system with other members of your team.
@@ -280,6 +280,36 @@ assessing your claim that has not already been linked above.
 
 ### Competency Claim: Versioning and Team Development [Developed]
 
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Tutorial, night system
+
+#### Claim
+For each of the game systems that I developed, I used git to update the repository. I used branches to make changes to each system independently, without breaking the main branch and merged the branches back into main when everything was complete and functioning.
+
+#### Technical Approach
+I utilized the following git commands:
+- git add
+- git merch
+- git push
+- git fetch
+- git branch
+- git checkout
+
+To create branches and update my work on git, in order to coordinate reliable development. Our team also organized meetings throughout the quarter where we each shared specific, quantifiable goals and systems that we will work on for FATHOM and we set deadlines for each other. We also set up a discord server for the team in order to have one place to access all of our sprites and links, and as an easy way to communicate. I made sure to contribute and communicate with the team, as well as to jump in and help whenever it was needed. We chose discord because all of the members had discord and it was the easiest way for everyone to communicate with each other.
+
+These are the branches that I worked on:
+- [night-system](https://github.com/nwong7/GameJam2026_FATHOM/tree/night-system)
+- [fishing-fix](https://github.com/nwong7/GameJam2026_FATHOM/tree/fishing-fix)
+
+#### Development and Iteration
+We first made the game for a game jam this quarter, so I didn't worry about branching and versioning too much. However, we faced an issue during the game jam with a merge conflict and our main scene file became corrupted. So, for the game jam I was more careful with using branches to make edits and pushing those to main in order to prevent the main branch from breaking.
+
+#### Testing and Evaluation
+Using a git and discord combination worked really well for the team because there was no confusion with what our tasks were and it was clear on github what systems were in progress of being implemented.
+
+#### Your Contribution
+I made sure to communicate regularly to the team and mostly used the two branches above to make any fixes and update my work on those systems.
+  
 ### Competency Claim: Game Systems [Mastered]
 
 ### Competency Claim: System Interrelations [Mastered]
