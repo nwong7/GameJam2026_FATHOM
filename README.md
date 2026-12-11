@@ -1,8 +1,11 @@
 # Game Summary
-*FATHOM* is a dark narrative fishing and detective game about a disillusioned police investigator whose last case drags them into the depths of delusion, betrayal and eldritch horror.  
+*FATHOM* is a dark narrative fishing and detective game about a disillusioned police investigator whose last case drags them into the depths of delusion, betrayal and eldritch horror.    
+This project began as a simple prototype for the GDAC Fall 2026 Game Jam.  Our ideal was to combined the normally cozy mechanics of a retro fishing sim with a darker, eerie setting.   
+We like what we came up with so much, we decided iterate on it for this class project.   
+Our plan was to polish the existing fishing system, add detective fill-in-the-blank puzzles and a shop with upgrades to provide some longer term goals for the player.  
 
 # Project Resources
-Itch.io Page Link   
+[Itch.io Page Link](https://aceofblades101.itch.io/fathom)   
 Trailer Link   
 [Press Kit Link](https://github.com/nwong7/GameJam2026_FATHOM/tree/e1a6bf17ffc48e54f3a7b7e17ff69351603fac9d/PressKit)   
 
