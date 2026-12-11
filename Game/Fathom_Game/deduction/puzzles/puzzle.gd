@@ -16,7 +16,7 @@ signal puzzle_solved()
 @export var database :=  1
 @export var answers: Array[Clue] = []
 
-# var index = 0  # used for the Testing Shortcut
+var index: int = 0  # used for the Testing Shortcut
 var evidence_btn_scene := preload("uid://da0meynh3bg24")
 
 @onready var corkboard: NinePatchRect = $Corkboard
@@ -31,16 +31,13 @@ func _ready() -> void:
 			child.set_color()
 			slot_index += 1
 
-	## [Testing Shortcut]
-	# gives evidence automatically with space
-	#func _process(delta: float) -> void:
-		#
-		#if database == 1 and Input.is_action_just_pressed("ui_accept"):
-			#add_evidence(EvidenceDatabase.puzzle_1_database[index])
-			#index += 1
-		#if database == 2 and Input.is_action_just_pressed("eat"):
-			#add_evidence(EvidenceDatabase.puzzle_2_database[index])
-			#index += 1
+
+## [Testing Shortcut]
+# gives evidence automatically with M
+func _process(_delta: float) -> void:
+	if database == 1 and index < 4 and Input.is_action_just_pressed("get_evidence"):
+		add_evidence(EvidenceDatabase.puzzle_1_database[index])
+		index += 1
 
 func check_solved() -> bool:
 	# check every tile slots in the puzzle
