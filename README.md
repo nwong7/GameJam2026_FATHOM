@@ -121,6 +121,77 @@ The feedback from our playtests seems to indicate all these changes produced the
 ## Lucas Gobaco
 
 ## Eleni Chatzigeorgiou
+### Competency Claim: Engine Usage [Mastered]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Night and clock system, fishing minigames
+
+#### Claim
+I am claiming mastery of Engine Usage because, during my time working with FATHOM, I utilized a lot of the various features of Godot to design and the fishing system, the tutorial, and night system. Among many of the features of Godot, to make the fishing game, I utilized Node2D, Sprite2D, GrooveJoint2D, StaticBody2D, Collision Shape2D, Area 2D, and a TextureProgressBar. For the tutorial, I worked with TextureRect, AnimationPlayer, and RichTextLabel Nodes. For the night system, I also worked with Labels and set up signals so that there is an overlay when the night ends. So, I have used a wide range of features in Godot and have become comfortable using them.
+
+#### Technical Approach
+Since FATHOM is played in timed nights, the game has to stay consistent when the clock overlaps with other systems. The tutorial was challenging because I wanted to turn it into an effective tutorial, which waits for the player to do the action and shows visually how to do the action. For the fishing system, I had to put together a large variety of nodes and work with their collision boxes, which was challenging to get synched up.
+
+- What were the gameplay and technical considerations?
+- What techniques, algorithms, data structures, or software
+  design patterns did you make use of?
+- Why did you choose this approach? What other approaches did
+  you consider?
+- How does your work fit into the other systems of the game?
+
+Include links to the relevant portions of the codebase as part
+of your explanation. Use links to specific lines of code,
+functions, scenes, and resources where appropriate.
+
+#### Development and Iteration
+
+Describe the evolution of your work over the course of the
+project. The final implementation is only part of what we are
+interested in here. How did you arrive at it?
+
+Some things worth discussing:
+
+- Your initial approach to the problem.
+- Problems you encountered and how you went about solving them.
+- Changes to your implementation and the reasoning behind them.
+- Approaches that did not work out.
+- Changes made as a result of playtesting or feedback from
+  your teammates.
+- Refactoring and integration with other game systems.
+
+Make liberal use of links to commits, comparisons between
+commits, pull requests, issues, prototypes, and other artifacts
+of your development process. Explain what is of interest in
+each of the things you link to.
+
+#### Testing and Evaluation
+
+How do you know your implementation works? Does it accomplish
+what you wanted it to from both a technical and a game design
+perspective?
+
+Include evidence of testing, debugging, and/or playtesting.
+Discuss any interesting edge cases, shortcomings of your
+implementation, or problems that remain unsolved.
+
+### Your Contribution
+
+Be clear about what work was yours, particularly when working
+on a system with other members of your team.
+
+Identify any significant use of existing code, engine
+functionality, third-party libraries, tutorials, or generative
+AI. What did you make use of and what did you have to figure
+out or implement yourself?
+
+#### Supporting Evidence
+
+Include any additional evidence that would be useful in
+assessing your claim that has not already been linked above.
+
+- [Link] - Description of what this demonstrates.
+- [Link] - Description of what this demonstrates.
+- [Link] - Description of what this demonstrates.
 
 ## Hardik Sharma
 
