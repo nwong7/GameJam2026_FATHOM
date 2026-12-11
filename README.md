@@ -172,22 +172,16 @@ The feedback from our playtests seems to indicate all these changes produced the
 **Relevant Game System(s):** Night and clock system, fishing minigames, tutorial
 
 #### Claim
-I am claiming mastery of Engine Usage because, during my time working with FATHOM, I utilized a lot of the various features of Godot to design and the fishing system, the tutorial, and night system. Among many of the features of Godot, to make the fishing game, I utilized Node2D, Sprite2D, GrooveJoint2D, StaticBody2D, Collision Shape2D, Area 2D, and a TextureProgressBar. For the tutorial, I worked with TextureRect, AnimationPlayer, and RichTextLabel Nodes. For the night system, I also worked with Labels and set up signals so that there is an overlay when the night ends. So, I have used a wide range of features in Godot and have become comfortable using them.
+I am claiming mastery of Engine Usage because, during my time working with FATHOM, I utilized a lot of the various features of Godot to design and the fishing system, the tutorial, and night system.
 
 #### Technical Approach
 Since FATHOM is played in timed nights, the game has to stay consistent when the clock overlaps with other systems. Furthermore, since the night system was added after a lot of the already-existing game features, it was important to make it feel purposeful and to make it obvious when the player is transitioning into a new night.
 The tutorial was challenging because I wanted to turn it into an effective tutorial, which waits for the player to do the action and shows visually how to do the action. For the fishing system, I had to put together a large variety of nodes and work with their collision boxes, which was challenging to get synched up.
-
-- What were the gameplay and technical considerations?
-- What techniques, algorithms, data structures, or software
-  design patterns did you make use of?
-- Why did you choose this approach? What other approaches did
-  you consider?
-- How does your work fit into the other systems of the game?
-
-Include links to the relevant portions of the codebase as part
-of your explanation. Use links to specific lines of code,
-functions, scenes, and resources where appropriate.
+- Technical Considerations
+    - Night System: Incorporate it into the already existing game features
+    - Fishing System: Balance the difficulty, but make it unique so that it doesn't get boring
+    - Tutorial: Balance effectiveness and interractivity
+- Godot Structures used: Among many of the features of Godot, to make the fishing game, I utilized Node2D, Sprite2D, GrooveJoint2D, StaticBody2D, Collision Shape2D, Area 2D, and a TextureProgressBar (you can see this in [fishing_mechanic.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/fishing_mechanic.tscn). For the tutorial, I worked with TextureRect, AnimationPlayer, and RichTextLabel Nodes. For the night system, I also worked with Labels and set up signals so that there is an overlay when the night ends (you can find the scene structure in [NightOverlay.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/NightOverlay.tscn). So, I have used a wide range of features in Godot and have become comfortable using them.
 
 #### Development and Iteration
 The first thing that I developed for this project was one of the minigames in Godot. I began without having any idea of how to implement a fishing game similar to Stardew's. So, I actually found this [tutorial](https://youtu.be/eHBPw8Z3l0w?si=j2Q9zJmQkdEPqOLV) and followed it step by step to get an idea of how all the nodes work together. 
@@ -207,6 +201,86 @@ Instead of spawning an evidence piece, if I had time, I would let the player exp
 - [Night System](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night) - This folder encompasses the entirety of the night system that I worked on. I created all of the mechanics for it, except for the UI of the analog clock, which was completed by Nicky. I had to set up some signaling, which I referenced [this guide](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/signals.html) to do so.
 - [Fishing Minigame](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling/scripts) - These are all the scripts that I created and worked with to create the core logic of the fishing minigame and it demonstrates how I coordinated the inner rectangle bar to show the progress of the user when catching the fish. I utilized this [tutorial](https://youtu.be/eHBPw8Z3l0w?si=j2Q9zJmQkdEPqOLV) to help me set it up and also had some issues with the nodes falling outside of the collision box so I used AI to help troubleshoot that.
 - [Tutorial](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/tutorial) - I created the entirety of the tutorial system. The core dialogue system that I used was actually created by Noah and I copied it over to use it for the tutorial as well.
+
+### Competency Claim: Design Patterns[Developed]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):**
+
+#### Claim
+What competency are you claiming? Briefly describe the work you did on the game that demonstrates this competency. Be specific
+about what you are claiming to know and be able to do.
+
+#### Technical Approach
+Describe the problem you were trying to solve and how you went
+about solving it.
+- What were the gameplay and technical considerations?
+- What techniques, algorithms, data structures, or software
+  design patterns did you make use of?
+- Why did you choose this approach? What other approaches did
+  you consider?
+- How does your work fit into the other systems of the game?
+
+Include links to the relevant portions of the codebase as part
+of your explanation. Use links to specific lines of code,
+functions, scenes, and resources where appropriate.
+
+#### Development and Iteration
+Describe the evolution of your work over the course of the project. The final implementation is only part of what we are
+interested in here. How did you arrive at it?
+
+Some things worth discussing:
+
+- Your initial approach to the problem.
+- Problems you encountered and how you went about solving them.
+- Changes to your implementation and the reasoning behind them.
+- Approaches that did not work out.
+- Changes made as a result of playtesting or feedback from
+  your teammates.
+- Refactoring and integration with other game systems.
+
+Make liberal use of links to commits, comparisons between
+commits, pull requests, issues, prototypes, and other artifacts
+of your development process. Explain what is of interest in
+each of the things you link to.
+
+#### Testing and Evaluation
+
+How do you know your implementation works? Does it accomplish
+what you wanted it to from both a technical and a game design
+perspective?
+
+Include evidence of testing, debugging, and/or playtesting.
+Discuss any interesting edge cases, shortcomings of your
+implementation, or problems that remain unsolved.
+
+### Your Contribution
+
+Be clear about what work was yours, particularly when working
+on a system with other members of your team.
+
+Identify any significant use of existing code, engine
+functionality, third-party libraries, tutorials, or generative
+AI. What did you make use of and what did you have to figure
+out or implement yourself?
+
+Include any additional evidence that would be useful in
+assessing your claim that has not already been linked above.
+
+- [Link] - Description of what this demonstrates.
+- [Link] - Description of what this demonstrates.
+- [Link] - Description of what this demonstrates.
+
+### Competency Claim: Debugging and Testing [Developed]
+
+### Competency Claim: Versioning and Team Development [Developed]
+
+### Competency Claim: Game Systems [Mastered]
+
+### Competency Claim: System Interrelations [Mastered]
+
+### Competency Claim: Design Context [Developed]
+
 
 ## Hardik Sharma
 
