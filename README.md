@@ -252,8 +252,13 @@ I replaced the always visible controls text with a small "?" button that opens a
 
 #### [Inventory Selection Highlight]
 I added a white outlined hightlight arounf the selected item in the inventory list, using the same border style as the other panels so it matches the rest of the UI. I also fixed the hover states so the default grey highlight no longer covers the outline.
+
 ### Sub-Role: Press Kit
-    Brief explanation of the sub-role and the scope of work.
+I put together the trailer for Fathom. My goal was to show the aspects of the game that made it stand out—a calm, familiar fishing game that slowly turns into something darker.
+
+#### [Trailer]
+I edited the trailer around three beats. It opens with Roy, the first character you meet, hinting at a danger. Then you see gameplay of the fishing mini-game, the mystery aspect, and the store. It then proposes a question for the audience, before leading into a jumpscare, which pays off the tension the trailer builds at the end. I used Premiere Pro for the trailer, got the footage myself, and found free audios on Freesound.
+
 ### Contributions outside of roles.
     Documentation for contributions to the project outside of the main and sub-roles.
 ### Joint contributions.
