@@ -97,8 +97,14 @@ While I originally planned to do sound effects as my sub role, after playtesting
 ### Joint contributions.
 While I developed the core mechanics of the clock system and fishing system, Nicky made the UI of these systems look much smoother and helped blend them in to the game's style. Furthermore, the character sprite that I used for the tutorial character was handled by Noah.
     
-### Claim 1 [Engine Usage] [Mastery]
-### Claim 2 [Area] [Level]
+### Claim 1 [Engine Usage] [Mastered]
+### Claim 2 [Design Patterns] [Developed]
+### Claim 3 [Debugging and Testing] [Developed]
+### Claim 4 [Versioning and Team Development] [Developed]
+### Claim 5 [Game Systems] [Mastered]
+### Claim 6 [System Interrelations] [Mastered]
+### Claim 7 [Design Context] [Developed]
+### Claim 8 [Evaluation and Iteration] [Developed]
     
 ## Hardik Sharma
 ### Main Role: Technical Art
@@ -278,6 +284,35 @@ assessing your claim that has not already been linked above.
 
 ### Competency Claim: Debugging and Testing [Developed]
 
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Fishing system
+
+#### Claim
+When the fishing system was first developed for the game jam, it had a few bugs. One of these bugs was that, once the fishing game triggered, the player would still be able to open their inventory or accidentally click on the screen and the reeling animation would play while the fishing minigame was still open. I cleaned up these bugs to make for cleaner gameplay.
+
+#### Technical Approach
+My goal was to fix all the fishing game bugs, to make the fishing state cleaner.
+You can see all the changes I made through [this commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb).
+
+First, I slightly restructured the fishing system by adding a state machine for the fishing mechanic in [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb#diff-8ad5e214dd1684102492a23430814168178d976ec6be654e4b0f568280665051) This manages three states:
+- IDLE    = free to cast / click sparkles / open inventory
+- QTE     = moving-bar timing minigame (includes the short result delay)
+- REELING = reeling minigame
+I chose to incorporate a state machine because I saw from [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs) that it would be a really clean way to handle state transitions.
+
+I then linked this up to [fish_main.gd](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb#diff-033da24ab7333e39adafbff8cd3d228dbe501f63e48a9d867fed867a3e89f0c2). I added a new function called [_on_fishing_state_changed()](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283) in main.gd to handle the state changes
+
+#### Development and Iteration
+When our game was played by a GDAC officer at the end of the game jam, they became confused because they were still able to cast even when they had a fishing minigame already running. Not only did this distract from the difficult fishing minigame, but it also confused the player. So, I made it the first priority to try and figure out a good way to fix this issue and I found out about state machines in Godot through the youtube video that I linked above. I incorporated the strategy used in the youtube video and applied it to our game so that the QTE and REELING games block the player from casting, opening inventory, and clicking any sparkles.
+
+#### Testing and Evaluation
+I tested my implementation by trying to perform various actions while I was playing a fishing minigame and made sure that I couldn't do any other actions, except for playing the minigame.
+
+### Your Contribution
+While I learned about the implementation of state machines from [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs), I implemented it all myself in to our game within the context of our fishing minigame. 
+
+You can see all the changes I added from [this commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb), which was also linked above.
+
 ### Competency Claim: Versioning and Team Development [Developed]
 
 ### Competency Claim: Game Systems [Mastered]
@@ -285,6 +320,8 @@ assessing your claim that has not already been linked above.
 ### Competency Claim: System Interrelations [Mastered]
 
 ### Competency Claim: Design Context [Developed]
+
+### Competency Claim: Evaluation and Iteration [Developed]
 
 
 ## Hardik Sharma
