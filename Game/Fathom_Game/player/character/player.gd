@@ -1,14 +1,17 @@
 class_name Player
 extends Character
+## Manages the player's mood and coins
+
+
+@warning_ignore("unused_signal")
+signal mood_change(value:float)
+signal coins_change(value: int)
 
 const MOOD_SUNLIT:Texture2D = preload("uid://bq134mfandsru")
 const MOOD_TWILIGHT:Texture2D = preload("uid://csyhp75usrlma")
 const MOOD_MIDNIGHT:Texture2D = preload("uid://uw1egqj5axf2")
 const MOOD_ABYSS:Texture2D = preload("uid://4is4u23q0mho")
 const MOOD_TRENCHES:Texture2D = preload("uid://cir7oeb3mvmhr")
-@warning_ignore("unused_signal")
-signal mood_change(value:float)
-signal coins_change(value: int)
 
 var _trenches_value:float = 100
 var _abyss_value:float = 60
@@ -20,6 +23,7 @@ var mood: float = 0
 var is_fishing:bool = false
 var coins: int = 0
 
+# Sanity Bar refs
 @onready var mood_bar: Control = $"../CanvasLayer/SanityBar/MainBar"
 @onready var mood_title: Label = $"../CanvasLayer/SanityBar/MoodTitle"
 @onready var icon: TextureRect = $"../CanvasLayer/SanityBar/Icon"
@@ -27,7 +31,6 @@ var coins: int = 0
 
 func _ready() -> void:
 	_on_mood_change(0)
-
 
 func _on_mood_change(value: float) -> void:
 	mood = clamp(mood + value, 0, 100)

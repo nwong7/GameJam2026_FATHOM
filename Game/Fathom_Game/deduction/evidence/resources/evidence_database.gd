@@ -1,19 +1,29 @@
 class_name DetectiveEvidenceDatabase
 extends Node
+## A global database of the Evidence objects for each puzzle
+## Evidence will be spawned in the order it is listed
 
+# refs to evidence icons
 const POSTER = preload("uid://bdkf0fgaypgo7")
 const GARBAGE = preload("uid://dq5wh0v6k3b40")
 const KNIFE = preload("uid://bp0adn3x0qmyo")
 const HANGER = preload("uid://iabtdhcug6yc")
 
+# refs to evidence description screen background images
 const POSTER_B = preload("uid://do1mv4cpwy1yy")
 const GARBAGE_B = preload("uid://ddhsf2bb1jxby")
 const HANGER_B = preload("uid://cj6ybkm0wfaf")
 const KNIFE_B = preload("uid://dmya1cg1emlsq")
 
+# tracks the number of evidence collected
+# so the correct evidence can be spawned with a sparkle
 var num_evidence_collected: int = 0
+
+# holds a ref to the database of the puzzle currently being worked on
 var current_puzzle_database: Array
 
+# Evidence for the first puzzle:
+# "------ ------ went to ------ ------ and was never heard from again."
 var puzzle_1_database: Array[Evidence] = [
 	Evidence.new(
 		"Missing Person Poster", 
@@ -48,6 +58,8 @@ Words are enscribed along the underside of the handle:
 	),
 ]
 
+## Unfinished database for an additional puzzle
+## Not used in the final game
 var puzzle_2_database: Array[Evidence] = [
 	Evidence.new(
 		"The Lethe Ledger", 

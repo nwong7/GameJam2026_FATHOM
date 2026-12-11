@@ -56,16 +56,16 @@ bbcode_enabled = true
 text = "------ ------ went to ------ ------ and was never heard from again."
 vertical_alignment = 1
 
-[node name="Platform" parent="PanelContainer" unique_id=707376377 instance=ExtResource("2_hhgd3")]
+[node name="Slot" parent="PanelContainer" unique_id=707376377 instance=ExtResource("2_hhgd3")]
 position = Vector2(13, 105)
 
-[node name="Platform2" parent="PanelContainer" unique_id=401813699 instance=ExtResource("2_hhgd3")]
+[node name="Slot2" parent="PanelContainer" unique_id=401813699 instance=ExtResource("2_hhgd3")]
 position = Vector2(176, 105)
 
-[node name="Platform3" parent="PanelContainer" unique_id=573335623 instance=ExtResource("2_hhgd3")]
+[node name="Slot3" parent="PanelContainer" unique_id=573335623 instance=ExtResource("2_hhgd3")]
 position = Vector2(13, 144)
 
-[node name="Platform4" parent="PanelContainer" unique_id=1032977361 instance=ExtResource("2_hhgd3")]
+[node name="Slot4" parent="PanelContainer" unique_id=1032977361 instance=ExtResource("2_hhgd3")]
 position = Vector2(176, 144)
 
 [node name="Corkboard" type="NinePatchRect" parent="." unique_id=1845195891]

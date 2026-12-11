@@ -1,17 +1,12 @@
 class_name Rod
 extends Node2D
+## This class spawns the fishing line when the player casts
 
-
-@onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var line_2d: Line2D = $Line2D
-@onready var string_spawn_point: Node2D = $StringSpawnPoint
-@onready var string_end_point: Node2D = $StringEndPoint
-
-var casting_bound_top:float = 320
-var casting_bound_bottom:float = 630
-var casting_bound_left:float = 70
-var casting_bound_right:float = 1120
-var can_cast:bool = true
+const casting_bound_top: float = 320
+const casting_bound_bottom: float = 630
+const casting_bound_left: float = 70
+const casting_bound_right: float = 1120
+var can_cast: bool = true
 
 var catch_zone_bonus:float = 0
 var bar_speed_multiplier:float = 1.0
@@ -21,12 +16,15 @@ var target: Vector2
 var direction:Vector2 = Vector2(1, 0)
 var movement_speed:float = 800
 
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var line_2d: Line2D = $Line2D
+@onready var string_spawn_point: Node2D = $StringSpawnPoint
+@onready var string_end_point: Node2D = $StringEndPoint
+
 func _ready() -> void:
 	line_2d.add_point(line_2d.to_local(string_spawn_point.global_position))
 	line_2d.add_point(line_2d.to_local(string_spawn_point.global_position))
 	line_2d.hide()
-	
-	
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("cast") and can_cast and not _mouse_over_blocker() and not _mouse_over_enemy():
@@ -35,7 +33,6 @@ func _process(delta: float) -> void:
 			target = cursor
 			string_end_point.global_position = string_spawn_point.global_position
 			line_2d.show()
-			
 			
 			$Audio/Splash.global_position = cursor
 			_play($Audio/Splash)
@@ -63,10 +60,6 @@ func _mouse_over_blocker() -> bool:
 		hovered = hovered.get_parent() as Control
 	return false
 
-func _play(player:AudioStreamPlayer2D) -> void:
-	if !player.playing:
-		player.play()
-
 func _mouse_over_enemy() -> bool:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = get_global_mouse_position()
@@ -83,3 +76,7 @@ func _mouse_over_enemy() -> bool:
 			return true
 
 	return false
+
+func _play(player:AudioStreamPlayer2D) -> void:
+	if !player.playing:
+		player.play()

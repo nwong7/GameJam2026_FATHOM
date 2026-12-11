@@ -1,11 +1,23 @@
 class_name ClueSlot
 extends Node2D
+## Handles the logic for selecting the current clue slot
+## the player is hovering over in the ClueDatabase
+## 
 
+## since these are rooted in Node2Ds and not Control Nodes
+## custom functions were used instead of the built in
+## mouse_entered() and mouse_exited()
 
 var mouse_on: bool = false
+
+# vars related to determining the solution to this
 var contained_clue: Clue = null
 var desired_clue: Clue
+
+# flipped to true when the puzzle initalized
+# flipped to false when puzzle solved
 var is_active: bool = false
+
 @onready var sprite = $TextureRect
 @onready var label: Label = $Label
 

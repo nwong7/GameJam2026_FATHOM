@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dbs1b2gs44kkj" path="res://inventory/inventory.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://ctc5em8rjvixp" path="res://areas/main.gd" id="1_rwgxs"]
-[ext_resource type="Texture2D" uid="uid://dj4dvkaixcmia" path="res://areas/sprites/background_beta.png" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://be177eo022xmm" path="res://player/character/player.tscn" id="2_k0juu"]
 [ext_resource type="PackedScene" uid="uid://b6802bt1nn03" path="res://player/rod/rod.tscn" id="4_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://crkhfkb1ho8iu" path="res://player/sanity/sanity_bar.tscn" id="4_qfnet"]
@@ -39,28 +38,6 @@
 [ext_resource type="AudioStream" uid="uid://bmcmuj2qk0u8o" path="res://menu_screens/audio/distortion_horror.mp3" id="37_i6wx7"]
 [ext_resource type="PackedScene" uid="uid://chq64qbp4aect" path="res://enemy/jumpscare_overlay.tscn" id="38_nym4d"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k0juu"]
-atlas = ExtResource("2_4wyf3")
-region = Rect2(0, 0, 3584, 3584)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_71j4m"]
-atlas = ExtResource("2_4wyf3")
-region = Rect2(0, 3584, 3584, 3584)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_rsqv4"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k0juu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_71j4m")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 2.0
-}]
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("13_2lf6f")
 
@@ -77,15 +54,6 @@ stream_0/stream = ExtResource("23_c5rhq")
 
 [node name="World" type="Node2D" unique_id=1432664055]
 script = ExtResource("1_rwgxs")
-
-[node name="Background" type="AnimatedSprite2D" parent="." unique_id=1965179562]
-visible = false
-position = Vector2(575.5, 460.00003)
-scale = Vector2(0.33175224, 0.28487724)
-sprite_frames = SubResource("SpriteFrames_rsqv4")
-animation = &"idle"
-autoplay = "idle"
-frame_progress = 0.15088724
 
 [node name="Rod" parent="." unique_id=1650900660 instance=ExtResource("4_e3hyu")]
 position = Vector2(648, 158)
@@ -289,6 +257,12 @@ finish = ExtResource("34_i6wx7")
 [node name="TutorialDialogue" parent="." unique_id=1631786219 instance=ExtResource("27_msdvn")]
 layer = 50
 
+[node name="EnemyDirector" type="Node" parent="." unique_id=399176684]
+script = ExtResource("36_egkxo")
+warning_sound = ExtResource("37_i6wx7")
+
+[node name="JumpscareOverlay" parent="." unique_id=635239559 instance=ExtResource("38_nym4d")]
+
 [node name="Audio" type="Node" parent="." unique_id=2022325607]
 
 [node name="EvidenceSpawn" type="AudioStreamPlayer" parent="Audio" unique_id=2066680344]
@@ -301,12 +275,6 @@ pitch_scale = 6.0
 [node name="Select" type="AudioStreamPlayer" parent="Audio" unique_id=158543708]
 stream = ExtResource("24_wevk8")
 volume_db = 6.0
-
-[node name="EnemyDirector" type="Node" parent="." unique_id=399176684]
-script = ExtResource("36_egkxo")
-warning_sound = ExtResource("37_i6wx7")
-
-[node name="JumpscareOverlay" parent="." unique_id=635239559 instance=ExtResource("38_nym4d")]
 
 [connection signal="align_minigames" from="." to="." method="_on_align_minigames"]
 [connection signal="pressed" from="CanvasLayer/SwitchMenuButtons/InventoryButton" to="." method="_on_inventory_button_pressed"]

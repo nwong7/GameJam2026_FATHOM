@@ -1,5 +1,11 @@
 class_name Evidence
 extends Resource
+## Represents a piece of Evidence the player can collect
+## has all the information for displaying that Evidence's
+## button on the corkboard and description screen
+
+## Each piece of Evidence also grants the player
+## one or more Clues that can be used to solve the puzzle
 
 @export var name: String
 @export var desc: String
