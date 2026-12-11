@@ -141,7 +141,7 @@ Connected enemy encounter behavior to the broader game flow, including night pro
 ### Claim 3 [Design Context] [Mastery]
     
 ## Lucas Gobaco
-## GitHub username: lcgobaco
+### GitHub username: lcgobaco
 ### Main Role: Vendor System Game Logic
 I designed and built the vendor system, which gives FATHOM a sense of progression across nights. It includes the coin economy (sell prices by item rarity, player coins and the coin label), selling items that you fish, and a shop that opens between nights. The shop includes things like permanent rod upgrades (Wider Hook, Steady Hands, Better Reel), an upgrade that gives you extra casts in a night, and lures that attract specific fish. The rod upgrades tie the vendor system into the fishing minigames and the vendor system only showing up after nights ties it into the night cycle.
 
@@ -156,95 +156,7 @@ I was responsible for finding bugs within the game, trying to emulate what playe
 - [Anything else that was genuinely built as a group.]
 
 ### Claim 1 [Code Standards and Review] [Developed]
-
-### Competency Claim: Code Standards and Review [Developed]
-
-**Relevant Game System(s):** Vendor/shop system; enemy encounter system (code review)
-
-#### Claim
-
-I wrote readable, consistent GDScript in my vendor system, and I can give technically specific review feedback on a teammate's code. The evidence is my code review of PR #20, the enemy encounter system: I requested changes with three inline comments. It also includes the standards I followed in my own shop code: static typing, unique-name node references, and price rules kept in one place.
-
-#### Technical Approach
-
-Reviewing PR #20: The PR added 1,393 lines connecting a new enemy system to the fishing minigame, the rod and the shared `main` scene. My vendor system depends on all of those, so a careless integration could break fishing for everyone. I reviewed for three kinds of problems:
-
-- **Behavior.** After playtesting I found out that if an enemy pops up while fishing you couldn't click on the enemy.
-- **Robustness.** The director finds the QTE through a hard-coded path, `"CanvasLayer/HardikFishing/QTE/MovingBar"`
-- **Maintainability.** I suggested a single `_release_rod()` helper so a later change in the same rod and state reset only happens in one place 
-
-I kept the review to three points that each name a line, explain what goes wrong, and propose a fix.
-
-Standards in my own code:
-- [`shop.gd`] It finds UI nodes by unique name (`%BuyList`, `%SellList`)
-- [`shop_item.gd`] Shop entries are a typed `ShopItem` resource with an `Effect` enum instead of strings. 
-- Price and sold-out rules each live in one function [`get_price()` / `is_sold_out()`], so the UI and purchase logic can't disagree.
-
-#### Development and Iteration
-
-- **Inventory refactor.** Selling started as a button in the inventory . When I built the shop, I pulled the selling logic into a reusable `sell_item(index) -> bool` that returns success, so the shop and the inventory could share it. I later removed the inventory's sell button because making selling and the shop system only at night made the vendor system easier to understand and more accessible for new players if it showed up by itself after each night.
-- **Typing fix.** In [479f905](https://github.com/nwong7/GameJam2026_FATHOM/commit/479f905) I fixed a variable declared without a type, alongside the equipped-item bug fix.
-
-#### Testing and Evaluation
-
-- I confirmed the timeout bug when playtesting
-- **Remaining shortcomings in my own code.** `shop.gd` still gets the rod with `owner.get_node("Rod")` and casts `owner as Main`. 
-- **Review limitation.** The comments were short. Being more verbose could help them integrate the fixes.
-
-### Your Contribution
-
-The review and the shop code are mine. PR #20 was written by Noah (nwong7).
-
-#### Supporting Evidence
-
-- [PR #20 review]: the full review in context.
-- [shop.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/shop/shop.gd): typed, data-driven shop code.
-- [479f905](https://github.com/nwong7/GameJam2026_FATHOM/commit/479f905): typing fix and bug fix.
-
 ### Claim 2 [Versioning and Team Development] [Developed]
-
-### Competency Claim: Versioning and Team Development [Developed]
-
-**Relevant Game System(s):** Vendor/shop system, and its integration with the night, inventory, fishing, and tutorial systems
-
-#### Claim
-
-I'm claiming Versioning and Team Development at Developed. I used Git and our team's workflow to build the vendor system alongside other people's systems, and integrated it safely. I built the vendor system on its own branch, merged `main` and the newly integrated tutorial branch into it, and resolved conflicts by hand. I tested the combined build before merging it into `main` through a pull request.
-
-#### Technical Approach
-
-The vendor system changes files that teammates were editing at the same time: `main.gd`, `world.tscn`, `player.gd`, `inventory.gd`, and `inventory.tscn`. While I worked, `main` was also reorganized, and the tutorial was being.
-
-- **A separate branch.** I worked on `vendor-system` so `main` stayed playable for the team while the shop was unfinished.
-- **Merging `main` into my branch, not the reverse.** Before merging, I merged `main` into `vendor-system`. That let me resolve conflicts and test on my branch without risking `main`. The other option, merging straight into `main` and fixing it afterward, would have left the team with a broken `main`.
-- **Testing with the tutorial before it reached `main`.** The tutorial and the shop both change `main.gd` and `world.tscn`, so I merged the tutorial branch into mine to test them together first.
-- **Merging through a PR.** The final merge went in through [PR #16].
-
-**Team process:** Each team member was responsible with their own system and before merging, resolved conflicts on their own before sending a pull request so other team members could review and approve.
-
-#### Development and Iteration
-
-- **[PR #5], "simple coins system": my first PR, coins only. 
-- **Branch work:** item prices and player coins [023a811], the coin label [94096f3], selling (20f64eb], the shop between nights [8d64640] the debug skip-night key [c4cc6f5], and removing inventory selling [57124ba] were all commits that I implemented.
-- **[PR #15]** "vendor system
-- **The merge with `main`** [ad6245f] I resolved conflicts in `main.gd`, `world.tscn`, `player.gd`, `inventory.gd`, and `inventory.tscn`. 
-- **[PR #16]**: the final merge of the vendor system into `main`.
-
-#### Testing and Evaluation
-
-- After each merge I playtested to check that nothing from either side was lost. The debug key made it quick to reach the shop repeatedly.
-
-### Your Contribution
-
-The branch, the merges, the conflict resolutions, and the PRs are mine. The code I merged with came from teammates: (ex: tutorial by Eleni)
-
-**Generative AI:** Claude helped draft the wording of this claim
-
-#### Supporting Evidence
-
-- [ad6245f]: merge of `main` into `vendor-system` with hand-resolved conflicts in 5 files.
-- [e339975]: merge of the tutorial into `vendor-system`, so they were tested together before reaching `main`.
-- [PR #16]: the final integration PR.
 
 ## Eleni Chatzigeorgiou
 ### Main Role: Fishing System and Night System Game Logic
@@ -482,6 +394,98 @@ The research, design direction, and implementation decisions surrounding my enem
 This research helped inform the design direction for the enemy encounter system and its integration into *FATHOM*.
 
 ## Lucas Gobaco
+
+### Claim 1 [Code Standards and Review] [Developed]
+
+### Competency Claim: Code Standards and Review [Developed]
+
+**Relevant Game System(s):** Vendor/shop system; enemy encounter system (code review)
+
+#### Claim
+
+I wrote readable, consistent GDScript in my vendor system, and I can give technically specific review feedback on a teammate's code. The evidence is my code review of PR #20, the enemy encounter system: I requested changes with three inline comments. It also includes the standards I followed in my own shop code: static typing, unique-name node references, and price rules kept in one place.
+
+#### Technical Approach
+
+Reviewing PR #20: The PR added 1,393 lines connecting a new enemy system to the fishing minigame, the rod and the shared `main` scene. My vendor system depends on all of those, so a careless integration could break fishing for everyone. I reviewed for three kinds of problems:
+
+- **Behavior.** After playtesting I found out that if an enemy pops up while fishing you couldn't click on the enemy.
+- **Robustness.** The director finds the QTE through a hard-coded path, `"CanvasLayer/HardikFishing/QTE/MovingBar"`
+- **Maintainability.** I suggested a single `_release_rod()` helper so a later change in the same rod and state reset only happens in one place 
+
+I kept the review to three points that each name a line, explain what goes wrong, and propose a fix.
+
+Standards in my own code:
+- [`shop.gd`] It finds UI nodes by unique name (`%BuyList`, `%SellList`)
+- [`shop_item.gd`] Shop entries are a typed `ShopItem` resource with an `Effect` enum instead of strings. 
+- Price and sold-out rules each live in one function [`get_price()` / `is_sold_out()`], so the UI and purchase logic can't disagree.
+
+#### Development and Iteration
+
+- **Inventory refactor.** Selling started as a button in the inventory . When I built the shop, I pulled the selling logic into a reusable `sell_item(index) -> bool` that returns success, so the shop and the inventory could share it. I later removed the inventory's sell button because making selling and the shop system only at night made the vendor system easier to understand and more accessible for new players if it showed up by itself after each night.
+- **Typing fix.** In [479f905](https://github.com/nwong7/GameJam2026_FATHOM/commit/479f905) I fixed a variable declared without a type, alongside the equipped-item bug fix.
+
+#### Testing and Evaluation
+
+- I confirmed the timeout bug when playtesting
+- **Remaining shortcomings in my own code.** `shop.gd` still gets the rod with `owner.get_node("Rod")` and casts `owner as Main`. 
+- **Review limitation.** The comments were short. Being more verbose could help them integrate the fixes.
+
+### Your Contribution
+
+The review and the shop code are mine. PR #20 was written by Noah (nwong7).
+
+#### Supporting Evidence
+
+- [PR #20 review]: the full review in context.
+- [shop.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/shop/shop.gd): typed, data-driven shop code.
+- [479f905](https://github.com/nwong7/GameJam2026_FATHOM/commit/479f905): typing fix and bug fix.
+
+### Claim 2 [Versioning and Team Development] [Developed]
+
+### Competency Claim: Versioning and Team Development [Developed]
+
+**Relevant Game System(s):** Vendor/shop system, and its integration with the night, inventory, fishing, and tutorial systems
+
+#### Claim
+
+I'm claiming Versioning and Team Development at Developed. I used Git and our team's workflow to build the vendor system alongside other people's systems, and integrated it safely. I built the vendor system on its own branch, merged `main` and the newly integrated tutorial branch into it, and resolved conflicts by hand. I tested the combined build before merging it into `main` through a pull request.
+
+#### Technical Approach
+
+The vendor system changes files that teammates were editing at the same time: `main.gd`, `world.tscn`, `player.gd`, `inventory.gd`, and `inventory.tscn`. While I worked, `main` was also reorganized, and the tutorial was being.
+
+- **A separate branch.** I worked on `vendor-system` so `main` stayed playable for the team while the shop was unfinished.
+- **Merging `main` into my branch, not the reverse.** Before merging, I merged `main` into `vendor-system`. That let me resolve conflicts and test on my branch without risking `main`. The other option, merging straight into `main` and fixing it afterward, would have left the team with a broken `main`.
+- **Testing with the tutorial before it reached `main`.** The tutorial and the shop both change `main.gd` and `world.tscn`, so I merged the tutorial branch into mine to test them together first.
+- **Merging through a PR.** The final merge went in through [PR #16].
+
+**Team process:** Each team member was responsible with their own system and before merging, resolved conflicts on their own before sending a pull request so other team members could review and approve.
+
+#### Development and Iteration
+
+- **[PR #5], "simple coins system": my first PR, coins only. 
+- **Branch work:** item prices and player coins [023a811], the coin label [94096f3], selling (20f64eb], the shop between nights [8d64640] the debug skip-night key [c4cc6f5], and removing inventory selling [57124ba] were all commits that I implemented.
+- **[PR #15]** "vendor system
+- **The merge with `main`** [ad6245f] I resolved conflicts in `main.gd`, `world.tscn`, `player.gd`, `inventory.gd`, and `inventory.tscn`. 
+- **[PR #16]**: the final merge of the vendor system into `main`.
+
+#### Testing and Evaluation
+
+- After each merge I playtested to check that nothing from either side was lost. The debug key made it quick to reach the shop repeatedly.
+
+### Your Contribution
+
+The branch, the merges, the conflict resolutions, and the PRs are mine. The code I merged with came from teammates: (ex: tutorial by Eleni)
+
+**Generative AI:** Claude helped draft the wording of this claim
+
+#### Supporting Evidence
+
+- [ad6245f]: merge of `main` into `vendor-system` with hand-resolved conflicts in 5 files.
+- [e339975]: merge of the tutorial into `vendor-system`, so they were tested together before reaching `main`.
+- [PR #16]: the final integration PR.
+
 ## Eleni Chatzigeorgiou
 ### Competency Claim: Engine Usage [Mastered]
 
