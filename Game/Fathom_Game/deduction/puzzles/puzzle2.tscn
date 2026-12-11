@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://b5kjoq0fxaf2d"]
+
+[ext_resource type="Script" uid="uid://cj6866vumrgyq" path="res://deduction/puzzles/puzzle.gd" id="1_vfk0o"]
+[ext_resource type="Script" uid="uid://dh2n67rtjvin5" path="res://deduction/clues/resources/clue.gd" id="2_ru5qe"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="3_1xip1"]
+[ext_resource type="PackedScene" uid="uid://5l67l375e2hn" path="res://deduction/clues/clue_slot.tscn" id="4_trm85"]
+[ext_resource type="Texture2D" uid="uid://c1sutbulm86cp" path="res://deduction/sprites/corkboard.png" id="5_dr10w"]
+
+[sub_resource type="Resource" id="Resource_hhgd3"]
+script = ExtResource("2_ru5qe")
+word = "amanda"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_0wo5a"]
+script = ExtResource("2_ru5qe")
+word = "morrow"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_77u2i"]
+script = ExtResource("2_ru5qe")
+word = "spouse"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_sofuw"]
+script = ExtResource("2_ru5qe")
+word = "police"
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_h26o0"]
+script = ExtResource("2_ru5qe")
+word = "jasper"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[sub_resource type="Resource" id="Resource_l47li"]
+script = ExtResource("2_ru5qe")
+word = "young"
+type = 1
+metadata/_custom_type_script = "uid://dh2n67rtjvin5"
+
+[node name="Puzzle" type="Control" unique_id=93294506]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_vfk0o")
+answers = Array[ExtResource("2_ru5qe")]([SubResource("Resource_hhgd3"), SubResource("Resource_0wo5a"), SubResource("Resource_77u2i"), SubResource("Resource_sofuw"), SubResource("Resource_h26o0"), SubResource("Resource_l47li")])
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2137348700]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 65.0
+offset_right = 576.0
+offset_bottom = 416.0
+theme = ExtResource("3_1xip1")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=340216962]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_1xip1")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "------ ------ grew increasingly manic after they lost their ------.  They enlisted the help of many in the search, including the ------, but only ------ ------ found any leads."
+vertical_alignment = 1
+
+[node name="Platform" parent="PanelContainer" unique_id=707376377 instance=ExtResource("4_trm85")]
+position = Vector2(7, 19)
+
+[node name="Platform2" parent="PanelContainer" unique_id=401813699 instance=ExtResource("4_trm85")]
+position = Vector2(159, 19)
+
+[node name="Platform3" parent="PanelContainer" unique_id=573335623 instance=ExtResource("4_trm85")]
+position = Vector2(7, 125)
+
+[node name="Platform4" parent="PanelContainer" unique_id=213692289 instance=ExtResource("4_trm85")]
+position = Vector2(96, 232)
+
+[node name="Platform5" parent="PanelContainer" unique_id=1632225968 instance=ExtResource("4_trm85")]
+position = Vector2(10, 272)
+
+[node name="Platform6" parent="PanelContainer" unique_id=938984602 instance=ExtResource("4_trm85")]
+position = Vector2(159, 272)
+
+[node name="Corkboard" type="NinePatchRect" parent="." unique_id=1845195891]
+layout_mode = 0
+offset_left = 585.00006
+offset_top = 65.0
+offset_right = 619.52014
+offset_bottom = 99.27734
+scale = Vector2(14.88, 10.240001)
+texture = ExtResource("5_dr10w")
+
+[node name="Pin1" type="Control" parent="Corkboard" unique_id=555492810]
+anchors_preset = 0
+offset_left = 4.704296
+offset_top = 5.078124
+offset_right = 44.704296
+offset_bottom = 45.078125
+
+[node name="Pin2" type="Control" parent="Corkboard" unique_id=86667586]
+anchors_preset = 0
+offset_left = 25.40322
+offset_top = 5.078125
+offset_right = 65.40322
+offset_bottom = 45.078125
+
+[node name="Pin3" type="Control" parent="Corkboard" unique_id=497349950]
+anchors_preset = 0
+offset_left = 7.0564466
+offset_top = 24.316404
+offset_right = 47.056446
+offset_bottom = 64.31641
+
+[node name="Pin4" type="Control" parent="Corkboard" unique_id=135200735]
+anchors_preset = 0
+offset_left = 24.126339
+offset_top = 26.562498
+offset_right = 64.12634
+offset_bottom = 66.5625
+
+[node name="Pin5" type="Control" parent="Corkboard" unique_id=867297356]
+anchors_preset = 0
+offset_left = 17.271503
+offset_top = 15.4296875
+offset_right = 57.271503
+offset_bottom = 55.429688

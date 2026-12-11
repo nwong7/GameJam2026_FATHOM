@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://crkhfkb1ho8iu"]
+
+[ext_resource type="Texture2D" uid="uid://d00t0ark1jjln" path="res://icon.svg" id="1_g7d6n"]
+[ext_resource type="Script" uid="uid://ck0a3si1g0s6m" path="res://player/sanity/sanity_bar.gd" id="1_ojd84"]
+[ext_resource type="Texture2D" uid="uid://byt0vbwgab6bh" path="res://player/sanity/flipped_rounded_banner.png" id="2_7l8fq"]
+[ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_mf8a4"]
+[ext_resource type="Texture2D" uid="uid://b1w2kgcl8jesh" path="res://fishing/minigames/reeling/sprites/progress_bar_background.png" id="5_1wyug"]
+[ext_resource type="Texture2D" uid="uid://bu5v8c75c4oct" path="res://fishing/minigames/reeling/sprites/progress_bar_fill.png" id="6_7l8fq"]
+
+[node name="Button" type="Button" unique_id=1233529281]
+offset_left = -104.0
+offset_top = -60.0
+offset_right = 109.0
+offset_bottom = 151.0
+theme = ExtResource("2_mf8a4")
+icon = ExtResource("2_7l8fq")
+expand_icon = true
+script = ExtResource("1_ojd84")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1515049861]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 103.0
+offset_right = 143.0
+offset_bottom = 173.0
+texture = ExtResource("1_g7d6n")
+expand_mode = 1
+
+[node name="Percentage" type="Label" parent="." unique_id=1373332423]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 59.0
+offset_right = 224.0
+offset_bottom = 104.0
+mouse_filter = 1
+theme = ExtResource("2_mf8a4")
+theme_override_font_sizes/font_size = 20
+text = "0/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainBar" type="TextureProgressBar" parent="." unique_id=1398908361]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 55.0
+offset_right = 225.0
+offset_bottom = 413.0
+rotation = 1.5707964
+scale = Vector2(1, 0.44000033)
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("5_1wyug")
+texture_progress = ExtResource("6_7l8fq")
+tint_progress = Color(0.12539595, 0.56409955, 0.84826475, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1376713083]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 55.0
+offset_right = 83.0
+offset_bottom = 94.999985
+scale = Vector2(0.039999396, 0.3599951)
+color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=275747455]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 55.0
+offset_right = 114.0
+offset_bottom = 95.0
+scale = Vector2(0.039999396, 0.3599951)
+color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=218387549]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 55.0
+offset_right = 161.0
+offset_bottom = 95.0
+scale = Vector2(0.039999396, 0.3599951)
+color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[node name="MoodTitle" type="Label" parent="." unique_id=1456973598]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 14.0
+offset_right = 222.0
+offset_bottom = 59.0
+mouse_filter = 1
+theme = ExtResource("2_mf8a4")
+theme_override_font_sizes/font_size = 24
+text = "Sunlit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

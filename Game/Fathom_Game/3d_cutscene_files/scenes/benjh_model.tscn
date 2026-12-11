@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dcb1p17gqmud3"]
+
+[ext_resource type="PackedScene" uid="uid://cv7jelf2yg3ov" path="res://3d_cutscene_files/models/benjh/benjh_model.blend" id="1_yioin"]
+[ext_resource type="Script" uid="uid://c8a5cuyfidhmf" path="res://3d_cutscene_files/scenes/benjh_model.gd" id="2_k7pn5"]
+
+[node name="benjh_model" unique_id=1016620020 instance=ExtResource("1_yioin")]
+script = ExtResource("2_k7pn5")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1739837298) index="0" unique_id=1672577189]
+bones/0/position = Vector3(-0.025519863, -8.254056, 0)
+bones/0/rotation = Quaternion(-0.1443814, -0.582824, -0.06830128, 0.7967466)
+bones/1/rotation = Quaternion(-0.3135201, -0.027704129, -0.023507277, 0.9488863)
+bones/2/rotation = Quaternion(0.48734486, -0.03180013, -0.018778363, 0.87242836)
+bones/3/rotation = Quaternion(0.29972562, -0.03793296, 0.01680985, 0.9531228)
+bones/4/rotation = Quaternion(0.34471196, -0.020699272, 0.021262499, 0.9382394)
+bones/5/rotation = Quaternion(0.199295, -0.001035968, 0.042421754, 0.9790204)
+bones/6/rotation = Quaternion(0.007517472, -0.28193253, 0.77967227, -0.55907845)
+bones/8/position = Vector3(-0.01257726, -0.43768105, 0.77282166)
+bones/8/rotation = Quaternion(0.552973, -4.289633e-07, -5.6309295e-07, 0.83319926)
+bones/9/position = Vector3(-7.450715e-08, 0.0067999875, 0.5390775)
+bones/9/rotation = Quaternion(0.63191116, -7.259679e-07, -3.565073e-08, 0.7750408)
+bones/10/rotation = Quaternion(-0.64827627, 0.02324888, 0.2784141, 0.7082959)
