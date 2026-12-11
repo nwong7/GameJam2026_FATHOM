@@ -12,14 +12,35 @@ Trailer Link
 # Gameplay Explanation
 
 # Main Roles
-- Procedural Content Generation [Josh Tompkins-Nutt]
+- Detective Puzzle System [Josh Tompkins-Nutt]
 - AI and Behavior Design [Noah Wong]
 - Vendor System Game Logic [Lucas Gobaco]
 - Night System Game Logic [Eleni Chatzigeorgiou]
 - Technical Art [Hardik Sharma]
 - User Interface and Input [Nicky Li]
 
-## Procedural Content Generation [Josh Tompkins-Nutt]
+## Detective Puzzle System [Josh Tompkins-Nutt]
+Since I crafted the inventory system for our Game Jam version of FATHOM, I chose to tackle something related but more complex for this project.   
+The Detective Puzzle System is heavily inspired by the core mechanic of [*The Case of the Golden Idol*](https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/).   
+The player is given cryptic sentences about the central mystery.   
+Several key words are missing, usually those pertaining to who has done the most important actions and where these things happened.   
+As the player catches Evidence in the core fishing gameplay, buttons will appear in the detective window.   
+Clicking these buttons will pull up more details about the piece of Evidence, and will provide Clue Tiles.   
+The player can then drag-and-drop these clue tiles with to complete the Detective Puzzle and solve the next step of the case.   
+
+### [The Detective Window](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/detective_window.gd)
+The Detective Puzzle System is accessed through The Detective Window.  It is divided into three sections.  The top-left space holds the incomplete sentences the player needs to fill in.  The top-right space is called the Corkboard, and it holds the Evidence buttons, arranged sporadically across it like a red-string conspiracy board.  The space along the bottom is a grid holding the Clue Tiles the player will collect.  
+
+### [Clue Tiles](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/tile.gd)
+
+### [Clue Slots](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/clue_slot.gd)
+
+### [Evidence Buttons](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/evidence/evidence_btn.gd)
+
+### [The Puzzles](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/puzzles/puzzle.gd)
+
+### Expansion
+Originally, I had envisioned a set of 6 
 
 ## AI and Behavior Design [Noah Wong]
 
@@ -35,17 +56,24 @@ Trailer Link
 - Narrative Design [Josh Tompkins-Nutt]
 - Music Design [Noah Wong]
 - Gameplay Testing [Lucas Gobaco]
-- Audio and Sound Effects [Eleni Chatzigeorgiou]
+- Game Feel [Eleni Chatzigeorgiou]
 - Technical Producer [Hardik Sharma]
 - Press Kit [Nicky Li]
 
 ## Narrative Design [Josh Tompkins-Nutt]
+Most of *FATHOM's* story did not make it into the final game.   
+I began by writing a [detailed backstory](https://docs.google.com/document/d/1zOA_Ju_UvB_IyPi1vOelraIs94Ext83p0l15O0Il1BI/edit?tab=t.hueibgrb08eq) for the player character, setting up the mystery the player would be uncovering.  I planned several twists and turns to keep things suspenseful but not overly confusing.      
+I also wrote up specific [character profiles](https://docs.google.com/document/d/1zOA_Ju_UvB_IyPi1vOelraIs94Ext83p0l15O0Il1BI/edit?tab=t.z2uqq3l7big) for the main NPCs the player would interact with.  The plan was for each of these to serve a mechanical purpose as a vendor or shop of sorts.  They would also have branching dialog tree that would react to what the player had bought and sold.   
+I had also planned for many more puzzles to fully explore the narrative I had composed.  I began developing a [flowchart](https://docs.google.com/document/d/1zOA_Ju_UvB_IyPi1vOelraIs94Ext83p0l15O0Il1BI/edit?tab=t.a5vknvetdhll) to track the clues and evidence collected at each stage.  I had even planned for some clues from very early puzzles to be used again towards the end, so everything felt like it had a sort of full circle closure.   
+In the end though, this all had to be abandoned half-way through development as we quickly ran low on time and motivation.   
+Instead, I modified my most fleshed out puzzle into a fuller story, weaving in hints at the larger tale I had originally hoped for.   
+Though it wasn't as grand as I had envisioned, we were still able to keep the core vibe and major themes of the story, which I am quite proud of.   
 
 ## Music Design [Noah Wong]
 
 ## Gameplay Testing [Lucas Gobaco]
 
-## Audio and Sound Effects [Eleni Chatzigeorgiou]
+## Game Feel [Eleni Chatzigeorgiou]
 
 ## Technical Producer [Hardik Sharma]
 
@@ -53,14 +81,38 @@ Trailer Link
 
 
 # Competency Claims
-- Josh Tompkins-Nutt
-- Noah Wong
-- Lucas Gobaco
-- Eleni Chatzigeorgiou
-- Hardik Sharma
-- Nicky Li
 
 ## Josh Tompkins-Nutt
+### Code Standards and Review - Developed
+Before the final submission, I reviewed all my code and reorganized it to better fit the standard GDScript Style Guide.   
+Instead of following it one to one, I made a few subtle changes to better suit my own needs.  
+Since a lot of my scripts had several tiny functions with only a few lines, I added only one line to separate functions instead of two.  This made scrolling through my code a lot more efficient.  
+I [clearly noted](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/areas/main.gd#L145) which commented out sections could be uncommented to allow for quick debugging cheats.  
+I also used doc comments (with two hashtags) [in front of vital functions](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/items/resources/item.gd#L48) and variables to summarize their purpose.  This helped to differentiate these summaries from the standard comments since doc comments are in a slightly brighter shade.   
+While these stylistic changes were small, I feel they still made a significant impact in my code's readability.  This was especially useful when working with a medium sized development team who all had different coding experience and styles.   
+
+### Versioning and Team Development - Developed
+While our GitHub Page didn't end up as clean as I would have liked, all the complications actually
+
+### System Interrelations - Mastered
+
+### Evaluation and Iteration - Mastered
+
+### Design Context - Mastered
+In an effort to improve our core gameplay, I researched the history of fishing mechanics in games.  I consulted many online sources, but I found [A Tier-List of Fishing Mini-games](https://www.youtube.com/watch?v=P6HFKYrqjWs&t=1476s), [Why the Hell are There So Many Fishing Minigames?](https://www.youtube.com/watch?v=xoL5hSt9IyQ) and [Taxonomy of Fishing Mini-games](https://www.gamedeveloper.com/game-platforms/taxonomy-of-fishing-mini-games) to be the most informative.  I also did some more hands-on research by playing the 3 hours of [Dredge](https://store.steampowered.com/app/1562430/DREDGE/), an indie fishing sim with a similarly creepy and eldritch vibe to what FATHOM was going for.   
+From this research, I came up with several core principles I wanted to follow for our project's own fishing mechanics.
+- The player should always have an indication of what they are actively catching, and the opportunity to exit out of a catching attempt.
+- Each fish (or other catchable Item) should feel unique.  They should stand out both visually and statistically, so catching something new feels satisfying.
+- The minigames involved in fishing should guide the player through a quick, three stage emotional journey.  Waiting for a chance to cast should feel relaxing, giving way to surprise when the opportunity comes, and then excitement when they have to overcome a difficult struggle to secure their catch.
+
+Armed with these insights, I made several tweaks to polish the fishing process.
+- The icon the moves randomly in the reeling game changes to match the fish being caught, allowing the player quick assess what they are catching and if they truly want it.
+- The [moving bar](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/minigames/reeling/scripts/fish_main.gd#L41) in the reeling game fades slightly when the player is not actively catching a fish.  This makes it easier for them to abandon an attempt if the fish is not something they want by dodging the central icon.  It also highlights when they are succeeding in an attempt they actively want to pursue.
+- I changed the sparkle icon to be larger and the animation so that it grows to its full size faster, giving the player more surprise when it appears and allowing the player a larger space to interact with it.  
+
+The feedback from our playtests seems to indicate all these changes produced the effects I wanted.   
+
+### Interaction Loops - Mastered
 
 ## Noah Wong
 
