@@ -102,16 +102,21 @@ While I developed the core mechanics of the clock system and fishing system, Nic
     
 ## Hardik Sharma
 ### Main Role: Technical Art
-    Brief explanation of the role and the scope of work.
+I handled *FATHOM*'s environment visuals, custom 2D and 3D water shaders, and the in-engine 3D cutscene.
+- **[3D Cutscene & Hand-Modeled Assets](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files):** Modeled and animated custom 3D assets by hand in Blender to match *FATHOM*'s dark aesthetic, then imported them into Godot with custom materials for the in-engine cutscene.
+- **[3D Water Shader (Cutscene)](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files/shaders):** Wrote a custom 3D water shader in Godot to drive surface motion and lighting response in the cutscene, grounding the 3D assets in an ominous deep-water setting (aided by this [tutorial](https://youtu.be/XjCh2cN3Mfg)).
+- **[2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders):** Created custom 2D water shaders for the main gameplay area, adding dynamic surface motion while keeping the palette dark and readable behind fishing cues and UI.
+- **[Environment Art](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites):** Designed the main environment art to contrast a quiet retro fishing spot with an eerie eldritch tone, keeping foreground elements like the cast, sparkles, and UI clear.
 ### Sub-Role: Technical Producer
-    Brief explanation of the sub-role and the scope of work.
-### Contributions outside of roles.
-    Documentation for contributions to the project outside of the main and sub-roles.
-### Joint contributions.
-    What did you do that was genuinely developed in a group fashion.
+During the GDAC Fall 2026 Game Jam, I ran regular end-to-end playtests to ensure systems built in parallel—fishing, UI, inventory, and visuals—integrated cleanly. Catching broken transitions and edge cases early kept the prototype stable as features merged.
+### Contributions outside of roles
+- **[Fishing Minigame QTE (First Stage)](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn):** Implemented the initial fishing QTE, bridging the waiting phase and the reeling minigame with a timed reaction check to hook a catch (aided by this [tutorial](https://youtu.be/9V7BCPwcD3A)).
+### Joint contributions
+- **Fishing Loop Integration:** Coordinated the handoff between my opening casting QTE and the reeling minigame so the two-stage fishing loop functioned as one continuous sequence.
+- **Game Jam Prototype Assembly:** Collaborated across the team during the GDAC Fall 2026 Game Jam to align art, UI, and gameplay mechanics into a cohesive, playable build.
     
-### Claim 1 [Area] [Level]
-### Claim 2 [Area] [Level]
+### Claim 1 [Specialization - Technical Art] [Mastery]
+### Claim 2 [Engine Usage] [Mastery]
 
 ## Nicky Li
 ### Main Role: User Interface and Input
