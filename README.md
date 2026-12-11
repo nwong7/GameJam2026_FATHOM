@@ -229,22 +229,22 @@ During the GDAC Fall 2026 Game Jam, I ran regular end-to-end playtests to ensure
 ### Main Role: User Interface and Game Feel
 I focused on making the game's interface and presentation clearer, smoother, and more readable. Most of my work connects existing systems(the night timer, the fishing minigame, and the inventory and main HUD) to what the player sees on screen.
 
-#### [Analog Clock]
+#### [Analog Clock](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/scripts/analog_clock.gd)
 I added an analog clock to the night HUD, driven by the night system's time_changed signal. The hands glide to each new time instead of jumping, and the clock resets to 10PM at the start of every night rather than spinning backwards from 5AM. It's hidden whenever the inventory or detective window is open.
 
-#### [Moving Moon]
+#### [Moving Moon](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd)
 Orriginally the moon sits at the top of the screen without moving. I made the moon travel down the sky as the night passes. Rather than reacting to each 10min click, it reads a continuous time value from the night timer, so it moves smoothly every frame and pauses automatically when the game does. It resets to the top of the sky when a new night begins.
 
-#### [Help Popup]
+#### [Help Popup](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/menu_screens/scripts/help_pop_up.gd)
 I replaced the always visible controls text with a small "?" button that opens a popup listing the controls, which clears clutter from the main screen. I also stopped the rod from casting when the player clicks the popup. The rod checks whether the mouse is over any UI in a blocks_cast group, which can be reused for other windows.
 
-#### [Inventory Selection Highlight]
+#### [Inventory Selection Highlight](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/inventory/inventory.gd)
 I added a white outlined hightlight arounf the selected item in the inventory list, using the same border style as the other panels so it matches the rest of the UI. I also fixed the hover states so the default grey highlight no longer covers the outline.
 
 ### Sub-Role: Press Kit
 I put together the trailer for Fathom. My goal was to show the aspects of the game that made it stand out—a calm, familiar fishing game that slowly turns into something darker.
 
-#### [Trailer]
+#### [Trailer](https://drive.google.com/file/d/1dOgsx78SYf5cPeLNJbnNAZS8v6uEtS3T/view?usp=drive_link)
 I edited the trailer around three beats. It opens with Roy, the first character you meet, hinting at a danger. Then you see gameplay of the fishing mini-game, the mystery aspect, and the store. It then proposes a question for the audience, before leading into a jumpscare, which pays off the tension the trailer builds at the end. I used Premiere Pro for the trailer, got the footage myself, and found free audios on Freesound.
 
 ### Contributions outside of roles.
