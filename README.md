@@ -97,14 +97,8 @@ While I originally planned to do sound effects as my sub role, after playtesting
 ### Joint contributions.
 While I developed the core mechanics of the clock system and fishing system, Nicky made the UI of these systems look much smoother and helped blend them in to the game's style. Furthermore, the character sprite that I used for the tutorial character was handled by Noah.
     
-### Claim 1 [Engine Usage] [Mastered]
-### Claim 2 [Design Patterns] [Developed]
-### Claim 3 [Debugging and Testing] [Developed]
-### Claim 4 [Versioning and Team Development] [Developed]
-### Claim 5 [Game Systems] [Mastered]
-### Claim 6 [System Interrelations] [Mastered]
-### Claim 7 [Design Context] [Developed]
-### Claim 8 [Evaluation and Iteration] [Developed]
+### Claim 1 [Engine Usage] [Mastery]
+### Claim 2 [Area] [Level]
     
 ## Hardik Sharma
 ### Main Role: Technical Art
@@ -121,8 +115,8 @@ During the GDAC Fall 2026 Game Jam, I ran regular end-to-end playtests to ensure
 - **Fishing Loop Integration:** Coordinated the handoff between my opening casting QTE and the reeling minigame so the two-stage fishing loop functioned as one continuous sequence.
 - **Game Jam Prototype Assembly:** Collaborated across the team during the GDAC Fall 2026 Game Jam to align art, UI, and gameplay mechanics into a cohesive, playable build.
     
-### Claim 1 [Specialization - Technical Art] [Mastery]
-### Claim 2 [Engine Usage] [Mastery]
+### Claim 1 [Engine Usage] [Mastery]
+### Claim 2 [Interaction Design] [Mastery]
 
 ## Nicky Li
 ### Main Role: User Interface and Input
@@ -284,35 +278,6 @@ assessing your claim that has not already been linked above.
 
 ### Competency Claim: Debugging and Testing [Developed]
 
-**GitHub Username:** courageousstrawberry
-**Relevant Game System(s):** Fishing system
-
-#### Claim
-When the fishing system was first developed for the game jam, it had a few bugs. One of these bugs was that, once the fishing game triggered, the player would still be able to open their inventory or accidentally click on the screen and the reeling animation would play while the fishing minigame was still open. I cleaned up these bugs to make for cleaner gameplay.
-
-#### Technical Approach
-My goal was to fix all the fishing game bugs, to make the fishing state cleaner.
-You can see all the changes I made through [this commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb).
-
-First, I slightly restructured the fishing system by adding a state machine for the fishing mechanic in [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb#diff-8ad5e214dd1684102492a23430814168178d976ec6be654e4b0f568280665051) This manages three states:
-- IDLE    = free to cast / click sparkles / open inventory
-- QTE     = moving-bar timing minigame (includes the short result delay)
-- REELING = reeling minigame
-I chose to incorporate a state machine because I saw from [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs) that it would be a really clean way to handle state transitions.
-
-I then linked this up to [fish_main.gd](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb#diff-033da24ab7333e39adafbff8cd3d228dbe501f63e48a9d867fed867a3e89f0c2). I added a new function called [_on_fishing_state_changed()](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283) in main.gd to handle the state changes
-
-#### Development and Iteration
-When our game was played by a GDAC officer at the end of the game jam, they became confused because they were still able to cast even when they had a fishing minigame already running. Not only did this distract from the difficult fishing minigame, but it also confused the player. So, I made it the first priority to try and figure out a good way to fix this issue and I found out about state machines in Godot through the youtube video that I linked above. I incorporated the strategy used in the youtube video and applied it to our game so that the QTE and REELING games block the player from casting, opening inventory, and clicking any sparkles.
-
-#### Testing and Evaluation
-I tested my implementation by trying to perform various actions while I was playing a fishing minigame and made sure that I couldn't do any other actions, except for playing the minigame.
-
-### Your Contribution
-While I learned about the implementation of state machines from [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs), I implemented it all myself in to our game within the context of our fishing minigame. 
-
-You can see all the changes I added from [this commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb), which was also linked above.
-
 ### Competency Claim: Versioning and Team Development [Developed]
 
 ### Competency Claim: Game Systems [Mastered]
@@ -321,10 +286,51 @@ You can see all the changes I added from [this commit](https://github.com/nwong7
 
 ### Competency Claim: Design Context [Developed]
 
-### Competency Claim: Evaluation and Iteration [Developed]
-
 
 ## Hardik Sharma
+
+**GitHub Username:** HS-Notes  
+**Relevant Game System(s):** 3D Cutscene, 2D & 3D Water Shaders, Fishing Casting QTE, Environment Art & 2D Water Visual Hierarchy
+
+#### Claim - Engine Usage (Mastered)
+I am claiming mastery of Engine Usage for building across both Godot's 2D and 3D pipelines—integrating hand-modeled Blender assets and animations, writing custom 2D and 3D GDShaders, and implementing the initial fishing QTE scene.
+
+#### Technical Approach
+- **3D Cutscene & Import Pipeline:** Modeled and animated custom assets in Blender, imported them into Godot ([3d_cutscene_files](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files)), configured custom materials, and set up `AnimationPlayer` autoplay behavior while managing Godot's imported-scene settings so animation and material overrides persisted cleanly.
+- **Custom GDShaders (2D & 3D):** Built a custom 3D water shader ([3d_cutscene_files/shaders](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files/shaders)) for surface motion and lighting in the cutscene, and custom 2D water shaders ([shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders)) for the main gameplay scene.
+- **Fishing QTE Scene:** Constructed the first-stage casting QTE ([hardik_fishing.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn)) to detect timed player input and hand off state directly into the reeling minigame.
+
+#### Development and Iteration
+- Started the 3D water shader and casting QTE from base tutorials, then adapted their uniforms, lighting response, and scene structure to match *FATHOM*'s dark palette and game loop.
+- Debugged discrepancies between how the 2D water shader rendered in the Godot Camera Preview versus at runtime in the night scene, tuning shader uniforms so the surface stayed consistent in-game.
+- Resolved imported-scene warnings in the 3D cutscene so material edits and autoplay animation tracks saved properly without being overwritten on re-import.
+
+#### Testing and Evaluation
+Verified each system in-engine and during Game Jam end-to-end playtests to confirm the cutscene played reliably on load, shaders rendered consistently across scenes without obscuring UI, and the QTE transitioned cleanly into the reeling phase.
+
+#### Your Contribution
+- [3D Cutscene Assets](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files) – Hand-modeled and animated in Blender, then configured with custom materials and autoplay in Godot.
+- [3D Water Shader](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files/shaders) – Custom Godot 3D water shader adapted from this [tutorial](https://youtu.be/XjCh2cN3Mfg) for *FATHOM*'s dark cutscene lighting.
+- [2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders) – Custom 2D water shaders written for the main gameplay area.
+- [Fishing Casting QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn) – First-stage QTE adapted from this [tutorial](https://youtu.be/9V7BCPwcD3A) and integrated with the team's reeling minigame.
+
+#### Claim - Interaction Design (Developed)
+I am claiming Developed proficiency in Interaction Design for designing the opening fishing QTE interaction and shaping the main environment's visual hierarchy so gameplay cues and UI stay immediately readable against animated water.
+
+#### Technical Approach
+- **Timed Reaction Mechanic:** Designed the casting QTE ([hardik_fishing.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn)) to bridge the calm waiting phase and the high-tension reeling phase with a clear, responsive input window.
+- **Visual Clarity & Affordances:** Paired the environment art ([areas/sprites](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites)) and 2D water shaders ([shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders)) using controlled contrast and a dark palette so active foreground elements—the cast, sparkles, and UI overlays—stand out without breaking the eldritch tone.
+
+#### Development and Iteration
+- Iterated on the 2D water motion and color values so the surface felt eerie and alive without competing visually with fishing indicators or the night clock UI.
+- Refined the QTE handoff into the reeling minigame with teammates during Game Jam playtesting to eliminate jarring transitions and make the two-stage fishing loop feel cohesive.
+
+#### Testing and Evaluation
+Tested through repeated end-to-end playtests during the GDAC Fall 2026 Game Jam, checking that players could immediately read fishing cues against the water background and react consistently during the QTE before entering the reeling phase.
+
+#### Your Contribution
+- [Fishing Casting QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn) – Implemented the opening QTE mechanic (aided by this [tutorial](https://youtu.be/9V7BCPwcD3A)) and integrated its handoff into the reeling loop.
+- [Environment Art](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites) & [2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders) – Created the main scene visuals and tuned shader contrast for foreground readability.
 
 ## Nicky Li
 
