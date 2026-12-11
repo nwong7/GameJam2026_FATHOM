@@ -4,7 +4,7 @@
 # Project Resources
 Itch.io Page Link   
 Trailer Link   
-Press Kit Link   
+[Press Kit Link](https://github.com/nwong7/GameJam2026_FATHOM/tree/e1a6bf17ffc48e54f3a7b7e17ff69351603fac9d/PressKit)   
 
 # Gameplay Explanation
 
