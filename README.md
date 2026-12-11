@@ -485,6 +485,42 @@ All the work I linked above was done by me and I utilized the youtube videos alr
 
 ### Competency Claim: System Interrelations [Mastered]
 
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Fishing system, night system, tutorial system and their integration with main.gd, the vendor system, the ending system, and the dialogue system.
+
+#### Claim
+I'm claiming mastery in System Interrelations. I debugged and built the fishing system, built the night system from scratch, and developed the tutorial system. I connected all three to the main game loop and worked through the dependencies and consequences of each connection.
+
+#### Technical Approach
+- Fishing system: wanted an interactive minigame
+    - See all relevant scripts in [this folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling)
+    - [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/fishing_manager.gd) owns the fishing states. It communicates with the rest of the game through [_on_fishing_state_changed() in main.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283). Because of this, the minigame doesn't need to know how the world, the player, or the clock behave. Main reacts to its state changes.
+    - The main design consequence was difficulty. Fishing is the core loop, so its challenge affects how much the player earns, how much time they spend, and how they feel about the time crunch from the night system.
+- Night system: created a clock system that ends
+    - See all relevant scripts in the [night folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night)
+    - When the clock runs out, the game pauses and hands the player to the vendor system. This means the night timer controls how long the fishing loop runs, and it also controls when the economy and vendor phase start.
+    - Difficulty scales as nights progress, so the night count determines the fishing difficulty.
+    - The final night is linked to the bad ending. I developed [_trigger_ending()](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L267), which connects the endings to main. The night progression helps decide the narrative outcome.
+    - Developed the bad ending and insane ending in the original version of our game, which was then transferred over to this version, you can find that work [here](https://github.com/nwong7/GameJam2026_FATHOM/commit/c2db5494f011a75ba382848cf74f325f8947c558)
+ - Tutorial system: walk the player step by step through core game mechanics
+    - The tutorial walks the player through the core mechanics step by step. Its manager is [tutorial_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/tutorial/tutorial_manager.gd), and it connects to main at [line 122](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L122).
+    - The tutorial had to take control of systems that normally run on their own. I removed random spawning and added functions that spawn fish and evidence on demand. That way the player sees each mechanic in a controlled order.
+
+#### Development and Iteration
+Fishing: I moved the jam-version fishing to a state machine, after watching [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs). This gave a clean, predictable transition between the main game and the minigame. Only one system is active at a time, so the two don't interfere with each other.
+
+Night: I tried several clock designs. I chose an analog clock with a fade-in screen because it creates time pressure and also gives a natural point to hand off to the vendor system at the end of each night.
+
+Tutorial: The jam version had no tutorial. Playtesters kept struggling with the controls, so I added one. The goal was to improve the player's experience of every other system.
+
+#### Testing and Evaluation
+The night, tutorial, and fishing systems are well integrated into the final game. I learned a lot about how changing one system affects the others. Examples are how night length and difficulty affect fishing, how the clock triggers the vendor and ending systems, and how the tutorial needs control over spawning.
+
+With more time I would expand the fishing system. My idea is 3 or 4 different fishing minigames, with two random ones spawning each time a fish is caught. This would only start after night 4. By then players would know the core mechanics, and the variety would break up the core loop. This would change difficulty pacing, the tutorial (which would need to introduce the new minigames), and the time pressure of the night clock.
+
+#### Your Contribution
+All the work I linked above was done by me and I utilized the youtube videos already mentioned as help for the fishing game and the state machines. Nicky helped with the UI of the night system and Noah made the original dialogue system and sprites that I incorporated into the tutorial system.
+
 ### Competency Claim: Design Context [Developed]
 
 
