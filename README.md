@@ -124,6 +124,7 @@ The feedback from our playtests seems to indicate all these changes produced the
 ### Competency Claim: Engine Usage [Mastered]
 
 **GitHub Username:** courageousstrawberry
+
 **Relevant Game System(s):** Night and clock system, fishing minigames
 
 #### Claim
@@ -144,10 +145,11 @@ of your explanation. Use links to specific lines of code,
 functions, scenes, and resources where appropriate.
 
 #### Development and Iteration
+The first thing that I developed for this project was one of the minigames in Godot. I began without having any idea of how to implement a fishing game similar to Stardew's. So, I actually found this [tutorial](https://youtu.be/eHBPw8Z3l0w?si=j2Q9zJmQkdEPqOLV) and followed it step by step to get an idea of how all the nodes work together. 
 
-Describe the evolution of your work over the course of the
-project. The final implementation is only part of what we are
-interested in here. How did you arrive at it?
+As I became more familiar with using Godot through the exercises and some experimentation that I did on my own, I moved on to implement a more challenging night system. While I was mostly dealing with nodes for the fishing system, the night system posed a different challenge of synching it up with the rest of the game in a way that made it purposeful. This involved a lot of signaling between my night system scripts and main. Furthermore, at first, the night system was just a digital clock at the top of the screen. However, that made it not as relevant to the game and it was not clear when one night ended and a new night began. So I brainstormed ways to make the night system more of a core system in the game and I decided to include a ColorRect. This ColorRect is usually invisible during the duration of the game, but it does fade to black once the night ends and then displays the number of the new night before fading out again. Despite being a simple choice, it made a big difference in the gameplay because the player now registers each night as starting over in a new night. One last challenge of the night system was synching it up to the fishing game. If the clock reaches 5am and the player is still fishing, the night system will actually wait for the player to finish fishing before transitioning to a new night. Furthermore, when the ColorRect fades in and out, the players actions completely freeze, so the player cant cast or open the inventory while the new night count is being displayed. The night system is really where I was able to use my knowledge of Godot to independently make something new that adds to our game. You can see all of the changes that I made to create the night system [here](https://github.com/nwong7/GameJam2026_FATHOM/commit/c58448cff0ecc392888b43382eefeee1469b4a4b) and [here](https://github.com/nwong7/GameJam2026_FATHOM/compare/main...d8f79ec42d961d761529f7dc209314badd1e8592).
+
+Lastly, the tutorial system was simpler because I learned so much from working on the fishing and night system. I got the idea to add a simple walkthrough tutorial because we had our game play tested during the GDAC Prototype and Playtesting night. A lot of time, we had to explain the controls of our game and a lot of play testers wished there were a simple tutorial that they could follow. So, Noah made an animated sprite character and I added this character into Godot to use them as a character that helps explain the core game mechanics to the player. I utilized dialogue boxes and signaling so that the tutorial pauses between player actions.
 
 Some things worth discussing:
 
