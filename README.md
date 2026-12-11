@@ -738,6 +738,121 @@ Tested through repeated end-to-end playtests during the GDAC Fall 2026 Game Jam,
 - [Environment Art](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites) & [2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders) – Created the main scene visuals and tuned shader contrast for foreground readability.
 
 ## Nicky Li
+## Competency Claim: Engine Usage [Mastery]
+
+**GitHub Username:** nickyli2028
+**Relevant Game System(s):** Night HUD (analogue clock, moon), help popup, inventory UI
+
+### Claim
+
+I am claiming Engine Usage because I built several UI and presentation features directly in Godot, using control nodes, custom _draw(), tweens, StyleBox theme overrides, node groups, signals, and exported variables.
+
+### Technical Approach
+
+- **Analogue clock** (https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/scripts/analog_clock.gd) A custom control that draws a pixel-art clock face and hands in code. grid_size, pixel_scale and sweep_time are @export variables so the look can be tuned in the inspector. The hands move with tween_method, and queue_redraw() repaints the clock as it changes.
+- **Moon** (https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd) The moon's Y position is interpolated between two exported values using the night's progress, so it travels down the sky over the course of the night.
+- **Help popup** (https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/menu_screens/scripts/help_pop_up.gd) A "?" button and panel built in code, replacing the always visible controls text.
+- **Inventory highlight** (https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/inventory/inventory.gd) I overrode the ItemList styles selected, selected_focus, hovered_selected and hovered_selected_focus with a copy of the existing panel's StyleBox, so the selected item has the same bordered look as the other boxes.
+
+### Development and Iteration
+
+- The first moon version tweened to each new time on every 10-minute tick, which looked stepped. I changed it to read a continuous time value from the night timer every frame, which is smooth and pause-safe. I kept the clock on the tweened version.
+- The inventory highlight started as a flat white box, then changed to reuse the panel style so it matched the other boxes. It then needed all four selected-state styles, because the default grey hover colour covered the outline.
+
+### Testing and Evaluation
+
+I checked the moon by seeing how it moved at each 10min interval and what happened when transitioning to a new night. I tested the inventory by selecting and hovering over items
+
+### Your Contribution
+
+- [Analogue clock](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/scripts/analog_clock.gd), [moon](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd), [help popup](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/menu_screens/scripts/help_pop_up.gd), [inventory highlight](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/inventory/inventory.gd).
+- The night timer and its signals were built by Eleni, and the inventory was built by Josh. I built the visual layer on top of them.
+- Had claude check my code for the analog clock
+
+---
+
+## Competency Claim: System Interrelations [Mastery]
+
+**GitHub Username:** nickyli2028
+**Relevant Game System(s):** Night system, fishing/rod input, inventory, detective window, help popup
+
+### Claim
+
+Each feature I added depends on a system I didn't write, so I had to work out how they affect each other and what happens when one interrupts another.
+
+### Technical Approach
+
+- **Night timer → moon:** I added get_smooth_minutes() to [NightManager](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/scripts/night_manager.gd), which combines minutes_passed with how far the tick Timer has progressed. Because it reads Timer.time_left, it freezes whenever the game pauses the timer, with no extra pause logic. It returns the final value once the night is over and snaps back to zero when a new night starts.
+- **Help popup → rod:** Clicking "?" originally also casts the rod, since the rod polls Input and never sees whether the UI consumed the click. I added _mouse_over_blocker() to [rod.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/player/rod/rod.gd), which uses gui_get_hovered_control() and walks up the parents looking for a blocks_cast group. Any future window can join the group to block casting.
+- **HUD and screens:** In [main.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd) _process, the clock, analogue clock and help button hide whenever inventory.visible or detective_window.visible is true. I polled visible instead of hooking the open and close functions because the screens close with a drop-out animation, so this stays correct however they are opened or closed.
+
+### Development and Iteration
+
+The HUD hiding initially didn't hide the analogue clock, because AnalogClock was a separate node from the Clock node I was hiding. Moving it under Clock fixed it.
+
+### Testing and Evaluation
+
+clicking "?" doesn't cast, opening the inventory mid-night hides the clock and shows it again afterwards, seeing if pausing freezes the moon.
+
+### Your Contribution
+
+- [NightManager](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/scripts/night_manager.gd) [rod.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/player/rod/rod.gd) [main.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd)
+- Noah also modified `rod.gd` for enemy hover detection, so my change there is limited to _mouse_over_blocker() and the extra cast condition.
+
+---
+
+## Competency Claim: Debugging and Testing [Mastery]
+
+**GitHub Username:** nickyli2028
+**Relevant Game System(s):** Clock, moon, inventory UI, reeling minigame
+
+### Claim
+
+I debugged problems that were hard to see, where the code looked correct but the scene or setup was wrong.
+
+### Technical Approach
+
+- **Clock didn't tick:** The overlay still had the old lambda connected to time_changed, so my handler never ran, and its @onready path pointed to a node that didn't exist, so analog_clock was null. I moved the signal connection into the clock script so the overlay no longer needs a cross-scene node path.
+- **Code in the wrong script:** I hit "Identifier not declared" errors because functions were pasted into the wrong file (_set_display() calls in main.gd, get_smooth_minutes() in night_overlay.gd). The file and line number in the error showed which script owned the problem.
+- **Inventory hover:** The grey hover box covered the selected outline because ItemList has separate styles for each selected/hovered/focused combination. I overrode all four.
+- **Reeling bar bounce:** The bar didn't bounce because its collision shape was a small square in the middle of the bar and there was no physics floor beneath it. I added a StaticBody2D floor and offset it to account for the smaller collider.
+
+### Testing and Evaluation
+
+I used the Debug → Visible Collision Shapes function and the errors tab.
+
+---
+
+## Competency Claim: Design Context [Mastery]
+
+**GitHub Username:** [nickyli2028]
+**Relevant Game System(s):** Trailer, press kit
+
+### Claim
+
+I am claiming Design Context because I made Fathom’s trailer, and the trailer's structure was a deliberate decision about how to present a horror game that looks like a cozy fishing game. I chose which parts of the game to show, in what order, and how to build tension so the viewer experiences the same shift the player does.
+
+### Technical Approach
+
+**The problem:** Fathom’s main appeal is the contrast between a calm, familiar fishing loop and an escalating sense of dread. A trailer that only showed fishing would look like a relaxing game, and one that was all horror would give away the surprise and lose the contrast.
+
+**The structure:** I built the trailer in three beats:
+
+1. **Eerie calm.** Opens with Roy hinting at a danger
+2. **Descent into madness.** It builds through the sanity meter, eerie audio to show the player's grip on reality slipping as the nights go on.
+3. **Jumpscare.** It ends on a jumpscare that pays off the tension and shows that the game is more than a relaxing fishing sim.
+
+**Why this approach:** the ending on a jumpscare gives the trailer a memorable final beat, and showing the descent in order mirrors the game's own night-by-night progression.
+
+**How it fits the rest of the project:** The trailer shows systems built by the rest of the team, including the fishing minigames, the night system, the sanity/mood mechanics, so I had to understand how those parts work and which ones best communicate the game.
+
+### Development and Iteration
+
+- originally was just showing gameplay, then I decided for a more cinematic approach
+
+### Your Contribution
+
+- [Trailer](https://drive.google.com/file/d/1dOgsx78SYf5cPeLNJbnNAZS8v6uEtS3T/view?usp=drive_link)
 
 # External Assets Used
 ### Fonts
