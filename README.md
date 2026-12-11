@@ -238,8 +238,20 @@ During the GDAC Fall 2026 Game Jam, I ran regular end-to-end playtests to ensure
 ### Claim 2 [Interaction Design] [Mastery]
 
 ## Nicky Li
-### Main Role: User Interface and Input
-    Brief explanation of the role and the scope of work.
+### Main Role: User Interface and Game Feel
+I focused on making the game's interface and presentation clearer, smoother, and more readable. Most of my work connects existing systems(the night timer, the fishing minigame, and the inventory and main HUD) to what the player sees on screen.
+
+#### [Analog Clock]
+I added an analog clock to the night HUD, driven by the night system's time_changed signal. The hands glide to each new time instead of jumping, and the clock resets to 10PM at the start of every night rather than spinning backwards from 5AM. It's hidden whenever the inventory or detective window is open.
+
+#### [Moving Moon]
+Orriginally the moon sits at the top of the screen without moving. I made the moon travel down the sky as the night passes. Rather than reacting to each 10min click, it reads a continuous time value from the night timer, so it moves smoothly every frame and pauses automatically when the game does. It resets to the top of the sky when a new night begins.
+
+#### [Help Popup]
+I replaced the always visible controls text with a small "?" button that opens a popup listing the controls, which clears clutter from the main screen. I also stopped the rod from casting when the player clicks the popup. The rod checks whether the mouse is over any UI in a blocks_cast group, which can be reused for other windows.
+
+#### [Inventory Selection Highlight]
+I added a white outlined hightlight arounf the selected item in the inventory list, using the same border style as the other panels so it matches the rest of the UI. I also fixed the hover states so the default grey highlight no longer covers the outline.
 ### Sub-Role: Press Kit
     Brief explanation of the sub-role and the scope of work.
 ### Contributions outside of roles.
