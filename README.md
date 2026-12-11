@@ -266,23 +266,114 @@ Armed with these insights, I made several tweaks to polish the fishing process.
 The feedback from our playtest seems to indicate all these changes produced the effects I wanted.    
 Our fishing felt engaging, a little on the difficult side, but ultimately rewarding. 
 
-
 ## Noah Wong
+**GitHub Username:** nwong7
+**Relevant Game System(s):** Enemy encounter system, fishing and reeling minigame, player input, night progression, audio, visual effects, and sanity-related mechanics.
 ### Claim 1 [System Interrelations] [Mastery]
-A major part of my work involved understanding how independently developed systems interacted with one another. The enemy encounter system needed to communicate with the fishing minigame, player input, game progression, audio, visual effects, and sanity-related mechanics.
+#### Claim
+I am claiming mastery in System Interrelations because a major part of my work involved understanding how independently developed systems interacted with one another. The enemy encounter system needed to communicate with the fishing minigame, player input, game progression, audio, visual effects, and sanity-related mechanics.
 Rather than treating the enemy as an isolated feature, I designed its behavior around the existing gameplay architecture. For example, the [enemy QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) reuses the moving-bar minigame but has its own success and failure signals. The [EnemyDirector](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy/enemy_director.gd) coordinates encounter progression, while the [rod's](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/player/rod/rod.gd) input detection prevents conflicting interactions between fishing and enemy clicks
 This required considering not only how each individual feature should function, but also how it should behave when another system interrupts it. Encounter cancellation, cleanup, and ending-state handling were particularly interesting and important aspects of making these interactions reliable.
 
+#### Technical Approach:
+- **Fishing Minigame Integration**: Extended the existing moving-bar minigame with a separate enemy QTE pathway. This allowed the enemy system to reuse established gameplay functionality without interfering with normal fishing.
+- **Enemy Encounter Management**: Developed the EnemyDirector to coordinate enemy spawning, encounter progression, QTE outcomes, and cleanup.
+- **Player Input**: Modified fishing rod's interaction logic to detect when the cursor was hovering over an enemy, preventing the normal casting action from activating during an enemy interaction.
+- **Game-State Integration**: Connected the enemy system to the broader game flow so that encounters could be stopped when the game transitioned into an ending state.
+
+#### Development and Iteration
+One of the more interesting challenges was making the enemy encounter system coexist with the fishing mechanics without requiring an entirely separate gameplay mode. I wanted the player to recognize the existing reeling interaction while having to apply it in a completely different context.
+
+This required separating the enemy QTE from the normal fishing QTE while still reusing the same moving-bar functionality. I also had to account for situations where one system could interrupt another, such as an encounter ending while an enemy was active or the player attempting to cast while interacting with an enemy.
+
+I developed these features on a separate Git branch and integrated them into the latest version of the team's project. This required being mindful of existing changes to the fishing, Shop, and puzzle systems so that my additions would not overwrite other team members' work.
+
+#### Testing and Evaluation
+During integration, I paid particular attention to edge cases involving interactions between systems. These included whether an enemy could interrupt normal fishing, whether a failed encounter would properly resolve, whether active encounters would stop when the game ended, and whether normal fishing could resume afterward.
+
+I also considered how the enemy QTE should handle both success and failure independently of the normal fishing sequence. These considerations helped me to better understand the value of managing system states, signals, and cleanup when multiple gameplay systems operate within the same scene.
+
+#### Your Contribution
+The enemy encounter implementation and its associated integration work were completed by me. The most relevant implementation files include:
+* [EnemyDirector](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy/enemy_director.gd) — Coordinates enemy encounters and their progression.
+* [Enemy QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/GameJam2026_FATHOM/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) — Extends the existing reeling minigame with enemy-specific behavior.
+* [Fishing Rod Interaction](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/player/rod/rod.gd) — Handles cursor detection and prevents conflicting fishing interactions.
+
+
 ### Claim 2 [Evaluation and Iteration] [Mastery]
-I approached the enemy system as an extension of the game's core gameplay loop rather than an entirely separate mode. After sending the game out to friends and playtester, collecting feedback on how the minigames played, and creating elements that would provide interesting additions to the already established game, I created a plan with concept art stages and did research to find references for how other horror games explored these same ideas. The vast majority of these assets can be found in this separate [Google Drive folder](https://drive.google.com/drive/folders/1nRLHyjLx-MYC3NxazAI4mZGXZYa5i1eN?usp=sharing).The intention was to create a moment where the player recognizes a familiar mechanic but must apply it under unfamiliar circumstances. 
-The enemy QTE accomplishes this by repurposing the reeling interaction for a different kind of threat. The hope was to create a new form of pressure that presents the player with urgent gameplay decisions that require them to assess their sanity levels, their confidence with the fishing minigame systems, and their limited resources like Remaining Casts and Remaining Time in the Night before choosing their approach. Similarly, the rapid-casting warning was a direct response to my observations to playtesters who were quickly trying to explore different endings. This warning also responds to repeated player behavior through changes to the environment's presentation. 
-Throughout integration, I paid particular attention to edge cases: whether an enemy could interrupt normal fishing, whether a failed encounter would properly resolve, whether active encounters would stop when the game ended, and whether normal fishing could resume afterward. All of the endeavors required an iterative process that required I get feedback about the current state of the game, develop a clear vision for a game addition that complements the existing systems, communicate my work/progress with other affected members of the team, place these features into branches to be integrated into the main game, and repeat with more playtesting and feedback.
+#### Claim
+I am claiming mastery in Evaluation and Iteration because I consistently approached development as a process of observing how players interacted with the game, identifying opportunities for improvement, developing potential solutions, and integrating those solutions into the existing project.
+I approached the enemy system as an extension of the game's core gameplay loop rather than an entirely separate mode. After sharing the game with friends and playtesters, collecting feedback on the minigames, and exploring possible additions to the established gameplay, I developed ideas through research, concept art, and experimentation. The majority of these supporting assets and design explorations can be found in this separate [Google Drive folder](https://drive.google.com/drive/folders/1nRLHyjLx-MYC3NxazAI4mZGXZYa5i1eN?usp=sharing).
+The intention was to create a moment where the player recognizes a familiar mechanic but must apply it under unfamiliar circumstances. 
+
+#### Technical Approach
+- **Enemy Encounter Design**: Developed the enemy QTE by repurposing the existing reeling interaction for a different kind of threat. This introduced a new form of pressure without requiring the player to learn an entirely new minigame.
+- **Player Decision-Making**: Intended the encounters to present urgent gameplay decisions that required players to consider their sanity levels, confidence with the fishing minigame, and limited resources such as remaining casts and time in the night.
+- **Rapid-Casting Warning**:  Added a system that monitors repeated player casting and triggers a flashing background warning. This was directly informed by observing playtesters who repeatedly cast while attempting to explore different endings.
+- **Visual and Audio Feedback**:Incorporated warning backgrounds, distorted audio, and encounter presentation effects to communicate changes in the game's state and reinforce the atmosphere surrounding enemy encounters.
+
+#### Development and Iteration
+The enemy QTE was designed to introduce a new form of pressure by repurposing the reeling interaction for a different kind of threat. The hope was to encourage players to assess their sanity, familiarity with the fishing mechanics, and remaining resources before choosing how to respond.
+
+Similarly, the rapid-casting warning came from observing how playtesters interacted with the game. Rather than treating repeated casting as an isolated input issue, I used it as an opportunity to make the environment respond to the player's behavior.
+
+I also explored several visual and behavioral directions for the enemy before settling on the implementation used in the final project. This involved researching how other horror games presented threats, developing concept art, and considering how the enemy could fit into the existing gameplay without disrupting the core fishing loop.
+
+Throughout development, I communicated my progress with affected members of the team, separated my work into Git branches for integration, and adjusted my implementation to accommodate the evolving state of the project.
+
+#### Testing and Evaluation
+My evaluation process involved observing the current state of the game, gathering feedback from playtesters, and identifying specific areas where new mechanics or refinements could improve the experience.
+
+The rapid-casting warning was one direct example of translating an observed player behavior into a gameplay feature. The enemy system was another, as I wanted to introduce a new challenge that built upon the mechanics players had already learned rather than asking them to abandon the established fishing loop.
+
+During implementation, I also evaluated technical edge cases involving interrupted encounters, QTE outcomes, player input, and ending transitions. This helped ensure that the new mechanics were designed with the broader project in mind.
+
+#### Your Contribution
+I independently developed the enemy encounter system, enemy QTE extension, rapid-casting warning, and associated integration work. I also created and explored supporting concept art and design materials.
+
+Supporting documentation and artifacts include:
+* [Enemy Concept Art and Development Materials](https://drive.google.com/drive/folders/1nRLHyjLx-MYC3NxazAI4mZGXZYa5i1eN?usp=sharing) - Visual explorations and supporting design work.
+* [Enemy Encounter Implementation](https://github.com/nwong7/GameJam2026_FATHOM/tree/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy) - Enemy scripts, scenes, and supporting assets.
+* [Enemy QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/GameJam2026_FATHOM/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) - Implementation of the enemy-specific reeling interaction.
+* [Rapid-Casting Warning](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/areas/main.gd) - Rapid-casting detection and warning presentation.
 
 ### Claim 3 [Design Context] [Mastery]
-My initial design goals were influenced by experiences with games that create memorable threats through enemy behavior and player uncertainty. When the project was first hitting its stride in October 2026, I did extensive research into horror games that explored eldritch and lovecraftian themes. Games such as Bloodborne, with its unique Insight system, and Slay the Princess, with its narrative approach to balancing horrific scenarios with overarching mystery, helped shape my approach to the flavor of experience we would be providing within our project. Meanwhile, the gameplay elements were majorly inspired by my experiences in Alien: Isolation, with its intelligent Xenomorph, and Destiny 2, with its layered raid encounters, helped shape my interest in challenges that reward player awareness and understanding of game systems.
-For FATHOM, I wanted to explore how a familiar fishing-simulator presentation could be used to create an unexpected horror experience. Fishing is normally a relatively calm activity built around patience and anticipation. However, in a manner similar to popular games including Dredge, introducing an enemy into that environment creates an opportunity to turn those same expectations against the player. 
-I wanted encounters to feel like disruptions of the player's established routine rather than ordinary combat encounters. Reusing the fishing QTE for enemy interactions was one way to achieve this: the player is given something familiar, but the context and consequences are altered to provide an escalation to the gameplay.
+#### Claim
+I am claiming mastery in Design Context because I researched and drew inspiration from a variety of games and design approaches when developing FATHOM. I wanted to understand how existing games created memorable horror experiences, communicated threats, and balanced unfamiliar challenges with established gameplay systems.
+
+When the project was first hitting its stride in October 2026, I conducted extensive research into horror games that explored eldritch and Lovecraftian themes. Games such as Bloodborne, with its unique Insight system, and Slay the Princess, with its narrative approach to balancing horrific scenarios with overarching mystery, helped shape my approach to the atmosphere and flavor of the experience we wanted to provide.
+
+Meanwhile, the gameplay elements were primarily inspired by my experiences with Alien: Isolation, with its intelligent Xenomorph, and Destiny 2, with its layered raid encounters. These games helped shape my interest in challenges that reward player awareness and understanding of game systems.
+
+#### Technical Approach
+- **Horror and Atmosphere**: Researched games that use uncertainty, psychological tension, and eldritch themes to create memorable experiences. I wanted to incorporate these ideas into FATHOM without losing the recognizable presentation of a fishing simulator.
+- **Enemy Behavior**: Drew inspiration from Alien: Isolation and its approach to enemy behavior, particularly the idea of a threat that makes the player reconsider their normal actions and surroundings.
+- **Gameplay Complexity**: Looked at games such as Destiny 2 for examples of encounters that reward players for understanding mechanics, managing resources, and responding to changing situations.
+- **Familiar Mechanics in Unfamiliar Contexts**: Used the existing fishing QTE as the foundation for enemy interactions, allowing the player to encounter a familiar mechanic with different consequences.
+
+#### Development and Iteration
+For FATHOM, I wanted to explore how a familiar fishing-simulator presentation could be used to create an unexpected horror experience. Fishing is normally a relatively calm activity built around patience and anticipation. However, in a manner similar to Dredge, introducing an enemy into that environment creates an opportunity to turn those same expectations against the player.
+
+I wanted encounters to feel like disruptions of the player's established routine rather than ordinary combat encounters. Reusing the fishing QTE for enemy interactions was one way to achieve this: the player is given something familiar, but the context and consequences are altered to provide an escalation in gameplay.
+
+These ideas also influenced my approach to the visual and audio presentation of the enemy. I explored different concepts and supporting assets to determine how the creature could feel distinct from the ordinary fishing environment while still fitting within the project's existing visual identity.
+
+#### Testing and Evaluation
+When evaluating the design, I considered whether the enemy encounters felt like a natural extension of FATHOM's existing mechanics rather than a disconnected gameplay feature.
+
+I also considered how the game's atmosphere and presentation could establish tension without making its core interactions unnecessarily confusing. Reusing the reeling minigame was one way to maintain familiarity while changing the stakes of the interaction.
+
 Ultimately, my goal was to contribute a system that makes the player question the safety of an activity they had previously learned to trust.
+
+#### Your Contribution
+The research, design direction, and implementation decisions surrounding my enemy encounter work were developed by me. My research drew upon the various games and design approaches. [Here](https://docs.google.com/document/d/1CZwhxAY_EiM5pDgVku8OeVcDQNE06hpDDzFj9myC_9E/edit?usp=drive_link) is the documentation. Games I drew inspiration from included:
+* Bloodborne - Its Insight system and use of eldritch themes
+* Slay the Princess - Its approach to narrative uncertainty and interleaved horror scenarios
+* Alien: Isolation - Its enemy behavior and use of player uncertainty
+* Destiny 2 - Its layered encounters and emphasis on understanding gameplay mechanics
+* Dredge - Its combination of recognizable fishing-simulator mechanics and unsettling horror atmosphere
+This research helped inform the design direction for the enemy encounter system and its integration into *FATHOM*.
+
 ## Lucas Gobaco
 
 ## Eleni Chatzigeorgiou
