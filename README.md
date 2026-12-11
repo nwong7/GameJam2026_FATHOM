@@ -58,9 +58,8 @@ Instead, I modified my most fleshed out puzzle into a fuller story, weaving in h
     What did you do that was genuinely developed in a group fashion.
     
 ### Claim 1 [Area] [Level]
-    See the template below.
 ### Claim 2 [Area] [Level]
-    See the template below.
+    See below
 
 ## Noah Wong
 ### Main Role: AI and Behavior Design
@@ -73,9 +72,7 @@ Instead, I modified my most fleshed out puzzle into a fuller story, weaving in h
     What did you do that was genuinely developed in a group fashion.
     
 ### Claim 1 [Area] [Level]
-    See the template below.
 ### Claim 2 [Area] [Level]
-    See the template below.
     
 ## Lucas Gobaco
 ### Main Role: Vendor System Game Logic
@@ -88,25 +85,20 @@ Instead, I modified my most fleshed out puzzle into a fuller story, weaving in h
     What did you do that was genuinely developed in a group fashion.
     
 ### Claim 1 [Area] [Level]
-    See the template below.
 ### Claim 2 [Area] [Level]
-    See the template below.
 
 ## Eleni Chatzigeorgiou
 ### Main Role: Fishing System and Night System Game Logic
 During the game jam, when we started making this game, I tackle mostly the fishing mechanic and modeled it after Stardew's fishing game. We combined the Stardew fishing mechanic with another fishing mini-game to make the fishing more challenging, especially since fishing was the main focus of our game. I crafted the main night system logic and it was inspired by both [*Stardew Valley*](https://store.steampowered.com/app/413150/Stardew_Valley/) and [*Five Nights at Freddy's (FNAF)*](https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/). I loved Stardew's day system where the player can wander freely during the day and they automatically pass out (if they haven't already gone to sleep) once the clock reaches 2am. Furthermore, any time the user is fishing or has any UI open, the clock also pauses. On the other hand, FNAF's mechanic of nights, is much more ominous because the player loses more control over the night time and the time keeps ticking no matter what the player is doing. To combine these two feelings, I incorporated a clock that runs from 10pm to 5am. At first, I tested out how the game feels if the clock does pause when the player is fishing. However, this made the game feel too slow and wasn't as fitting to the horror-side of our game. This is where I added in more of a FNAF implementation where the clock never stops ticking. At the end of the night, the player is also presented with a black screen that says "Night Two", so that it is obvious that the previous night ended.
 
 ### Sub-Role: Tutorial and Onboarding
-    Brief explanation of the sub-role and the scope of work.
-### Contributions outside of roles.
-    Documentation for contributions to the project outside of the main and sub-roles.
+While I originally planned to do sound effects as my sub role, after playtesting, it was clear that having a tutorial was higher priority for our game. So, I took up on this role and investigated how to make an effective tutorial. Our game includes many mechanics that work together, which is why it can be difficult for the player to know how to use each mechanic. So the goal of the tutorial for our game is to make each mechanic seem less overwhelming for the player and to quickly give the player a run-down of how the game works.
+
 ### Joint contributions.
-    What did you do that was genuinely developed in a group fashion.
+While I developed the core mechanics of the clock system and fishing system, Nicky made the UI of these systems look much smoother and helped blend them in to the game's style. Furthermore, the character sprite that I used for the tutorial character was handled by Noah.
     
-### Claim 1 [Area] [Level]
-    See the template below.
+### Claim 1 [Engine Usage] [Mastery]
 ### Claim 2 [Area] [Level]
-    See the template below.
     
 ## Hardik Sharma
 ### Main Role: Technical Art
@@ -119,9 +111,7 @@ During the game jam, when we started making this game, I tackle mostly the fishi
     What did you do that was genuinely developed in a group fashion.
     
 ### Claim 1 [Area] [Level]
-    See the template below.
 ### Claim 2 [Area] [Level]
-    See the template below.
 
 ## Nicky Li
 ### Main Role: User Interface and Input
@@ -134,9 +124,7 @@ During the game jam, when we started making this game, I tackle mostly the fishi
     What did you do that was genuinely developed in a group fashion.
     
 ### Claim 1 [Area] [Level]
-    See the template below.
 ### Claim 2 [Area] [Level]
-    See the template below.
 
 # Competency Claims
 
