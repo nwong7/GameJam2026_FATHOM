@@ -124,19 +124,19 @@ Our fishing felt engaging, a little on the difficult side, but ultimately reward
 ### Main Role: AI and Behavior Design
 It was my job to focus on implementing the enemy encounter system, while focusing on creating an unexpected and high-stakes experience that challenges the player in ways that are distinct from yet reminiscent to the normal fishing loop. My goal was to create enemy encounters that feel like natural but unsettling extensions of the game's recognizable fishing mechanics. These challenges would gradually pop up as the player progressed through the newly built night system, so this manifested in ways similar to horror games that use a similar structure like [*Five Nights at Freddy's*](https://store.steampowered.com/app/319510/?snr=1_5_9__205) and [*Until Dawn*](https://store.steampowered.com/app/2172010/?snr=1_5_9__205). Five Nights at Freddy's provided a reference for how a horror game using a Night based system would progressively increase the challenge posed by the enemies as the player continues through the game. Until Dawn gave an example of how a horror game can use the same Quick Time Event gameplay mechanics in low-stakes and high-stakes contexts so the player can naturally engage witht he challenge presented without experiencing a conflict or divergence from the established gameplay flow. I created all of the enemy animations trying to use a distinct rotoscoped like style inspired by [*FAITH*](https://store.steampowered.com/app/1179080/?snr=1_5_9__205) that would appear uncanny when seen in-game but would still match the established visual style. This was accomplished by expanding off the existing systems to introduce surprise moments of tension that provide opportunities for balancing gameplay choices with skill expression.
 
-#### [Water Enemy Encounter System] (https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
+#### [Water Enemy Encounter System](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
 Designed and implemented the enemy encounter system, inclulding the [EnemyDirector](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy/enemy_director.gd), enemy behavior, spawning, and encounter management. The system coordinates when enemies appear, how they interact with the player, and how encounters resolve. I also implemented encounter cleanup and cancellation to prevent enemies from interfering with later game states.
 
-#### [Enemy Behavior and QTE Integration] (https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
+#### [Enemy Behavior and QTE Integration](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
 Created the enemy's interaction and behavior logic, integrating a dedicated enemy QTE into the existing reeling minigame. Rather than introducing an entirely separate gameplay interface that players would need to learn on the fly, this approach reuses an established mechanic in an unfamiliar context. Players must react to the threat while retaining the familiar interaction patterns of fishing.
 
-#### [Jumpscare and Encounter Presentation] (https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
+#### [Jumpscare and Encounter Presentation](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
 Implemented the jumpscare overlay and supporting visual and audio effects to give failed encounters a more immediate consequence. The encounter system coordinates these effects with enemy behavior and the game's existing sanity-related mechanics.
 
-#### [Rapid-Casting Warning] (https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/areas/main.gd)
+#### [Rapid-Casting Warning](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/areas/main.gd)
 Added a rapid-casting detection system that monitors repeated player input and triggers a flashing background warning. This gives the game another way to respond to player behavior and reinforces the sense that the environment is actively reacting to player's actions. This required observations of playtester behavior, the creation of new warning assets, and integration into existing gameplay systems. The code can be seen on lines 33, 46-47, and 239-257.
 
-#### [Fishing Rod Interaction] (https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/player/rod/rod.gd)
+#### [Fishing Rod Interaction](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/player/rod/rod.gd)
 Modified the rod's interaction logic to detect when the cursor is hovering over an enemy, preventing the normal fishing cast from activating when the player is attempting to interact with a threat. The code can be seen from line 30.
 
 ### Sub-Role: Music Design
@@ -148,7 +148,7 @@ My longer-term goal for the music direction was to explore dyanmic sound design 
 #### Fishing Minigame QTE Integration 
 Contributed to the integration of the intial casting QTE and the reeling minigame, helping establish the transition between the two stages of the fishing loop. This provided the foundation for later extending the existing QTE framework to accomodate enemy encounters.
 
-#### [Enemy QTE Extension] (https://github.com/nwong7/GameJam2026_FATHOM/blob/main/GameJam2026_FATHOM/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) 
+#### [Enemy QTE Extension](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/GameJam2026_FATHOM/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) 
 Extended the existing moving-bar minigame with a separate enemy QTE pathway. This allowed enemy encounters to reuse familiar gameplay infrastructure while maintaining their own success, failure, and cancellation behavior.
 
 #### [Sprite Overhaul](https://drive.google.com/drive/folders/1nRLHyjLx-MYC3NxazAI4mZGXZYa5i1eN?usp=sharing)
