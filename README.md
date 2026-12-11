@@ -6,7 +6,7 @@ Our plan was to polish the existing fishing system, add detective fill-in-the-bl
 
 # Project Resources
 [Itch.io Page Link](https://aceofblades101.itch.io/fathom)   
-Trailer Link   
+[Trailer Link](https://drive.google.com/file/d/1dOgsx78SYf5cPeLNJbnNAZS8v6uEtS3T/view?usp=drive_link)   
 [Press Kit Link](https://github.com/nwong7/GameJam2026_FATHOM/tree/e1a6bf17ffc48e54f3a7b7e17ff69351603fac9d/PressKit)   
 
 # Gameplay Explanation
