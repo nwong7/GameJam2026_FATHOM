@@ -10,6 +10,20 @@ Our plan was to polish the existing fishing system, add detective fill-in-the-bl
 [Press Kit Link](https://github.com/nwong7/GameJam2026_FATHOM/tree/e1a6bf17ffc48e54f3a7b7e17ff69351603fac9d/PressKit)   
 
 # Gameplay Explanation
+(The tutorial in the beginning should provide a full enough explanation to get started.)   
+Periodically, tiny sparkles will appear in the water below you.  Clicking on one will start a quick time event with a sliding bar.  Clicking while the sliding bar is in the green region will let you move on to reeling in your catch.  This is quite similar to the system in Stardew Valley.  You click to boost the small bar in the middle.  You want to keep the item icon within this bar until the green progress meter fills up completely.   
+
+The items you've caught can be viewed in your inventory by pressing E.  Right clicking an item will eat that item (if it is edible), which will restore some of your mood.  Double clicking an item will equip it at bait, which will help you catch certain fish based on the flavor tags your bait has.   
+
+Certain sparkles will be red.  This is evidence, and catching it gives you Clue to progress through the story, but also fills your mood bar.  You can see the evidence you've caught in the detective window by pressing R.  Clicking each evidence icon will show a description of that piece and will give you clues you can use to fill in the puzzle.   
+   
+At the end of each night, you will be greeted with a shop menu where you can sell items in your inventory for coins, and spend those coins on upgrades.   
+   
+Starting at Night 2, enemy monsters will spawn.  Clicking on them will start a quick time event just like with standard fishing.  Failing this event or leaving them along for too long will cause a jumpscare and drain your mood.   
+   
+We've left in two debugging features so you can see the later half of the game faster.  You can press 'N' to automatically skip to the next night instead of waiting.  You can also press 'M' to gain the next piece of evidence.  Pressing it 4 times will get you all the pieces and you can then solve the puzzle.   
+   
+There are three endings you can reach.  One triggers after 6 days, the second when you reach 100 on the mood bar, and the third when you fully solve the detective puzzle.  The third ending is the best, but the first has a very cool 3D cutscene that you might want to check out.   
 
 # Team Member Contributions
 ## Josh Tompkins-Nutt
