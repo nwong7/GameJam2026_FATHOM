@@ -134,7 +134,7 @@ root_node = NodePath("../../..")
 libraries/ = SubResource("AnimationLibrary_eygh0")
 autoplay = &"Cutscene"
 
-[node name="Benjh" parent="SubViewportContainer/SubViewport" unique_id=1016620020 instance=ExtResource("3_p8ynp")]
+[node name="Benjh" parent="SubViewportContainer/SubViewport/SceneAnim" unique_id=1016620020 instance=ExtResource("3_p8ynp")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.21073806, -0.1622262, -0.056312084)
 
 [node name="Light" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1903836455]

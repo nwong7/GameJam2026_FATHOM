@@ -1,71 +1,583 @@
 # Game Summary
-*FATHOM* is a dark narrative fishing and detective game about a disillusioned police investigator whose last case drags them into the depths of delusion, betrayal and eldritch horror.  
+*FATHOM* is a dark narrative fishing and detective game about a disillusioned police investigator whose last case drags them into the depths of delusion, betrayal and eldritch horror.    
+This project began as a simple prototype for the GDAC Fall 2026 Game Jam.  Our ideal was to combined the normally cozy mechanics of a retro fishing sim with a darker, eerie setting.   
+We like what we came up with so much, we decided iterate on it for this class project.   
+Our plan was to polish the existing fishing system, add detective fill-in-the-blank puzzles and a shop with upgrades to provide some longer term goals for the player.  
 
 # Project Resources
-Itch.io Page Link   
-Trailer Link   
+[Itch.io Page Link](https://aceofblades101.itch.io/fathom)   
+[Trailer Link](https://drive.google.com/file/d/1dOgsx78SYf5cPeLNJbnNAZS8v6uEtS3T/view?usp=drive_link)   
 [Press Kit Link](https://github.com/nwong7/GameJam2026_FATHOM/tree/e1a6bf17ffc48e54f3a7b7e17ff69351603fac9d/PressKit)   
 
 # Gameplay Explanation
 
-# Main Roles
-- Procedural Content Generation [Josh Tompkins-Nutt]
-- AI and Behavior Design [Noah Wong]
-- Vendor System Game Logic [Lucas Gobaco]
-- Night System Game Logic [Eleni Chatzigeorgiou]
-- Technical Art [Hardik Sharma]
-- User Interface and Input [Nicky Li]
-
-## Procedural Content Generation [Josh Tompkins-Nutt]
-
-## AI and Behavior Design [Noah Wong]
-
-## Vendor System Game Logic [Lucas Gobaco]
-
-## Night System Game Logic [Eleni Chatzigeorgiou]
-
-## Technical Art [Hardik Sharma]
-
-## User Interface and Input [Nicky Li]
-
-# Sub-Roles
-- Narrative Design [Josh Tompkins-Nutt]
-- Music Design [Noah Wong]
-- Gameplay Testing [Lucas Gobaco]
-- Audio and Sound Effects [Eleni Chatzigeorgiou]
-- Technical Producer [Hardik Sharma]
-- Press Kit [Nicky Li]
-
-## Narrative Design [Josh Tompkins-Nutt]
-
-## Music Design [Noah Wong]
-
-## Gameplay Testing [Lucas Gobaco]
-
-## Audio and Sound Effects [Eleni Chatzigeorgiou]
-
-## Technical Producer [Hardik Sharma]
-
-## Press Kit [Nicky Li]
-
-
-# Competency Claims
-- Josh Tompkins-Nutt
-- Noah Wong
-- Lucas Gobaco
-- Eleni Chatzigeorgiou
-- Hardik Sharma
-- Nicky Li
-
+# Team Member Contributions
 ## Josh Tompkins-Nutt
+### Main Role: Detective Puzzle System
+Since I crafted the inventory system for our Game Jam version of *FATHOM*, I chose to tackle something related but more complex for this project. The Detective Puzzle System is heavily inspired by the core mechanic of [*The Case of the Golden Idol*](https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/). The player is given cryptic sentences about the central mystery. Several key words are missing, usually the name of who has done the most important actions and the title of the location where these things happened.  As the player catches Evidence in the core fishing gameplay, buttons will appear in the detective window. Clicking these buttons will pull up more details about the piece of Evidence, and will provide Clue Tiles.  The player can then drag-and-drop these Clue Tiles to complete the Detective Puzzle and solve the next step of the case.    
+   
+#### [The Detective Window](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/detective_window.gd) 
+The Detective Puzzle System is accessed through The Detective Window.  It is divided into three sections.  The top-left space holds the incomplete sentences the player needs to fill in. The top-right space is called the Corkboard, and it holds the Evidence buttons, arranged sporadically across it like a red-string conspiracy board. The space along the bottom is a grid holding the Clue Tiles the player will collect. There is also a separate pop-up panel that will display when an evidence button is clicked. In the upper left corner, there is a convenient cancel button leading back to the main game screen and a button to switch to the inventory screen.    
+   
+#### The Resources
+I began by making two Godot resources: one to represent [Clues](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue.gd) and the other to represent [Evidence](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence.gd).
+Clues have a single word and a ClueType that states what kind of word they represent (either a Name, an Action or a Basic word).   
+Each Evidence has a name, description, icon, background and array of Clues that it will give the player when it is interacted with.   
+Both of these resources were also given a global file I called their 'databases'.  The [Clue Database](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue_database.gd) has two global variables related to the Clue Tile dragging logic and a global function to assign a unique color to each Clue type.
+The [EvidenceDatabase](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence_database.gd) stores specific Evidence objects in an array.  These will be duplicated and placed into buttons that were added to the Corkboard.   
+
+#### [Evidence Buttons](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/evidence/evidence_btn.gd)
+Whenever a piece of Evidence was caught during the fishing segment, an Evidence button will be placed on the Corkboard section of the Detective Window. I wanted these buttons to be scattered evenly along the Corkboard area.  I originally tried to do this using random coordinates, but it ended up being easier to use invisible Control Nodes I called Pins. When an Evidence Button is added, the first available Pin is deleted and the button is placed at the position that Pin had.  The buttons also react to hovering and pressing with audio effects and a change in visuals.  
+
+#### [Description Panel](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L38)
+When a Evidence Button is pressed, an additional panel is displayed with the information associated with that button's Evidence resource. It shows that Evidence's name, description and unique background image.  Important words in the description are highlighted in a different color. When the button is pressed, the Clues associated with this evidence are added to the bottom grid as Clue Tiles. There is a cancel button in the upper right corner of this panel so it can be closed.   
+
+#### [Clue Tiles](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/tile.gd)
+Each Clue Tile can be dragged out of the grid onto another part of the Detective Window.  It will follow the player's mouse as long as the left mouse button is held down. If the Clue Tile is dropped while hovering over a Clue Slot in the incomplete message, it will then check if that Clue Slot is empty and if it has the same Clue type as the Tile. If the type is a match and the Clue Slot is free, the Clue Tile will be placed there. If the Clue Tile is dropped onto anything else, it will return to the end of the Tile grid.   
+
+#### [Clue Slots](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/clue_slot.gd)
+The Clue Slots are placed uniquely within each incomplete message.  If the player's mouse hovers over then, that specific Slot will be saved in the globe ClueDatabase. If the player hovers off a Slot, the entry in the ClueDatabase will be restored to null   
+
+#### [Puzzle](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/puzzles/puzzle.gd)
+Since the Corkboard and broken message will change depending on how many Clues and Evidence items are needed for a puzzle, those two aspects are grouped together in a separate scene. To easily create additional puzzles, any of the other puzzle scene can be duplicated and then the placement of their Pins and Clue Slots can be modified. More of both these can be added or the existing ones can be removed, as long as they are kept under their respective parent nodes.  
+
+#### Expansion
+Originally, I had envisioned a set of 6 puzzles that would all build in length and complexity. All we had time to implement in the end was a single puzzle, but I still began the process of supporting multiple. I created [right](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L83) and [left](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L87) arrow buttons to swap which puzzle was displayed on the window.  These arrows will [automatically hide](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L123) if there is not a next or previous puzzle to swap to. When the current puzzle was solved, [the next would unlock](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L64).  When the final puzzle was complete, [the best ending would be triggered](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L62) from the main scene.   
+
+### Sub-Role: Narrative Design
+Most of *FATHOM's* story did not make it into the final game.   
+
+I began by writing a [detailed backstory](https://docs.google.com/document/d/1zOA_Ju_UvB_IyPi1vOelraIs94Ext83p0l15O0Il1BI/edit?tab=t.hueibgrb08eq) for the player character, setting up the mystery the player would be uncovering. I planned several twists and turns to keep things suspenseful but not overly confusing.      
+
+I also wrote up specific [character profiles](https://docs.google.com/document/d/1zOA_Ju_UvB_IyPi1vOelraIs94Ext83p0l15O0Il1BI/edit?tab=t.z2uqq3l7big) for the main NPCs the player would interact with. The plan was for each of these to serve a mechanical purpose as a vendor or shop of sorts. They would also have branching dialog tree that would react to what the player had bought and sold.   
+
+I had also planned for many more puzzles to fully explore the narrative I had composed. I began developing a [flowchart](https://docs.google.com/document/d/1zOA_Ju_UvB_IyPi1vOelraIs94Ext83p0l15O0Il1BI/edit?tab=t.a5vknvetdhll) to track the clues and evidence collected at each stage. I had even planned for some clues from very early puzzles to be used again towards the end, so everything felt like it had a sort of full circle closure. In the end though, this all had to be abandoned half-way through development as we quickly ran low on time and motivation.   
+
+Instead, I modified my most fleshed out puzzle into a fuller story, weaving in hints at the larger tale I had originally hoped for. Though it wasn't as grand as I had envisioned, we were still able to keep the core vibe and major themes of the story, which I am quite proud of.   
+
+### Contributions outside of roles.
+I also sourced and integrated all of the audio effects for this project.   
+I polished the inventory and detective window ui, adding smooth transitions and clickable buttons on the main game screen so they could be easily accessed.   
+I also added most of the signals connecting all the various scenes to one another so they would trigger at the proper times.   
+I created the logo scene and intro scene you first see when launching the game.   
+
+### Joint contributions.
+I made some changes to the ui of both the casting and reeling minigames, but the code that runs them was written by Hardik and Eleni respectively.   
+
+### Competency Claims
+#### Claim 1 - Code Standards and Review - Developed
+#### Claim 2 - Versioning and Team Development - Developed
+#### Claim 3 - Evaluation and Iteration - Mastered
+#### Claim 4 - Design Context - Mastered
+
 
 ## Noah Wong
+### Main Role: AI and Behavior Design
+It was my job to focus on implementing the enemy encounter system, while focusing on creating an unexpected and high-stakes experience that challenges the player in ways that are distinct from yet reminiscent to the normal fishing loop. My goal was to create enemy encounters that feel like natural but unsettling extensions of the game's recognizable fishing mechanics. These challenges would gradually pop up as the player progressed through the newly built night system, so this manifested in ways similar to horror games that use a similar structure like [*Five Nights at Freddy's*](https://store.steampowered.com/app/319510/?snr=1_5_9__205) and [*Until Dawn*](https://store.steampowered.com/app/2172010/?snr=1_5_9__205). Five Nights at Freddy's provided a reference for how a horror game using a Night based system would progressively increase the challenge posed by the enemies as the player continues through the game. Until Dawn gave an example of how a horror game can use the same Quick Time Event gameplay mechanics in low-stakes and high-stakes contexts so the player can naturally engage witht he challenge presented without experiencing a conflict or divergence from the established gameplay flow. I created all of the enemy animations trying to use a distinct rotoscoped like style inspired by [*FAITH*](https://store.steampowered.com/app/1179080/?snr=1_5_9__205) that would appear uncanny when seen in-game but would still match the established visual style. This was accomplished by expanding off the existing systems to introduce surprise moments of tension that provide opportunities for balancing gameplay choices with skill expression.
 
+#### [Water Enemy Encounter System](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
+Designed and implemented the enemy encounter system, inclulding the [EnemyDirector](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy/enemy_director.gd), enemy behavior, spawning, and encounter management. The system coordinates when enemies appear, how they interact with the player, and how encounters resolve. I also implemented encounter cleanup and cancellation to prevent enemies from interfering with later game states.
+
+#### [Enemy Behavior and QTE Integration](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
+Created the enemy's interaction and behavior logic, integrating a dedicated enemy QTE into the existing reeling minigame. Rather than introducing an entirely separate gameplay interface that players would need to learn on the fly, this approach reuses an established mechanic in an unfamiliar context. Players must react to the threat while retaining the familiar interaction patterns of fishing.
+
+#### [Jumpscare and Encounter Presentation](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/GameJam2026_FATHOM/Fathom_Game/enemy)
+Implemented the jumpscare overlay and supporting visual and audio effects to give failed encounters a more immediate consequence. The encounter system coordinates these effects with enemy behavior and the game's existing sanity-related mechanics.
+
+#### [Rapid-Casting Warning](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/areas/main.gd)
+Added a rapid-casting detection system that monitors repeated player input and triggers a flashing background warning. This gives the game another way to respond to player behavior and reinforces the sense that the environment is actively reacting to player's actions. This required observations of playtester behavior, the creation of new warning assets, and integration into existing gameplay systems. The code can be seen on lines 33, 46-47, and 239-257.
+
+#### [Fishing Rod Interaction](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/player/rod/rod.gd)
+Modified the rod's interaction logic to detect when the cursor is hovering over an enemy, preventing the normal fishing cast from activating when the player is attempting to interact with a threat. The code can be seen from line 30.
+
+### Sub-Role: Music Design
+My initial contribution to the project included creating variations of an original musical track for the 48-hour prototype. These variations were intended to support different points in the game such as the fishing gameplay, game-over sequence, and enemy attack sequences. While the new track I created for enemy sequences was not included in the final version of the game, the other two track variations for general gameplay and the game-over sequence are still present. 
+
+My longer-term goal for the music direction was to explore dyanmic sound design that responded to changes in gameplay state. However, adjusting the custom tracks for swelling and layering based on gameplay states grew outside of the scope of the project, so I pivoted to playing sound effects present throughout the game in a distorted manner in order to signal that enemy encounters were about to begin (see [Sound effect Code](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy/enemy_director.gd) from lines 42-54). The hope was to tie this system in with the existing sanity/madness meter we had; however, the actual execution resulted in sound queues that informed the player that a sanity-related sequence was about to start.
+
+### Contributions outside of roles.
+#### Fishing Minigame QTE Integration 
+Contributed to the integration of the intial casting QTE and the reeling minigame, helping establish the transition between the two stages of the fishing loop. This provided the foundation for later extending the existing QTE framework to accomodate enemy encounters.
+
+#### [Enemy QTE Extension](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/GameJam2026_FATHOM/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) 
+Extended the existing moving-bar minigame with a separate enemy QTE pathway. This allowed enemy encounters to reuse familiar gameplay infrastructure while maintaining their own success, failure, and cancellation behavior.
+
+#### [Sprite Overhaul](https://drive.google.com/drive/folders/1nRLHyjLx-MYC3NxazAI4mZGXZYa5i1eN?usp=sharing)
+Created new sprites for the player, the boat, the NPC's as specified by Josh's narrative documentation, the store vendor animation, and all of the enemy sprite animations. These slotted into multiple different aspects of the final game, and had to use a consistent art style that still met the needs of the gameplay systems they were being integrated into.
+
+#### [Playtest Feedback Survey](https://drive.google.com/file/d/1_tOepnR89UGNEFgIRMDfwyCJO2MXZ-sr/view?usp=sharing)
+Wrote and dispersed the feedback survey used for the GDAC 2026 playtesting night. This survey was created with the express focus of figuring out what specific aspects of the game needed refining before the final ECS 179 'Gameplay Programming' Game Festival. The feedback collected helped us to nail down the specific parts of the game that needed attention including the tutorial system, the fishing minigame difficulty, and menu navigation.  
+
+### Joint contributions.
+#### Narrative Asset Integration
+Regularly used and updated a Narrative Elements document with Josh where we discussed the plans for the game's story and clearly communicated the details needed for how these elements would appear in game. The details of NPC character portraits, the vendor screen, and the intended tone were all placed on a document that was shared and regularly checked by the team.
+
+#### Fishing and Enemy System Integration
+Coordinated the enemy encounter system with the existing fishing mechanics, ensuring that enemy interactions could temporarily take priority without permanently disrupting normal fishing behavior.
+
+#### Game-State Integration
+Connected enemy encounter behavior to the broader game flow, including night progression and ending transitions. This helped ensure that encounters would stop appropriately when the game moved into a different state.
+
+#### Collaborative Development:
+Connected enemy encounter behavior to the broader game flow, including night progression and ending transitions. This helped ensure that encounters would stop appropriately when the game moved into a different state. Worked within the team's existing Godot project structure to integrate new scripts, scenes, assets, and gameplay logic without overwriting unrelated contributions. Particular care was taken to preserve the latest Shop, puzzle, and fishing changes while integrating the enemy system.
+
+
+### Claim 1 [System Interrelations] [Mastery]
+### Claim 2 [Evaluation and Iteration] [Mastery]
+### Claim 3 [Design Context] [Mastery]
+    
+## Lucas Gobaco
+### Main Role: Vendor System Game Logic
+    Brief explanation of the role and the scope of work.
+### Sub-Role: Gameplay Testing
+    Brief explanation of the sub-role and the scope of work.
+### Contributions outside of roles.
+    Documentation for contributions to the project outside of the main and sub-roles.
+### Joint contributions.
+    What did you do that was genuinely developed in a group fashion.
+    
+### Claim 1 [Area] [Level]
+### Claim 2 [Area] [Level]
+
+## Eleni Chatzigeorgiou
+### Main Role: Fishing System and Night System Game Logic
+During the game jam, when we started making this game, I tackle mostly the fishing mechanic and modeled it after Stardew's fishing game. We combined the Stardew fishing mechanic with another fishing mini-game to make the fishing more challenging, especially since fishing was the main focus of our game. I crafted the main night system logic and it was inspired by both [*Stardew Valley*](https://store.steampowered.com/app/413150/Stardew_Valley/) and [*Five Nights at Freddy's (FNAF)*](https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/). I was also inspired by [PUMKIN PANIC](https://store.steampowered.com/app/3177920/PUMPKIN_PANIC/) because it takes a similar spin on a horror and cozy farming game. I loved Stardew's day system where the player can wander freely during the day and they automatically pass out (if they haven't already gone to sleep) once the clock reaches 2am. Furthermore, any time the user is fishing or has any UI open, the clock also pauses. On the other hand, FNAF's mechanic of nights, is much more ominous because the player loses more control over the night time and the time keeps ticking no matter what the player is doing. To combine these two feelings, I incorporated a clock that runs from 10pm to 5am. At first, I tested out how the game feels if the clock does pause when the player is fishing. However, this made the game feel too slow and wasn't as fitting to the horror-side of our game. This is where I added in more of a FNAF implementation where the clock never stops ticking. At the end of the night, the player is also presented with a black screen that says "Night Two", so that it is obvious that the previous night ended.
+
+### Sub-Role: Tutorial and Onboarding
+While I originally planned to do sound effects as my sub role, after playtesting, it was clear that having a tutorial was higher priority for our game. So, I took up on this role and investigated how to make an effective tutorial. Our game includes many mechanics that work together, which is why it can be difficult for the player to know how to use each mechanic. So the goal of the tutorial for our game is to make each mechanic seem less overwhelming for the player and to quickly give the player a run-down of how the game works.
+
+### Joint contributions.
+While I developed the core mechanics of the clock system and fishing system, Nicky made the UI of these systems look much smoother and helped blend them in to the game's style. Furthermore, the character sprite that I used for the tutorial character was handled by Noah.
+    
+### Claim 1 [Engine Usage] [Mastered]
+### Claim 2 [Design Patterns] [Developed]
+### Claim 3 [Debugging and Testing] [Developed]
+### Claim 4 [Versioning and Team Development] [Developed]
+### Claim 5 [Game Systems] [Mastered]
+### Claim 6 [System Interrelations] [Mastered]
+### Claim 7 [Design Context] [Developed]
+### Claim 8 [Evaluation and Iteration] [Developed]
+    
+## Hardik Sharma
+### Main Role: Technical Art
+I handled *FATHOM*'s environment visuals, custom 2D and 3D water shaders, and the in-engine 3D cutscene.
+- **[3D Cutscene & Hand-Modeled Assets](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files):** Modeled and animated custom 3D assets by hand in Blender to match *FATHOM*'s dark aesthetic, then imported them into Godot with custom materials for the in-engine cutscene.
+- **[3D Water Shader (Cutscene)](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files/shaders):** Wrote a custom 3D water shader in Godot to drive surface motion and lighting response in the cutscene, grounding the 3D assets in an ominous deep-water setting (aided by this [tutorial](https://youtu.be/XjCh2cN3Mfg)).
+- **[2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders):** Created custom 2D water shaders for the main gameplay area, adding dynamic surface motion while keeping the palette dark and readable behind fishing cues and UI.
+- **[Environment Art](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites):** Designed the main environment art to contrast a quiet retro fishing spot with an eerie eldritch tone, keeping foreground elements like the cast, sparkles, and UI clear.
+### Sub-Role: Technical Producer
+During the GDAC Fall 2026 Game Jam, I ran regular end-to-end playtests to ensure systems built in parallel—fishing, UI, inventory, and visuals—integrated cleanly. Catching broken transitions and edge cases early kept the prototype stable as features merged.
+### Contributions outside of roles
+- **[Fishing Minigame QTE (First Stage)](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn):** Implemented the initial fishing QTE, bridging the waiting phase and the reeling minigame with a timed reaction check to hook a catch (aided by this [tutorial](https://youtu.be/9V7BCPwcD3A)).
+### Joint contributions
+- **Fishing Loop Integration:** Coordinated the handoff between my opening casting QTE and the reeling minigame so the two-stage fishing loop functioned as one continuous sequence.
+- **Game Jam Prototype Assembly:** Collaborated across the team during the GDAC Fall 2026 Game Jam to align art, UI, and gameplay mechanics into a cohesive, playable build.
+    
+### Claim 1 [Engine Usage] [Mastery]
+### Claim 2 [Interaction Design] [Mastery]
+
+## Nicky Li
+### Main Role: User Interface and Game Feel
+I focused on making the game's interface and presentation clearer, smoother, and more readable. Most of my work connects existing systems(the night timer, the fishing minigame, and the inventory and main HUD) to what the player sees on screen.
+
+#### [Analog Clock](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/scripts/analog_clock.gd)
+I added an analog clock to the night HUD, driven by the night system's time_changed signal. The hands glide to each new time instead of jumping, and the clock resets to 10PM at the start of every night rather than spinning backwards from 5AM. It's hidden whenever the inventory or detective window is open.
+
+#### [Moving Moon](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd)
+Orriginally the moon sits at the top of the screen without moving. I made the moon travel down the sky as the night passes. Rather than reacting to each 10min click, it reads a continuous time value from the night timer, so it moves smoothly every frame and pauses automatically when the game does. It resets to the top of the sky when a new night begins.
+
+#### [Help Popup](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/menu_screens/scripts/help_pop_up.gd)
+I replaced the always visible controls text with a small "?" button that opens a popup listing the controls, which clears clutter from the main screen. I also stopped the rod from casting when the player clicks the popup. The rod checks whether the mouse is over any UI in a blocks_cast group, which can be reused for other windows.
+
+#### [Inventory Selection Highlight](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/inventory/inventory.gd)
+I added a white outlined hightlight arounf the selected item in the inventory list, using the same border style as the other panels so it matches the rest of the UI. I also fixed the hover states so the default grey highlight no longer covers the outline.
+
+#### [Reel Bar Bounce](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/inside_bar.gd)
+I worked on how the bar moves. When it falls to the bottom of the track it bounces instead of coming to a dead stop. I exposed the bounciness as an exported value so it can be tuned in the inspector without touching code. Getting this to work meant checking how the bar interacts with the rest of the minigame, inclusing its colossion chape, the floor it lands on, and damping, so the bounce is visible but the bar remains controllable.
+
+### Sub-Role: Press Kit
+I put together the trailer for Fathom. My goal was to show the aspects of the game that made it stand out—a calm, familiar fishing game that slowly turns into something darker.
+
+#### [Trailer](https://drive.google.com/file/d/1dOgsx78SYf5cPeLNJbnNAZS8v6uEtS3T/view?usp=drive_link)
+I edited the trailer around three beats. It opens with Roy, the first character you meet, hinting at a danger. Then you see gameplay of the fishing mini-game, the mystery aspect, and the store. It then proposes a question for the audience, before leading into a jumpscare, which pays off the tension the trailer builds at the end. I used Premiere Pro for the trailer, got the footage myself, and found free audios on Freesound.
+
+### Contributions outside of roles.
+
+### Joint contributions.
+Eleni built the core night and clock logic, and I built the visual layer on top of it, so the system looks consistent with the rest of the game's style. The inventory and detective window were mostly developed by Josh, whose UI work I built on when adding the highlight and the HUD hiding.
+    
+### Claim 1 [System Interrelations] [Mastery]
+### Claim 2 [Debugging and Testing] [Mastery]
+### Claim 2 [Versioning and Team Development] [Mastery]
+### Claim 2 [Design Context] [Mastery]
+
+# Competency Claims
+## Josh Tompkins-Nutt
+
+**GitHub Username:** Life-Trekker
+**Relevant Game System(s):** Detective System, Inventory System, Fishing Minigames, Main Game Screen UI, Secondary Menu UI
+
+#### Code Standards and Review - Developed
+Before the final submission, I reviewed all my code and reorganized it to better fit the standard GDScript Style Guide.   
+Instead of following it one to one, I made a few subtle changes to better suit my own needs.  
+Since a lot of my scripts had several tiny functions with only a few lines, I added only one line to separate functions instead of two.  This made scrolling through my code a lot more efficient.  
+I [clearly noted](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/areas/main.gd#L145) which commented out sections could be uncommented to allow for quick debugging cheats.  
+I also used doc comments (with two hashtags) [in front of vital functions](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/items/resources/item.gd#L48) and variables to summarize their purpose.  This helped to differentiate these summaries from the standard comments since doc comments are in a slightly brighter shade.   
+While these stylistic changes were small, I feel they still made a significant impact in my code's readability.  This was especially useful when working with a medium sized development team who all had different coding experience and styles.   
+
+#### Versioning and Team Development - Developed
+While our GitHub repo didn't end up as clean as I would have liked, all the complications actually taught me a lot about version control.   
+When my code wasn't pushing from my local machine to the repo, I ended up doing a force push to fix it.
+I didn't really understand what the difference between that and a standard push was, but after looking through the commits, I realized I had made a pretty big mistake.   
+Later, while trying to hastily merge a new feature into main, I accidentally [committed the wrong changes](https://github.com/nwong7/GameJam2026_FATHOM/pull/7).  I selected only the incoming additions, instead of keeping both.   [Undoing](https://github.com/nwong7/GameJam2026_FATHOM/pull/8) that pull request, then [redoing](https://github.com/nwong7/GameJam2026_FATHOM/pull/10) it in a very short time frame was stressful, but it did reinforce the importance of reading change carefully and taught me saving subbranches for different versions of a small feature can be quite handy.   
+Towards the very end of the project, I had another Git hiccup with [another pull request](https://github.com/nwong7/GameJam2026_FATHOM/pull/21).  Thanks to some rather careless folder renaming, I had to handle the request through my terminal instead of the web.  Though the interface was newer to me, it was an interesting exercise to step outside my comfort zone, and it taught me some new, very useful commands like `diff` and `status`.   
+I've always found Github to be a pretty slippery fish to catch, but this project helped me get a much better wrangle on it.  
+
+#### Evaluation and Iteration - Mastered
+During the last GDAC meeting of the quarter, we got the chance to playtest our game with a larger audience.  
+Noah created a handy [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfYbdfGYgdONPkQ0FkasJUX5fdt4NMj-bgFuU7-M-SmD6b3cQ/viewform) for our testers to give their thoughts.   
+After I looked it over, the biggest gripe players had with our game was the vagueness of the tutorial and the secondary ui screens.    
+Eleni decided to handle revamping the tutorial, and meanwhile I redid the ui.   
+   
+The biggest complaint was how difficult they were to access.  Previously, the only way to bring them up was to press the E and R keys.  
+Since this was a bit clunky for new players to remember on top over everything else, I chose to make clickable buttons that would be easy to select right from the main game screen.   
+The issue I ran into with that was the fact that the hud was already quite cluttered, especially along the top of the screen where placing these buttons would be the most intuitive.   
+The first solution I can up was for the buttons to slide in from beyond the bounds of the screen once the player's mouse was near that edge.   
+   
+I showed it to some other friends for more feedback, and while that change certainly helped with the decluttering, it also made it challenging to remember the buttons were there at all.   
+Since this was aimed to help brand new players specifically, I decided I needed an option that could keep the buttons visible at all times, but so they would take up less focus until they were needed.   
+The final idea I stuck with was buttons which remained partially transparent unless they were actively being hovered over.   
+This allow the buttons to still be present, but not overwhelming.  I used this similar style on most of the other ui options to keep things subtler and consistent.   
+It was a simple change to implement, but it ended up refining the look of the game a lot.  The faded elements helped establish a clearer visual hierarchy, make important features more accessible and gave *FATHOM's* interface a more distinct identity.   
+
+#### Design Context - Mastered
+In an effort to improve our core gameplay, I researched the history of fishing mechanics in games.  I consulted many online sources, but I found [A Tier-List of Fishing Mini-games](https://www.youtube.com/watch?v=P6HFKYrqjWs&t=1476s), [Why the Hell are There So Many Fishing Minigames?](https://www.youtube.com/watch?v=xoL5hSt9IyQ) and [Taxonomy of Fishing Mini-games](https://www.gamedeveloper.com/game-platforms/taxonomy-of-fishing-mini-games) to be the most informative.  I also did some more hands-on research with Hardik, when we played the first 3 hours of [Dredge](https://store.steampowered.com/app/1562430/DREDGE/), an indie fishing sim with a similarly creepy and eldritch vibe to what FATHOM was going for.    
+   
+From this research, I came up with several core principles I wanted to follow for our project's own fishing mechanics.   
+The two main points were:   
+- The player should always have an indication of what they are actively catching, and the opportunity to exit out/purposely fail of a catching attempt.
+- The minigames involved in fishing should guide the player through a quick, three stage emotional journey.  Waiting for a chance to cast should feel relaxing, giving way to surprise when the opportunity comes, and then excitement when they have to overcome a bit of a struggle to secure their catch.
+   
+Armed with these insights, I made several tweaks to polish the fishing process.
+- The icon that moves randomly in the reeling game changes to match the fish being caught, allowing the player quick assess what they are catching and if they truly want it.
+- The [moving bar](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/minigames/reeling/scripts/fish_main.gd#L41) in the reeling game fades slightly when the player is not actively catching a fish.  This makes it easier for them to abandon an attempt if the fish is not something they want by dodging the central icon.  It also highlights when they are succeeding in an attempt they actively want to pursue.
+- I changed the sparkle icon to be larger and the animation so that it grows to its full size faster, giving the player more surprise when it appears and allowing the player a larger space to interact with it.  
+
+The feedback from our playtest seems to indicate all these changes produced the effects I wanted.    
+Our fishing felt engaging, a little on the difficult side, but ultimately rewarding. 
+
+
+## Noah Wong
+### Claim 1 [System Interrelations] [Mastery]
+A major part of my work involved understanding how independently developed systems interacted with one another. The enemy encounter system needed to communicate with the fishing minigame, player input, game progression, audio, visual effects, and sanity-related mechanics.
+Rather than treating the enemy as an isolated feature, I designed its behavior around the existing gameplay architecture. For example, the [enemy QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/fishing/minigames/reeling/scripts/moving_bar.gd) reuses the moving-bar minigame but has its own success and failure signals. The [EnemyDirector](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/enemy/enemy_director.gd) coordinates encounter progression, while the [rod's](https://github.com/nwong7/GameJam2026_FATHOM/blob/8f3263bd8cf88d195f09144af900a327abdcde6d/Game/Fathom_Game/player/rod/rod.gd) input detection prevents conflicting interactions between fishing and enemy clicks
+This required considering not only how each individual feature should function, but also how it should behave when another system interrupts it. Encounter cancellation, cleanup, and ending-state handling were particularly interesting and important aspects of making these interactions reliable.
+
+### Claim 2 [Evaluation and Iteration] [Mastery]
+I approached the enemy system as an extension of the game's core gameplay loop rather than an entirely separate mode. After sending the game out to friends and playtester, collecting feedback on how the minigames played, and creating elements that would provide interesting additions to the already established game, I created a plan with concept art stages and did research to find references for how other horror games explored these same ideas. The vast majority of these assets can be found in this separate [Google Drive folder](https://drive.google.com/drive/folders/1nRLHyjLx-MYC3NxazAI4mZGXZYa5i1eN?usp=sharing).The intention was to create a moment where the player recognizes a familiar mechanic but must apply it under unfamiliar circumstances. 
+The enemy QTE accomplishes this by repurposing the reeling interaction for a different kind of threat. The hope was to create a new form of pressure that presents the player with urgent gameplay decisions that require them to assess their sanity levels, their confidence with the fishing minigame systems, and their limited resources like Remaining Casts and Remaining Time in the Night before choosing their approach. Similarly, the rapid-casting warning was a direct response to my observations to playtesters who were quickly trying to explore different endings. This warning also responds to repeated player behavior through changes to the environment's presentation. 
+Throughout integration, I paid particular attention to edge cases: whether an enemy could interrupt normal fishing, whether a failed encounter would properly resolve, whether active encounters would stop when the game ended, and whether normal fishing could resume afterward. All of the endeavors required an iterative process that required I get feedback about the current state of the game, develop a clear vision for a game addition that complements the existing systems, communicate my work/progress with other affected members of the team, place these features into branches to be integrated into the main game, and repeat with more playtesting and feedback.
+
+### Claim 3 [Design Context] [Mastery]
+My initial design goals were influenced by experiences with games that create memorable threats through enemy behavior and player uncertainty. When the project was first hitting its stride in October 2026, I did extensive research into horror games that explored eldritch and lovecraftian themes. Games such as Bloodborne, with its unique Insight system, and Slay the Princess, with its narrative approach to balancing horrific scenarios with overarching mystery, helped shape my approach to the flavor of experience we would be providing within our project. Meanwhile, the gameplay elements were majorly inspired by my experiences in Alien: Isolation, with its intelligent Xenomorph, and Destiny 2, with its layered raid encounters, helped shape my interest in challenges that reward player awareness and understanding of game systems.
+For FATHOM, I wanted to explore how a familiar fishing-simulator presentation could be used to create an unexpected horror experience. Fishing is normally a relatively calm activity built around patience and anticipation. However, in a manner similar to popular games including Dredge, introducing an enemy into that environment creates an opportunity to turn those same expectations against the player. 
+I wanted encounters to feel like disruptions of the player's established routine rather than ordinary combat encounters. Reusing the fishing QTE for enemy interactions was one way to achieve this: the player is given something familiar, but the context and consequences are altered to provide an escalation to the gameplay.
+Ultimately, my goal was to contribute a system that makes the player question the safety of an activity they had previously learned to trust.
 ## Lucas Gobaco
 
 ## Eleni Chatzigeorgiou
+### Competency Claim: Engine Usage [Mastered]
+
+**GitHub Username:** courageousstrawberry
+
+**Relevant Game System(s):** Night and clock system, fishing minigames, tutorial
+
+#### Claim
+I am claiming mastery of Engine Usage because, during my time working with FATHOM, I utilized a lot of the various features of Godot to design and the fishing system, the tutorial, and night system.
+
+#### Technical Approach
+Since FATHOM is played in timed nights, the game has to stay consistent when the clock overlaps with other systems. Furthermore, since the night system was added after a lot of the already-existing game features, it was important to make it feel purposeful and to make it obvious when the player is transitioning into a new night.
+The tutorial was challenging because I wanted to turn it into an effective tutorial, which waits for the player to do the action and shows visually how to do the action. For the fishing system, I had to put together a large variety of nodes and work with their collision boxes, which was challenging to get synched up.
+- Technical Considerations
+    - Night System: Incorporate it into the already existing game features
+    - Fishing System: Balance the difficulty, but make it unique so that it doesn't get boring
+    - Tutorial: Balance effectiveness and interractivity
+- Godot Structures used: Among many of the features of Godot, to make the fishing game, I utilized Node2D, Sprite2D, GrooveJoint2D, StaticBody2D, Collision Shape2D, Area 2D, and a TextureProgressBar (you can see this in [fishing_mechanic.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/fishing_mechanic.tscn). For the tutorial, I worked with TextureRect, AnimationPlayer, and RichTextLabel Nodes. For the night system, I also worked with Labels and set up signals so that there is an overlay when the night ends (you can find the scene structure in [NightOverlay.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/night/NightOverlay.tscn). So, I have used a wide range of features in Godot and have become comfortable using them.
+
+#### Development and Iteration
+The first thing that I developed for this project was one of the minigames in Godot. I began without having any idea of how to implement a fishing game similar to Stardew's. So, I actually found this [tutorial](https://youtu.be/eHBPw8Z3l0w?si=j2Q9zJmQkdEPqOLV) and followed it step by step to get an idea of how all the nodes work together. 
+
+As I became more familiar with using Godot through the exercises and some experimentation that I did on my own, I moved on to implement a more challenging night system. While I was mostly dealing with nodes for the fishing system, the night system posed a different challenge of synching it up with the rest of the game in a way that made it purposeful. This involved a lot of signaling between my night system scripts and main. Furthermore, at first, the night system was just a digital clock at the top of the screen. However, that made it not as relevant to the game and it was not clear when one night ended and a new night began. So I brainstormed ways to make the night system more of a core system in the game and I decided to include a ColorRect. This ColorRect is usually invisible during the duration of the game, but it does fade to black once the night ends and then displays the number of the new night before fading out again. Despite being a simple choice, it made a big difference in the gameplay because the player now registers each night as starting over in a new night. One last challenge of the night system was synching it up to the fishing game. If the clock reaches 5am and the player is still fishing, the night system will actually wait for the player to finish fishing before transitioning to a new night. Furthermore, when the ColorRect fades in and out, the players actions completely freeze, so the player cant cast or open the inventory while the new night count is being displayed. The night system is really where I was able to use my knowledge of Godot to independently make something new that adds to our game. You can see all of the changes that I made to create the night system [here](https://github.com/nwong7/GameJam2026_FATHOM/commit/c58448cff0ecc392888b43382eefeee1469b4a4b) and [here](https://github.com/nwong7/GameJam2026_FATHOM/compare/main...d8f79ec42d961d761529f7dc209314badd1e8592).
+
+Lastly, the tutorial system was simpler because I learned so much from working on the fishing and night system. I got the idea to add a simple walkthrough tutorial because we had our game play tested during the GDAC Prototype and Playtesting night. A lot of time, we had to explain the controls of our game and a lot of play testers wished there were a simple tutorial that they could follow. So, Noah made an animated sprite character and I added this character into Godot to use them as a character that helps explain the core game mechanics to the player. I utilized dialogue boxes and signaling so that the tutorial pauses between player actions.
+
+#### Testing and Evaluation
+I tested the night system multiple times and that's where I got the idea to use a fade-in black screen to signal when a new night has started, similar to FNAF's mechanic. We also had multiple people playtest our game during GDAC's prototype and playtesting night and these people were struggling to remember all the key binds. So I got the idea to add in an interractive tutorial at the beginning.
+
+Although the tutorial was effective during the game festival at the end of the quarter, I believe I could make it even better and more fun for the user. I watched [this video](https://www.youtube.com/watch?v=-GV814cWiAw) by GMTK and they go over how to improve tutorials and to make them fun, interactive, to split up the tutorial and use affordances.
+
+Instead of spawning an evidence piece, if I had time, I would let the player experiment with the game first. Then, once they catch a piece of evidence, it would trigger the tutorial for the detective and evidence system.
+
+#### Your Contribution
+- [Night System](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night) - This folder encompasses the entirety of the night system that I worked on. I created all of the mechanics for it, except for the UI of the analog clock, which was completed by Nicky. I had to set up some signaling, which I referenced [this guide](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/signals.html) to do so.
+- [Fishing Minigame](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling/scripts) - These are all the scripts that I created and worked with to create the core logic of the fishing minigame and it demonstrates how I coordinated the inner rectangle bar to show the progress of the user when catching the fish. I utilized this [tutorial](https://youtu.be/eHBPw8Z3l0w?si=j2Q9zJmQkdEPqOLV) to help me set it up and also had some issues with the nodes falling outside of the collision box so I used AI to help troubleshoot that.
+- [Tutorial](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/tutorial) - I created the entirety of the tutorial system. The core dialogue system that I used was actually created by Noah and I copied it over to use it for the tutorial as well.
+
+### Competency Claim: Design Patterns[Developed]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):**
+
+#### Claim
+What competency are you claiming? Briefly describe the work you did on the game that demonstrates this competency. Be specific
+about what you are claiming to know and be able to do.
+
+#### Technical Approach
+Describe the problem you were trying to solve and how you went
+about solving it.
+- What were the gameplay and technical considerations?
+- What techniques, algorithms, data structures, or software
+  design patterns did you make use of?
+- Why did you choose this approach? What other approaches did
+  you consider?
+- How does your work fit into the other systems of the game?
+
+Include links to the relevant portions of the codebase as part
+of your explanation. Use links to specific lines of code,
+functions, scenes, and resources where appropriate.
+
+#### Development and Iteration
+Describe the evolution of your work over the course of the project. The final implementation is only part of what we are
+interested in here. How did you arrive at it?
+
+Some things worth discussing:
+
+- Your initial approach to the problem.
+- Problems you encountered and how you went about solving them.
+- Changes to your implementation and the reasoning behind them.
+- Approaches that did not work out.
+- Changes made as a result of playtesting or feedback from
+  your teammates.
+- Refactoring and integration with other game systems.
+
+Make liberal use of links to commits, comparisons between
+commits, pull requests, issues, prototypes, and other artifacts
+of your development process. Explain what is of interest in
+each of the things you link to.
+
+#### Testing and Evaluation
+
+How do you know your implementation works? Does it accomplish
+what you wanted it to from both a technical and a game design
+perspective?
+
+Include evidence of testing, debugging, and/or playtesting.
+Discuss any interesting edge cases, shortcomings of your
+implementation, or problems that remain unsolved.
+
+#### Your Contribution
+
+Be clear about what work was yours, particularly when working
+on a system with other members of your team.
+
+Identify any significant use of existing code, engine
+functionality, third-party libraries, tutorials, or generative
+AI. What did you make use of and what did you have to figure
+out or implement yourself?
+
+Include any additional evidence that would be useful in
+assessing your claim that has not already been linked above.
+
+- [Link] - Description of what this demonstrates.
+- [Link] - Description of what this demonstrates.
+- [Link] - Description of what this demonstrates.
+
+### Competency Claim: Debugging and Testing [Developed]
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Fishing system
+
+#### Claim
+When the fishing system was first developed for the game jam, it had a few bugs. One of these bugs was that, once the fishing game triggered, the player would still be able to open their inventory or accidentally click on the screen and the reeling animation would play while the fishing minigame was still open. I cleaned up these bugs to make for cleaner gameplay.
+
+#### Technical Approach
+My goal was to fix all the fishing game bugs, to make the fishing state cleaner.
+You can see all the changes I made through [this commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb).
+
+First, I slightly restructured the fishing system by adding a state machine for the fishing mechanic in [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb#diff-8ad5e214dd1684102492a23430814168178d976ec6be654e4b0f568280665051) This manages three states:
+- IDLE    = free to cast / click sparkles / open inventory
+- QTE     = moving-bar timing minigame (includes the short result delay)
+- REELING = reeling minigame
+I chose to incorporate a state machine because I saw from [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs) that it would be a really clean way to handle state transitions.
+
+I then linked this up to [fish_main.gd](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb#diff-033da24ab7333e39adafbff8cd3d228dbe501f63e48a9d867fed867a3e89f0c2). I added a new function called [_on_fishing_state_changed()](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283) in main.gd to handle the state changes
+
+#### Development and Iteration
+When our game was played by a GDAC officer at the end of the game jam, they became confused because they were still able to cast even when they had a fishing minigame already running. Not only did this distract from the difficult fishing minigame, but it also confused the player. So, I made it the first priority to try and figure out a good way to fix this issue and I found out about state machines in Godot through the youtube video that I linked above. I incorporated the strategy used in the youtube video and applied it to our game so that the QTE and REELING games block the player from casting, opening inventory, and clicking any sparkles.
+
+#### Testing and Evaluation
+I tested my implementation by trying to perform various actions while I was playing a fishing minigame and made sure that I couldn't do any other actions, except for playing the minigame.
+
+### Your Contribution
+While I learned about the implementation of state machines from [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs), I implemented it all myself in to our game within the context of our fishing minigame. 
+
+You can see all the changes I added from [this commit](https://github.com/nwong7/GameJam2026_FATHOM/commit/c5b1e194ece8528758c992e8d119825c50d015cb), which was also linked above.
+
+### Competency Claim: Versioning and Team Development [Developed]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Tutorial, night system
+
+#### Claim
+For each of the game systems that I developed, I used git to update the repository. I used branches to make changes to each system independently, without breaking the main branch and merged the branches back into main when everything was complete and functioning.
+
+#### Technical Approach
+I utilized the following git commands:
+- git add
+- git merch
+- git push
+- git fetch
+- git branch
+- git checkout
+
+To create branches and update my work on git, in order to coordinate reliable development. Our team also organized meetings throughout the quarter where we each shared specific, quantifiable goals and systems that we will work on for FATHOM and we set deadlines for each other. We also set up a discord server for the team in order to have one place to access all of our sprites and links, and as an easy way to communicate. I made sure to contribute and communicate with the team, as well as to jump in and help whenever it was needed. We chose discord because all of the members had discord and it was the easiest way for everyone to communicate with each other.
+
+These are the branches that I worked on:
+- [night-system](https://github.com/nwong7/GameJam2026_FATHOM/tree/night-system)
+- [fishing-fix](https://github.com/nwong7/GameJam2026_FATHOM/tree/fishing-fix)
+
+#### Development and Iteration
+We first made the game for a game jam this quarter, so I didn't worry about branching and versioning too much. However, we faced an issue during the game jam with a merge conflict and our main scene file became corrupted. So, for the game jam I was more careful with using branches to make edits and pushing those to main in order to prevent the main branch from breaking.
+
+#### Testing and Evaluation
+Using a git and discord combination worked really well for the team because there was no confusion with what our tasks were and it was clear on github what systems were in progress of being implemented.
+
+#### Your Contribution
+I made sure to communicate regularly to the team and mostly used the two branches above to make any fixes and update my work on those systems.
+  
+### Competency Claim: Game Systems [Mastered]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Fishing system, night system, tutorial system.
+
+#### Claim
+I am claiming a mastery because I worked on debugging the fishing system, I built up my own fishing minigame, I built up a night system from scratch, and I also developed the tutorial system for our game.
+
+#### Technical Approach
+- Fishing system: wanted an interactive minigame
+    - See all relevant scripts in [this folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling)
+    - Technical considerations: balance difficulty and giving the player a challenge
+    - [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/fishing_manager.gd) handles the states
+    - Connected fishing manager to main.gd through [_on_fishing_state_changed() function](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283)
+- Night system: created a clock system that ends
+    - See all relevant scripts in the [night folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night)
+    - Technical considerations: at the end of the night, the game pauses and the player is transferred to a vendor system, game gets more difficult as nights go on
+    - Linked up the last night with the bad ending
+    - Developed the bad ending and insane ending in the original version of our game, which was then transferred over to this version, you can find that work [here](https://github.com/nwong7/GameJam2026_FATHOM/commit/c2db5494f011a75ba382848cf74f325f8947c558)
+    - Connected endings to main through [_trigger_ending() function](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L267)
+ - Tutorial system: walk the player step by step through core game mechanics
+    - Technical considerations: had to link up the tutorial system with the actual gameplay, removed random spawning to teach player core game controls
+    - Functions to spawn fish and spawn evidence, [here](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/tutorial/tutorial_manager.gd)
+    - Connected tutorial to main at [line 122](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L122)
+
+#### Development and Iteration
+I further developed the fishing system from our game jam version and changed it to use a state machine. I made this choice after watching [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs) because it seemed like a logical and clean way to transition from the main game into the fishing minigame.
+
+For the night system, I experimented on different clock systems, but decided to use the analog clock + fade-in screen in order to give the player the feeling of a time crunch, but to also be able to incorporate the vendor system at the end of each night.
+
+We didn't have a tutorial when we first developed the game during the game jam, but I decided to add it in because a key issue between play testers was that they were unfamiliar with the game controls.
+
+#### Testing and Evaluation
+
+I believe my implementation of these systems allowed me to grow on my Game Systems knowledge and I'm very happy with how they turned out. The night system, tutorial, and fishing system are all three really well integrated into the final game. Of course, I can think of so many ways in which I could expand on these systems to make them more interesting and fun if only I had more time. One of my ideas is to have about 3 or 4 different fishing minigames and, each time the player catches a fish, two random games spawn in. This random generation of minigames would only happen after night 4 in order to get the user more familiar with the mechanics before they have to worry about new minigames, but it would also break out of the core loop which could make the game more interesting.
+
+#### Your Contribution
+All the work I linked above was done by me and I utilized the youtube videos already mentioned as help for the fishing game and the state machines. Nicky helped with the UI of the night system and Noah made the original dialogue system and sprites that I incorporated into the tutorial system.
+
+### Competency Claim: System Interrelations [Mastered]
+
+**GitHub Username:** courageousstrawberry
+**Relevant Game System(s):** Fishing system, night system, tutorial system and their integration with main.gd, the vendor system, the ending system, and the dialogue system.
+
+#### Claim
+I'm claiming mastery in System Interrelations. I debugged and built the fishing system, built the night system from scratch, and developed the tutorial system. I connected all three to the main game loop and worked through the dependencies and consequences of each connection.
+
+#### Technical Approach
+- Fishing system: wanted an interactive minigame
+    - See all relevant scripts in [this folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/fishing/minigames/reeling)
+    - [fishing_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/fishing_manager.gd) owns the fishing states. It communicates with the rest of the game through [_on_fishing_state_changed() in main.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L283). Because of this, the minigame doesn't need to know how the world, the player, or the clock behave. Main reacts to its state changes.
+    - The main design consequence was difficulty. Fishing is the core loop, so its challenge affects how much the player earns, how much time they spend, and how they feel about the time crunch from the night system.
+- Night system: created a clock system that ends
+    - See all relevant scripts in the [night folder](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/night)
+    - When the clock runs out, the game pauses and hands the player to the vendor system. This means the night timer controls how long the fishing loop runs, and it also controls when the economy and vendor phase start.
+    - Difficulty scales as nights progress, so the night count determines the fishing difficulty.
+    - The final night is linked to the bad ending. I developed [_trigger_ending()](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L267), which connects the endings to main. The night progression helps decide the narrative outcome.
+    - Developed the bad ending and insane ending in the original version of our game, which was then transferred over to this version, you can find that work [here](https://github.com/nwong7/GameJam2026_FATHOM/commit/c2db5494f011a75ba382848cf74f325f8947c558)
+ - Tutorial system: walk the player step by step through core game mechanics
+    - The tutorial walks the player through the core mechanics step by step. Its manager is [tutorial_manager.gd](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/tutorial/tutorial_manager.gd), and it connects to main at [line 122](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/areas/main.gd#L122).
+    - The tutorial had to take control of systems that normally run on their own. I removed random spawning and added functions that spawn fish and evidence on demand. That way the player sees each mechanic in a controlled order.
+
+#### Development and Iteration
+Fishing: I moved the jam-version fishing to a state machine, after watching [this youtube video](https://www.youtube.com/watch?v=ow_Lum-Agbs). This gave a clean, predictable transition between the main game and the minigame. Only one system is active at a time, so the two don't interfere with each other.
+
+Night: I tried several clock designs. I chose an analog clock with a fade-in screen because it creates time pressure and also gives a natural point to hand off to the vendor system at the end of each night.
+
+Tutorial: The jam version had no tutorial. Playtesters kept struggling with the controls, so I added one. The goal was to improve the player's experience of every other system.
+
+#### Testing and Evaluation
+The night, tutorial, and fishing systems are well integrated into the final game. I learned a lot about how changing one system affects the others. Examples are how night length and difficulty affect fishing, how the clock triggers the vendor and ending systems, and how the tutorial needs control over spawning.
+
+With more time I would expand the fishing system. My idea is 3 or 4 different fishing minigames, with two random ones spawning each time a fish is caught. This would only start after night 4. By then players would know the core mechanics, and the variety would break up the core loop. This would change difficulty pacing, the tutorial (which would need to introduce the new minigames), and the time pressure of the night clock.
+
+#### Your Contribution
+All the work I linked above was done by me and I utilized the youtube videos already mentioned as help for the fishing game and the state machines. Nicky helped with the UI of the night system and Noah made the original dialogue system and sprites that I incorporated into the tutorial system.
+
+### Competency Claim: Design Context [Developed]
+
 
 ## Hardik Sharma
+
+**GitHub Username:** HS-Notes  
+**Relevant Game System(s):** 3D Cutscene, 2D & 3D Water Shaders, Fishing Casting QTE, Environment Art & 2D Water Visual Hierarchy
+
+#### Claim - Engine Usage (Mastered)
+I am claiming mastery of Engine Usage for building across both Godot's 2D and 3D pipelines—integrating hand-modeled Blender assets and animations, writing custom 2D and 3D GDShaders, and implementing the initial fishing QTE scene.
+
+#### Technical Approach
+- **3D Cutscene & Import Pipeline:** Modeled and animated custom assets in Blender, imported them into Godot ([3d_cutscene_files](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files)), configured custom materials, and set up `AnimationPlayer` autoplay behavior while managing Godot's imported-scene settings so animation and material overrides persisted cleanly.
+- **Custom GDShaders (2D & 3D):** Built a custom 3D water shader ([3d_cutscene_files/shaders](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files/shaders)) for surface motion and lighting in the cutscene, and custom 2D water shaders ([shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders)) for the main gameplay scene.
+- **Fishing QTE Scene:** Constructed the first-stage casting QTE ([hardik_fishing.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn)) to detect timed player input and hand off state directly into the reeling minigame.
+
+#### Development and Iteration
+- Started the 3D water shader and casting QTE from base tutorials, then adapted their uniforms, lighting response, and scene structure to match *FATHOM*'s dark palette and game loop.
+- Debugged discrepancies between how the 2D water shader rendered in the Godot Camera Preview versus at runtime in the night scene, tuning shader uniforms so the surface stayed consistent in-game.
+- Resolved imported-scene warnings in the 3D cutscene so material edits and autoplay animation tracks saved properly without being overwritten on re-import.
+
+#### Testing and Evaluation
+Verified each system in-engine and during Game Jam end-to-end playtests to confirm the cutscene played reliably on load, shaders rendered consistently across scenes without obscuring UI, and the QTE transitioned cleanly into the reeling phase.
+
+#### Your Contribution
+- [3D Cutscene Assets](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files) – Hand-modeled and animated in Blender, then configured with custom materials and autoplay in Godot.
+- [3D Water Shader](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/3d_cutscene_files/shaders) – Custom Godot 3D water shader adapted from this [tutorial](https://youtu.be/XjCh2cN3Mfg) for *FATHOM*'s dark cutscene lighting.
+- [2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders) – Custom 2D water shaders written for the main gameplay area.
+- [Fishing Casting QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn) – First-stage QTE adapted from this [tutorial](https://youtu.be/9V7BCPwcD3A) and integrated with the team's reeling minigame.
+
+#### Claim - Interaction Design (Developed)
+I am claiming Developed proficiency in Interaction Design for designing the opening fishing QTE interaction and shaping the main environment's visual hierarchy so gameplay cues and UI stay immediately readable against animated water.
+
+#### Technical Approach
+- **Timed Reaction Mechanic:** Designed the casting QTE ([hardik_fishing.tscn](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn)) to bridge the calm waiting phase and the high-tension reeling phase with a clear, responsive input window.
+- **Visual Clarity & Affordances:** Paired the environment art ([areas/sprites](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites)) and 2D water shaders ([shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders)) using controlled contrast and a dark palette so active foreground elements—the cast, sparkles, and UI overlays—stand out without breaking the eldritch tone.
+
+#### Development and Iteration
+- Iterated on the 2D water motion and color values so the surface felt eerie and alive without competing visually with fishing indicators or the night clock UI.
+- Refined the QTE handoff into the reeling minigame with teammates during Game Jam playtesting to eliminate jarring transitions and make the two-stage fishing loop feel cohesive.
+
+#### Testing and Evaluation
+Tested through repeated end-to-end playtests during the GDAC Fall 2026 Game Jam, checking that players could immediately read fishing cues against the water background and react consistently during the QTE before entering the reeling phase.
+
+#### Your Contribution
+- [Fishing Casting QTE](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/casting/hardik_fishing.tscn) – Implemented the opening QTE mechanic (aided by this [tutorial](https://youtu.be/9V7BCPwcD3A)) and integrated its handoff into the reeling loop.
+- [Environment Art](https://github.com/nwong7/GameJam2026_FATHOM/tree/main/Game/Fathom_Game/areas/sprites) & [2D Water Shaders](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/shaders) – Created the main scene visuals and tuned shader contrast for foreground readability.
 
 ## Nicky Li
 
