@@ -14,17 +14,20 @@ Trailer Link
 # Team Member Contributions
 ## Josh Tompkins-Nutt
 ### Main Role: Detective Puzzle System
-Since I crafted the inventory system for our Game Jam version of FATHOM, I chose to tackle something related but more complex for this project. The Detective Puzzle System is heavily inspired by the core mechanic of [*The Case of the Golden Idol*](https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/).The player is given cryptic sentences about the central mystery. Several key words are missing, usually those pertaining to who has done the most important actions and where these things happened. As the player catches Evidence in the core fishing gameplay, buttons will appear in the detective window. Clicking these buttons will pull up more details about the piece of Evidence, and will provide Clue Tiles. The player can then drag-and-drop these clue tiles with to complete the Detective Puzzle and solve the next step of the case.   
-
+Since I crafted the inventory system for our Game Jam version of *FATHOM*, I chose to tackle something related but more complex for this project. The Detective Puzzle System is heavily inspired by the core mechanic of [*The Case of the Golden Idol*](https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/). The player is given cryptic sentences about the central mystery. Several key words are missing, usually the name of who has done the most important actions and the title of the location where these things happened.  As the player catches Evidence in the core fishing gameplay, buttons will appear in the detective window. Clicking these buttons will pull up more details about the piece of Evidence, and will provide Clue Tiles.  The player can then drag-and-drop these Clue Tiles to complete the Detective Puzzle and solve the next step of the case.    
+   
 #### [The Detective Window](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/detective_window.gd) 
-The Detective Puzzle System is accessed through The Detective Window.  It is divided into three sections.  The top-left space holds the incomplete sentences the player needs to fill in. The top-right space is called the Corkboard, and it holds the Evidence buttons, arranged sporadically across it like a red-string conspiracy board. The space along the bottom is a grid holding the Clue Tiles the player will collect. There is also a separate pop-up screen that will display when an evidence button is clicked. There is also a convenient cancel button leading back to the main game screen and a button to switch to the inventory screen.   
+The Detective Puzzle System is accessed through The Detective Window.  It is divided into three sections.  The top-left space holds the incomplete sentences the player needs to fill in. The top-right space is called the Corkboard, and it holds the Evidence buttons, arranged sporadically across it like a red-string conspiracy board. The space along the bottom is a grid holding the Clue Tiles the player will collect. There is also a separate pop-up panel that will display when an evidence button is clicked. In the upper left corner, there is a convenient cancel button leading back to the main game screen and a button to switch to the inventory screen.    
+   
 #### The Resources
 I began by making two Godot resources: one to represent [Clues](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue.gd) and the other to represent [Evidence](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence.gd).
-Each of these resources were also given a global file I called their 'databases'.  The [ClueDatabase](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue_database.gd) had two global variables related to the ClueTile dragging logic and a global function to assign a unique color to each clue type.
-The [EvidenceDatabase](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence_database.gd) stored specific Evidence objects in an array.  These would be duplicated and placed into buttons that were added to the Corkboard.   
+Clues have a single word and a ClueType that states what kind of word they represent (either a Name, an Action or a Basic word).   
+Each Evidence has a name, description, icon, background and array of Clues that it will give the player when it is interacted with.   
+Both of these resources were also given a global file I called their 'databases'.  The [Clue Database](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue_database.gd) has two global variables related to the Clue Tile dragging logic and a global function to assign a unique color to each Clue type.
+The [EvidenceDatabase](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence_database.gd) stores specific Evidence objects in an array.  These will be duplicated and placed into buttons that were added to the Corkboard.   
 
 #### [Evidence Buttons](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/evidence/evidence_btn.gd)
-Whenever a piece of Evidence was caught during the fishing minigame, an Evidence button will be placed on the Corkboard section of the Detective Window. I wanted these buttons to be scattered evenly along the Corkboard area.  I originally tried to do this using random number generation, but it ended up being easier to use invisible Control Nodes I called Pins. When an Evidence Button is added, the first available Pin is deleted and the button is placed at its position. The buttons also react to hovering and pressing with audio effects and a change in visuals.  
+Whenever a piece of Evidence was caught during the fishing segment, an Evidence button will be placed on the Corkboard section of the Detective Window. I wanted these buttons to be scattered evenly along the Corkboard area.  I originally tried to do this using random coordinates, but it ended up being easier to use invisible Control Nodes I called Pins. When an Evidence Button is added, the first available Pin is deleted and the button is placed at the position that Pin had.  The buttons also react to hovering and pressing with audio effects and a change in visuals.  
 
 #### [Description Panel](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L38)
 When a Evidence Button is pressed, an additional panel is displayed with the information associated with that button's Evidence resource. It shows that Evidence's name, description and unique background image.  Important words in the description are highlighted in a different color. When the button is pressed, the Clues associated with this evidence are added to the bottom grid as Clue Tiles. There is a cancel button in the upper right corner of this panel so it can be closed.   
@@ -53,13 +56,14 @@ I had also planned for many more puzzles to fully explore the narrative I had co
 Instead, I modified my most fleshed out puzzle into a fuller story, weaving in hints at the larger tale I had originally hoped for. Though it wasn't as grand as I had envisioned, we were still able to keep the core vibe and major themes of the story, which I am quite proud of.   
 
 ### Contributions outside of roles.
-    Documentation for contributions to the project outside of the main and sub-roles.
+I also sourced and integrated all of the audio effects for this project.   
+I polished the inventory and detective window ui, adding smooth transitions and clickable buttons on the main game screen so they could be easily accessed.   
+I also added most of the signals connecting all the various scenes to one another so they would trigger at the proper times.   
+I created the logo scene and intro scene you first see when launching the game.   
+
 ### Joint contributions.
-    What did you do that was genuinely developed in a group fashion.
-    
-### Claim 1 [Area] [Level]
-### Claim 2 [Area] [Level]
-    See below
+I made some changes to the ui of both the casting and reeling minigames, but the code that runs them was written by Hardik and Eleni respectively.   
+
 
 
 ## Noah Wong
@@ -208,24 +212,43 @@ While these stylistic changes were small, I feel they still made a significant i
 While our GitHub Page didn't end up as clean as I would have liked, all the complications actually
 
 ### System Interrelations - Mastered
+While everyone
 
 ### Evaluation and Iteration - Mastered
+During the last GDAC meeting of the quarter, we got the chance to playtest our game with a larger audience.  
+Noah created a handy [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfYbdfGYgdONPkQ0FkasJUX5fdt4NMj-bgFuU7-M-SmD6b3cQ/viewform) for our testers to give their thoughts.   
+After I looked it over, the biggest gripe players had with our game was the vagueness of the tutorial and the secondary ui screens.    
+Eleni decided to handle revamping the tutorial, and meanwhile I redid the ui.   
+   
+The biggest complaint was how difficult they were to access.  Previously, the only way to bring them up was to press the E and R keys.  
+Since this was a bit clunky for new players to remember on top over everything else, I chose to make clickable buttons that would be easy to select right from the main game screen.   
+The issue I ran into with that was the fact that the hud was already quite cluttered, especially along the top of the screen where placing these buttons would be the most intuitive.   
+The first solution I can up was for the buttons to slide in from beyond the bounds of the screen once the player's mouse was near that edge.   
+   
+I showed it to some other friends for more feedback, and while that change certainly helped with the decluttering, it also made it challenging to remember the buttons were there at all.   
+Since this was aimed to help brand new players specifically, I decided I needed an option that could keep the buttons visible at all times, but so they would take up less focus until they were needed.   
+The final idea I stuck with was buttons which remained partially transparent unless they were actively being hovered over.   
+This allow the buttons to still be present, but not overwhelming.  I used this similar style on most of the other ui options to keep things subtler and consistent.   
+It was a simple change to implement, but it ended up refining the look of the game a lot.  The faded elements helped establish a clearer visual hierarchy, make important features more accessible and gave *FATHOM's* interface a more distinct identity.   
 
 ### Design Context - Mastered
-In an effort to improve our core gameplay, I researched the history of fishing mechanics in games.  I consulted many online sources, but I found [A Tier-List of Fishing Mini-games](https://www.youtube.com/watch?v=P6HFKYrqjWs&t=1476s), [Why the Hell are There So Many Fishing Minigames?](https://www.youtube.com/watch?v=xoL5hSt9IyQ) and [Taxonomy of Fishing Mini-games](https://www.gamedeveloper.com/game-platforms/taxonomy-of-fishing-mini-games) to be the most informative.  I also did some more hands-on research by playing the 3 hours of [Dredge](https://store.steampowered.com/app/1562430/DREDGE/), an indie fishing sim with a similarly creepy and eldritch vibe to what FATHOM was going for.   
-From this research, I came up with several core principles I wanted to follow for our project's own fishing mechanics.
-- The player should always have an indication of what they are actively catching, and the opportunity to exit out of a catching attempt.
-- Each fish (or other catchable Item) should feel unique.  They should stand out both visually and statistically, so catching something new feels satisfying.
-- The minigames involved in fishing should guide the player through a quick, three stage emotional journey.  Waiting for a chance to cast should feel relaxing, giving way to surprise when the opportunity comes, and then excitement when they have to overcome a difficult struggle to secure their catch.
-
+In an effort to improve our core gameplay, I researched the history of fishing mechanics in games.  I consulted many online sources, but I found [A Tier-List of Fishing Mini-games](https://www.youtube.com/watch?v=P6HFKYrqjWs&t=1476s), [Why the Hell are There So Many Fishing Minigames?](https://www.youtube.com/watch?v=xoL5hSt9IyQ) and [Taxonomy of Fishing Mini-games](https://www.gamedeveloper.com/game-platforms/taxonomy-of-fishing-mini-games) to be the most informative.  I also did some more hands-on research with Hardik, when we played the first 3 hours of [Dredge](https://store.steampowered.com/app/1562430/DREDGE/), an indie fishing sim with a similarly creepy and eldritch vibe to what FATHOM was going for.    
+   
+From this research, I came up with several core principles I wanted to follow for our project's own fishing mechanics.   
+The two main points were:   
+- The player should always have an indication of what they are actively catching, and the opportunity to exit out/purposely fail of a catching attempt.
+- The minigames involved in fishing should guide the player through a quick, three stage emotional journey.  Waiting for a chance to cast should feel relaxing, giving way to surprise when the opportunity comes, and then excitement when they have to overcome a bit of a struggle to secure their catch.
+   
 Armed with these insights, I made several tweaks to polish the fishing process.
-- The icon the moves randomly in the reeling game changes to match the fish being caught, allowing the player quick assess what they are catching and if they truly want it.
+- The icon that moves randomly in the reeling game changes to match the fish being caught, allowing the player quick assess what they are catching and if they truly want it.
 - The [moving bar](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/minigames/reeling/scripts/fish_main.gd#L41) in the reeling game fades slightly when the player is not actively catching a fish.  This makes it easier for them to abandon an attempt if the fish is not something they want by dodging the central icon.  It also highlights when they are succeeding in an attempt they actively want to pursue.
 - I changed the sparkle icon to be larger and the animation so that it grows to its full size faster, giving the player more surprise when it appears and allowing the player a larger space to interact with it.  
 
-The feedback from our playtests seems to indicate all these changes produced the effects I wanted.   
-
+The feedback from our playtest seems to indicate all these changes produced the effects I wanted.    
+Our fishing felt engaging, a little on the difficult side, but ultimately rewarding.   
+    
 ### Interaction Loops - Mastered
+
 
 ## Noah Wong
 
