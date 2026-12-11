@@ -192,6 +192,9 @@ I replaced the always visible controls text with a small "?" button that opens a
 #### [Inventory Selection Highlight](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/inventory/inventory.gd)
 I added a white outlined hightlight arounf the selected item in the inventory list, using the same border style as the other panels so it matches the rest of the UI. I also fixed the hover states so the default grey highlight no longer covers the outline.
 
+#### [Reel Bar Bounce](https://github.com/nwong7/GameJam2026_FATHOM/blob/main/Game/Fathom_Game/fishing/minigames/reeling/scripts/inside_bar.gd)
+I worked on how the bar moves. When it falls to the bottom of the track it bounces instead of coming to a dead stop. I exposed the bounciness as an exported value so it can be tuned in the inspector without touching code. Getting this to work meant checking how the bar interacts with the rest of the minigame, inclusing its colossion chape, the floor it lands on, and damping, so the bounce is visible but the bar remains controllable.
+
 ### Sub-Role: Press Kit
 I put together the trailer for Fathom. My goal was to show the aspects of the game that made it stand out—a calm, familiar fishing game that slowly turns into something darker.
 
@@ -199,12 +202,14 @@ I put together the trailer for Fathom. My goal was to show the aspects of the ga
 I edited the trailer around three beats. It opens with Roy, the first character you meet, hinting at a danger. Then you see gameplay of the fishing mini-game, the mystery aspect, and the store. It then proposes a question for the audience, before leading into a jumpscare, which pays off the tension the trailer builds at the end. I used Premiere Pro for the trailer, got the footage myself, and found free audios on Freesound.
 
 ### Contributions outside of roles.
-    Documentation for contributions to the project outside of the main and sub-roles.
+
 ### Joint contributions.
-    What did you do that was genuinely developed in a group fashion.
+Eleni built the core night and clock logic, and I built the visual layer on top of it, so the system looks consistent with the rest of the game's style. The inventory and detective window were mostly developed by Josh, whose UI work I built on when adding the highlight and the HUD hiding.
     
-### Claim 1 [Area] [Level]
-### Claim 2 [Area] [Level]
+### Claim 1 [System Interrelations] [Mastery]
+### Claim 2 [Debugging and Testing] [Mastery]
+### Claim 2 [Versioning and Team Development] [Mastery]
+### Claim 2 [Design Context] [Mastery]
 
 # Competency Claims
 ## Josh Tompkins-Nutt
