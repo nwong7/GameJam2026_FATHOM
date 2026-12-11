@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://gy5ajbnnpqc1" path="res://fishing/minigames/reeling/sprites/back_bar.png" id="2_hbqbd"]
 [ext_resource type="Texture2D" uid="uid://dlfb25qd6clfw" path="res://fishing/minigames/reeling/sprites/game_bar.png" id="2_sdupj"]
 [ext_resource type="Script" uid="uid://begikloy8o1wn" path="res://fishing/minigames/reeling/scripts/inside_bar.gd" id="3_ufnxn"]
-[ext_resource type="Texture2D" uid="uid://dakcs6lcjfbmp" path="res://fishing/items/fish/normal/fishy.png" id="6_qg26m"]
+[ext_resource type="Texture2D" uid="uid://dakcs6lcjfbmp" path="res://fishing/items/sprites/fish/normal/fishy.png" id="6_qg26m"]
 [ext_resource type="Script" uid="uid://bt0go7vnti7md" path="res://fishing/minigames/reeling/scripts/fish.gd" id="6_ufnxn"]
 [ext_resource type="Texture2D" uid="uid://b1w2kgcl8jesh" path="res://fishing/minigames/reeling/sprites/progress_bar_background.png" id="7_e5q0r"]
 [ext_resource type="Texture2D" uid="uid://bu5v8c75c4oct" path="res://fishing/minigames/reeling/sprites/progress_bar_fill.png" id="8_50ghk"]

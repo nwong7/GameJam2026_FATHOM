@@ -1,8 +1,11 @@
 class_name CatchDiffCalc
 extends Node
+## Calculates how difficult the
+## reeling minigame should be based on the
+## Item being caught and the Item used as bait
 
 static func get_catch_difficulty(fish:Item, bait:Item) -> int:
-	var difficulty:int = 50
+	var difficulty:int = 50  # scale of 0 to 100
 	
 	#increase the difficulty dramatically if
 	#we're trying to catch evidence

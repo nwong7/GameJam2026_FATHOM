@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bbod1a3vp48g3" path="res://miscellaneous/sprites/frame.png" id="3_qjyq4"]
 [ext_resource type="Texture2D" uid="uid://dof6ttrpm0x01" path="res://miscellaneous/sprites/arrow_left.png" id="4_6hvyv"]
 [ext_resource type="AudioStream" uid="uid://c7sun5piu2jlq" path="res://inventory/audio/beepbeep.mp3" id="4_krngk"]
-[ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://fishing/items/oddities/ciggs.png" id="4_qjyq4"]
+[ext_resource type="Texture2D" uid="uid://d2ahxf8cw37d7" path="res://fishing/items/sprites/oddities/ciggs.png" id="4_qjyq4"]
 [ext_resource type="AudioStream" uid="uid://c615fivxd56bn" path="res://inventory/audio/crunch1.mp3" id="5_kpdmy"]
 [ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="5_o7g6g"]
 [ext_resource type="AudioStream" uid="uid://bhbmf2iba225c" path="res://miscellaneous/general_audio/select.wav" id="10_4gjfx"]

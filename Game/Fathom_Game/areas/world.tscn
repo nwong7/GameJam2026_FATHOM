@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bbup60gg26i46" path="res://areas/sprites/bg_color.png" id="11_lakw3"]
 [ext_resource type="Shader" uid="uid://bwbvea6wv533d" path="res://shaders/water_ripple.gdshader" id="13_2lf6f"]
 [ext_resource type="Script" uid="uid://dgfywhwkiopnu" path="res://inventory/ui_button.gd" id="13_4sd1c"]
-[ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://inventory/satchel.png" id="13_wevk8"]
+[ext_resource type="Texture2D" uid="uid://ddxqy7k602ijk" path="res://inventory/sprites/satchel.png" id="13_wevk8"]
 [ext_resource type="Texture2D" uid="uid://cmc7ij5bekvlb" path="res://areas/sprites/bg_moon_reflection.png" id="14_7iits"]
 [ext_resource type="Texture2D" uid="uid://tlgq4n1q0rh8" path="res://areas/sprites/bg_cloud_reflection.png" id="15_oo54l"]
 [ext_resource type="Texture2D" uid="uid://orhxrwrrmmgy" path="res://deduction/sprites/magnify.png" id="15_umlij"]
