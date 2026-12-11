@@ -112,8 +112,8 @@ func ui_reset() -> void:
 
 # update which puzzle is visible
 func update_puzzles() -> void:
-	for puzzle in puzzle_box.get_children():
-		puzzle.visible = false
+	for p in puzzle_box.get_children():
+		p.visible = false
 	
 	puzzle_box.get_child(current_puzzle_index).visible = true
 	

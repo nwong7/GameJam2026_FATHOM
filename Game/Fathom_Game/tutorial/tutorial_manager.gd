@@ -27,7 +27,7 @@ func begin() -> void:
 	main.rod.can_cast = false
 	_run()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not _tutorial_over and Input.is_action_just_pressed("skip_tutorial"):
 		_end_tutorial()
 

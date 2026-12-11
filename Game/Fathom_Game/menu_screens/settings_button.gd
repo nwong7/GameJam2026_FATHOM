@@ -1,5 +1,9 @@
 class_name SettingsButton
 extends UIButton
+## Switches to the settings screen when the settings
+## button pressed
+
+## Currently broken
 
 @export var fileName:String = "Settings_Scene"
 

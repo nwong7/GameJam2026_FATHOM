@@ -1,6 +1,25 @@
 class_name Inventory
 extends Control
+## Handles maintaining Items in the player's inventory
+## and the player eating Items to regain mood
+## and the player selecting Items as bait
 
+@warning_ignore("unused_signal")
+signal new_item_added(new_item: Item)
+@warning_ignore("unused_signal")
+signal item_removed(index_to_remove: int)
+
+# vars for storing Items
+var item_array: Array = []
+var equipped_index: int = -1
+var num_evidence_collected: int = 0
+
+# vars for ui tweening
+var ui_initial_pos: Vector2
+var ui_slide_offset: Vector2 = Vector2(1152, 0)
+var ui_slide_time: float = 0.5
+
+## refs to inventory ui components
 @onready var item_list: ItemList = $InventoryRect/ItemList
 @onready var icon: TextureRect = $InventoryRect/PanelContainer/VBoxContainer/Icon
 @onready var title: Label = $InventoryRect/PanelContainer/VBoxContainer/Title
@@ -11,23 +30,11 @@ extends Control
 @onready var flavors: Label = $InventoryRect/PanelContainer/VBoxContainer/Flavors
 @onready var preferences: Label = $InventoryRect/PanelContainer/VBoxContainer/Preferences
 @onready var value_label: Label = $InventoryRect/PanelContainer/VBoxContainer/Value
-
-@onready var player: Player = %Player
 @onready var item_selector: Control = $"../Item Selector/NinePatchRect/Icon"
+
+# refs outside of ui
+@onready var player: Player = %Player
 @onready var world: Main = $"../.."
-
-var item_array: Array = []
-var equipped_index: int = -1
-var num_evidence_collected: int = 0
-
-var ui_initial_pos: Vector2
-var ui_slide_offset: Vector2 = Vector2(1152, 0)
-var ui_slide_time: float = 0.5
-
-@warning_ignore("unused_signal")
-signal new_item_added(new_item: Item)
-@warning_ignore("unused_signal")
-signal item_removed(index_to_remove: int)
 
 func _ready() -> void:
 	ui_initial_pos = global_position
@@ -45,6 +52,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("eat") and visible:
 		eat()
 
+
 func eat() -> void:
 	var items_to_eat = item_list.get_selected_items()
 	if items_to_eat.size() >= 1:
@@ -56,7 +64,6 @@ func eat() -> void:
 			_on_item_removed(index_to_eat)
 			reset()
 			_play($"Audio/Chomp")
-
 
 func _on_new_item_added(new_item: Item) -> void:
 	#add the new item to the array
@@ -73,13 +80,15 @@ func _on_item_removed(index_to_remove: int) -> void:
 		item_array.remove_at(index_to_remove)
 		item_list.remove_item(index_to_remove)
 			
+		# if removing the current bait, remove it from the bait ui
+		# if removing before bait, shift equipped index so right item is bait
 		if index_to_remove < equipped_index:
 			equipped_index -= 1
 		elif index_to_remove == equipped_index:
 			item_selector.texture = null
 			equipped_index = -1
-	
 
+## display the info for the currently selected Item
 func _on_item_list_item_selected(index: int) -> void:
 	_play($"Audio/Select")
 	var selected_item:Item = item_array[index]
@@ -122,6 +131,7 @@ func _on_item_list_item_activated(index: int) -> void:
 	_play($"Audio/Equip")
 	ui_drop_out()
 
+## reset the description half of the inventory to be blank
 func reset() -> void:
 	icon.texture = null
 	title.visible = false
@@ -135,19 +145,17 @@ func reset() -> void:
 	value_label.text = ""
 	item_list.deselect_all()
 
-func _play(audio_player:AudioStreamPlayer) -> void:
-	if !audio_player.playing:
-		audio_player.play()
-
+## ui button pressed functions
 
 func _on_cancel_button_pressed() -> void:
 	ui_drop_out()
 
-
 func _on_arrow_button_pressed() -> void:
 	world.detective_window.slide_in()
 	slide_out()
-	
+
+## ui animation functions
+
 func slide_in() -> void:
 	global_position = global_position + ui_slide_offset
 	var tween = get_tree().create_tween()
@@ -180,3 +188,8 @@ func sell_item(index: int) -> bool:
 	player.add_coins(item.get_sell_price())
 	_on_item_removed(index)
 	return true
+
+
+func _play(audio_player:AudioStreamPlayer) -> void:
+	if !audio_player.playing:
+		audio_player.play()

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cw0tpgxt6tsv8"]
 
-[ext_resource type="Script" uid="uid://d3tsix6jm6n0g" path="res://menu_screens/logo_scene.gd" id="1_8yefc"]
+[ext_resource type="Script" uid="uid://d3tsix6jm6n0g" path="res://menu_screens/logo_screen/logo_scene.gd" id="1_8yefc"]
 [ext_resource type="Texture2D" uid="uid://dspaw0voce0ge" path="res://menu_screens/sprites/hellbennj_logo.png" id="1_o65xh"]
 [ext_resource type="Theme" uid="uid://cr761wiovmabt" path="res://miscellaneous/main_theme.tres" id="2_1pt8s"]
 [ext_resource type="AudioStream" uid="uid://cev707520xp7h" path="res://menu_screens/audio/logo_sound_bite.wav" id="3_wnw1d"]

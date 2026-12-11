@@ -1,5 +1,7 @@
 class_name UIButton
 extends Button
+## A general class for UIButtons
+## that emit a sound and grow when hovered and clicked
 
 @export var hover_sound: AudioStreamPlayer
 @export var press_sound: AudioStreamPlayer
