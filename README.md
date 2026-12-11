@@ -12,6 +12,7 @@ Our plan was to polish the existing fishing system, add detective fill-in-the-bl
 # Gameplay Explanation
 
 # Team Member Contributions
+# Team Member Contributions
 ## Josh Tompkins-Nutt
 ### Main Role: Detective Puzzle System
 Since I crafted the inventory system for our Game Jam version of *FATHOM*, I chose to tackle something related but more complex for this project. The Detective Puzzle System is heavily inspired by the core mechanic of [*The Case of the Golden Idol*](https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/). The player is given cryptic sentences about the central mystery. Several key words are missing, usually the name of who has done the most important actions and the title of the location where these things happened.  As the player catches Evidence in the core fishing gameplay, buttons will appear in the detective window. Clicking these buttons will pull up more details about the piece of Evidence, and will provide Clue Tiles.  The player can then drag-and-drop these Clue Tiles to complete the Detective Puzzle and solve the next step of the case.    
@@ -64,6 +65,58 @@ I created the logo scene and intro scene you first see when launching the game.
 ### Joint contributions.
 I made some changes to the ui of both the casting and reeling minigames, but the code that runs them was written by Hardik and Eleni respectively.   
 
+### Competency Claims
+#### Code Standards and Review - Developed
+Before the final submission, I reviewed all my code and reorganized it to better fit the standard GDScript Style Guide.   
+Instead of following it one to one, I made a few subtle changes to better suit my own needs.  
+Since a lot of my scripts had several tiny functions with only a few lines, I added only one line to separate functions instead of two.  This made scrolling through my code a lot more efficient.  
+I [clearly noted](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/areas/main.gd#L145) which commented out sections could be uncommented to allow for quick debugging cheats.  
+I also used doc comments (with two hashtags) [in front of vital functions](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/items/resources/item.gd#L48) and variables to summarize their purpose.  This helped to differentiate these summaries from the standard comments since doc comments are in a slightly brighter shade.   
+While these stylistic changes were small, I feel they still made a significant impact in my code's readability.  This was especially useful when working with a medium sized development team who all had different coding experience and styles.   
+
+#### Versioning and Team Development - Developed
+While our GitHub repo didn't end up as clean as I would have liked, all the complications actually taught me a lot about version control.   
+When my code wasn't pushing from my local machine to the repo, I ended up doing a force push to fix it.
+I didn't really understand what the difference between that and a standard push was, but after looking through the commits, I realized I had made a pretty big mistake.   
+Later, while trying to hastily merge a new feature into main, I accidentally [committed the wrong changes](https://github.com/nwong7/GameJam2026_FATHOM/pull/7).  I selected only the incoming additions, instead of keeping both.   [Undoing](https://github.com/nwong7/GameJam2026_FATHOM/pull/8) that pull request, then [redoing](https://github.com/nwong7/GameJam2026_FATHOM/pull/10) it in a very short time frame was stressful, but it did reinforce the importance of reading change carefully and taught me saving subbranches for different versions of a small feature can be quite handy.   
+Towards the very end of the project, I had another Git hiccup with [another pull request](https://github.com/nwong7/GameJam2026_FATHOM/pull/21).  Thanks to some rather careless folder renaming, I had to handle the request through my terminal instead of the web.  Though the interface was newer to me, it was an interesting exercise to step outside my comfort zone, and it taught me some new, very useful commands like `diff` and `status`.   
+I've always found Github to be a pretty slippery fish to catch, but this project helped me get a much better wrangle on it.  
+
+#### System Interrelations - Mastered
+While everyone 
+
+#### Evaluation and Iteration - Mastered
+During the last GDAC meeting of the quarter, we got the chance to playtest our game with a larger audience.  
+Noah created a handy [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfYbdfGYgdONPkQ0FkasJUX5fdt4NMj-bgFuU7-M-SmD6b3cQ/viewform) for our testers to give their thoughts.   
+After I looked it over, the biggest gripe players had with our game was the vagueness of the tutorial and the secondary ui screens.    
+Eleni decided to handle revamping the tutorial, and meanwhile I redid the ui.   
+   
+The biggest complaint was how difficult they were to access.  Previously, the only way to bring them up was to press the E and R keys.  
+Since this was a bit clunky for new players to remember on top over everything else, I chose to make clickable buttons that would be easy to select right from the main game screen.   
+The issue I ran into with that was the fact that the hud was already quite cluttered, especially along the top of the screen where placing these buttons would be the most intuitive.   
+The first solution I can up was for the buttons to slide in from beyond the bounds of the screen once the player's mouse was near that edge.   
+   
+I showed it to some other friends for more feedback, and while that change certainly helped with the decluttering, it also made it challenging to remember the buttons were there at all.   
+Since this was aimed to help brand new players specifically, I decided I needed an option that could keep the buttons visible at all times, but so they would take up less focus until they were needed.   
+The final idea I stuck with was buttons which remained partially transparent unless they were actively being hovered over.   
+This allow the buttons to still be present, but not overwhelming.  I used this similar style on most of the other ui options to keep things subtler and consistent.   
+It was a simple change to implement, but it ended up refining the look of the game a lot.  The faded elements helped establish a clearer visual hierarchy, make important features more accessible and gave *FATHOM's* interface a more distinct identity.   
+
+#### Design Context - Mastered
+In an effort to improve our core gameplay, I researched the history of fishing mechanics in games.  I consulted many online sources, but I found [A Tier-List of Fishing Mini-games](https://www.youtube.com/watch?v=P6HFKYrqjWs&t=1476s), [Why the Hell are There So Many Fishing Minigames?](https://www.youtube.com/watch?v=xoL5hSt9IyQ) and [Taxonomy of Fishing Mini-games](https://www.gamedeveloper.com/game-platforms/taxonomy-of-fishing-mini-games) to be the most informative.  I also did some more hands-on research with Hardik, when we played the first 3 hours of [Dredge](https://store.steampowered.com/app/1562430/DREDGE/), an indie fishing sim with a similarly creepy and eldritch vibe to what FATHOM was going for.    
+   
+From this research, I came up with several core principles I wanted to follow for our project's own fishing mechanics.   
+The two main points were:   
+- The player should always have an indication of what they are actively catching, and the opportunity to exit out/purposely fail of a catching attempt.
+- The minigames involved in fishing should guide the player through a quick, three stage emotional journey.  Waiting for a chance to cast should feel relaxing, giving way to surprise when the opportunity comes, and then excitement when they have to overcome a bit of a struggle to secure their catch.
+   
+Armed with these insights, I made several tweaks to polish the fishing process.
+- The icon that moves randomly in the reeling game changes to match the fish being caught, allowing the player quick assess what they are catching and if they truly want it.
+- The [moving bar](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/minigames/reeling/scripts/fish_main.gd#L41) in the reeling game fades slightly when the player is not actively catching a fish.  This makes it easier for them to abandon an attempt if the fish is not something they want by dodging the central icon.  It also highlights when they are succeeding in an attempt they actively want to pursue.
+- I changed the sparkle icon to be larger and the animation so that it grows to its full size faster, giving the player more surprise when it appears and allowing the player a larger space to interact with it.  
+
+The feedback from our playtest seems to indicate all these changes produced the effects I wanted.    
+Our fishing felt engaging, a little on the difficult side, but ultimately rewarding.    
 
 
 ## Noah Wong
@@ -198,57 +251,6 @@ During the GDAC Fall 2026 Game Jam, I ran regular end-to-end playtests to ensure
 ### Claim 2 [Area] [Level]
 
 # Competency Claims
-
-## Josh Tompkins-Nutt
-### Code Standards and Review - Developed
-Before the final submission, I reviewed all my code and reorganized it to better fit the standard GDScript Style Guide.   
-Instead of following it one to one, I made a few subtle changes to better suit my own needs.  
-Since a lot of my scripts had several tiny functions with only a few lines, I added only one line to separate functions instead of two.  This made scrolling through my code a lot more efficient.  
-I [clearly noted](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/areas/main.gd#L145) which commented out sections could be uncommented to allow for quick debugging cheats.  
-I also used doc comments (with two hashtags) [in front of vital functions](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/items/resources/item.gd#L48) and variables to summarize their purpose.  This helped to differentiate these summaries from the standard comments since doc comments are in a slightly brighter shade.   
-While these stylistic changes were small, I feel they still made a significant impact in my code's readability.  This was especially useful when working with a medium sized development team who all had different coding experience and styles.   
-
-### Versioning and Team Development - Developed
-While our GitHub Page didn't end up as clean as I would have liked, all the complications actually
-
-### System Interrelations - Mastered
-While everyone
-
-### Evaluation and Iteration - Mastered
-During the last GDAC meeting of the quarter, we got the chance to playtest our game with a larger audience.  
-Noah created a handy [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfYbdfGYgdONPkQ0FkasJUX5fdt4NMj-bgFuU7-M-SmD6b3cQ/viewform) for our testers to give their thoughts.   
-After I looked it over, the biggest gripe players had with our game was the vagueness of the tutorial and the secondary ui screens.    
-Eleni decided to handle revamping the tutorial, and meanwhile I redid the ui.   
-   
-The biggest complaint was how difficult they were to access.  Previously, the only way to bring them up was to press the E and R keys.  
-Since this was a bit clunky for new players to remember on top over everything else, I chose to make clickable buttons that would be easy to select right from the main game screen.   
-The issue I ran into with that was the fact that the hud was already quite cluttered, especially along the top of the screen where placing these buttons would be the most intuitive.   
-The first solution I can up was for the buttons to slide in from beyond the bounds of the screen once the player's mouse was near that edge.   
-   
-I showed it to some other friends for more feedback, and while that change certainly helped with the decluttering, it also made it challenging to remember the buttons were there at all.   
-Since this was aimed to help brand new players specifically, I decided I needed an option that could keep the buttons visible at all times, but so they would take up less focus until they were needed.   
-The final idea I stuck with was buttons which remained partially transparent unless they were actively being hovered over.   
-This allow the buttons to still be present, but not overwhelming.  I used this similar style on most of the other ui options to keep things subtler and consistent.   
-It was a simple change to implement, but it ended up refining the look of the game a lot.  The faded elements helped establish a clearer visual hierarchy, make important features more accessible and gave *FATHOM's* interface a more distinct identity.   
-
-### Design Context - Mastered
-In an effort to improve our core gameplay, I researched the history of fishing mechanics in games.  I consulted many online sources, but I found [A Tier-List of Fishing Mini-games](https://www.youtube.com/watch?v=P6HFKYrqjWs&t=1476s), [Why the Hell are There So Many Fishing Minigames?](https://www.youtube.com/watch?v=xoL5hSt9IyQ) and [Taxonomy of Fishing Mini-games](https://www.gamedeveloper.com/game-platforms/taxonomy-of-fishing-mini-games) to be the most informative.  I also did some more hands-on research with Hardik, when we played the first 3 hours of [Dredge](https://store.steampowered.com/app/1562430/DREDGE/), an indie fishing sim with a similarly creepy and eldritch vibe to what FATHOM was going for.    
-   
-From this research, I came up with several core principles I wanted to follow for our project's own fishing mechanics.   
-The two main points were:   
-- The player should always have an indication of what they are actively catching, and the opportunity to exit out/purposely fail of a catching attempt.
-- The minigames involved in fishing should guide the player through a quick, three stage emotional journey.  Waiting for a chance to cast should feel relaxing, giving way to surprise when the opportunity comes, and then excitement when they have to overcome a bit of a struggle to secure their catch.
-   
-Armed with these insights, I made several tweaks to polish the fishing process.
-- The icon that moves randomly in the reeling game changes to match the fish being caught, allowing the player quick assess what they are catching and if they truly want it.
-- The [moving bar](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/fishing/minigames/reeling/scripts/fish_main.gd#L41) in the reeling game fades slightly when the player is not actively catching a fish.  This makes it easier for them to abandon an attempt if the fish is not something they want by dodging the central icon.  It also highlights when they are succeeding in an attempt they actively want to pursue.
-- I changed the sparkle icon to be larger and the animation so that it grows to its full size faster, giving the player more surprise when it appears and allowing the player a larger space to interact with it.  
-
-The feedback from our playtest seems to indicate all these changes produced the effects I wanted.    
-Our fishing felt engaging, a little on the difficult side, but ultimately rewarding.   
-    
-### Interaction Loops - Mastered
-
 
 ## Noah Wong
 
