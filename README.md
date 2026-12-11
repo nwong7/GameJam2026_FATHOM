@@ -30,17 +30,46 @@ The player can then drag-and-drop these clue tiles with to complete the Detectiv
 
 ### [The Detective Window](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/detective_window.gd)
 The Detective Puzzle System is accessed through The Detective Window.  It is divided into three sections.  The top-left space holds the incomplete sentences the player needs to fill in.  The top-right space is called the Corkboard, and it holds the Evidence buttons, arranged sporadically across it like a red-string conspiracy board.  The space along the bottom is a grid holding the Clue Tiles the player will collect.  
+There is also a separate pop-up screen that will display when an evidence button is clicked.   
+There is also a convenient cancel button leading back to the main game screen and a button to switch to the inventory screen.   
 
-### [Clue Tiles](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/tile.gd)
-
-### [Clue Slots](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/clue_slot.gd)
+### The Resources
+I began by making two Godot resources: one to represent [Clues](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue.gd) and the other to represent [Evidence](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence.gd).   
+Each of these resources were also given a global file I called their 'databases'.  The [ClueDatabase](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/clues/resources/clue_database.gd) had two global variables related to the ClueTile dragging logic and a global function to assign a unique color to each clue type.   
+The [EvidenceDatabase](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/evidence/resources/evidence_database.gd) stored specific Evidence objects in an array.  These would be duplicated and placed into buttons that were added to the Corkboard.   
 
 ### [Evidence Buttons](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/evidence/evidence_btn.gd)
+Whenever a piece of Evidence was caught during the fishing minigame, an Evidence button will be placed on the Corkboard section of the Detective Window.   
+I wanted these buttons to be scattered evenly along the Corkboard area.  I originally tried to do this using random number generation, but it ended up being easier to use invisible Control Nodes I called Pins.   
+When an Evidence Button is added, the first available Pin is deleted and the button is placed at its position.  
+The buttons also react to hovering and pressing with audio effects and a change in visuals.  
 
-### [The Puzzles](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/puzzles/puzzle.gd)
+### [Description Panel](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L38)
+When a Evidence Button is pressed, an additional panel is displayed with the information associated with that button's Evidence resource.   
+It shows that Evidence's name, description and unique background image.  Important words in the description are highlighted in a different color.   
+When the button is pressed, the Clues associated with this evidence are added to the bottom grid as Clue Tiles.   
+There is a cancel button in the upper right corner of this panel so it can be closed.   
+
+### [Clue Tiles](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/tile.gd)
+Each Clue Tile can be dragged out of the grid onto another part of the Detective Window.  It will follow the player's mouse as long as the left mouse button is held down.   
+If the Clue Tile is dropped while hovering over a Clue Slot in the incomplete message, it will then check if that Clue Slot is empty and if it has the same Clue type as the Tile.   
+If the type is a match and the Clue Slot is free, the Clue Tile will be placed there.
+If the Clue Tile is dropped onto anything else, it will return to the end of the Tile grid.   
+
+### [Clue Slots](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/clues/clue_slot.gd)
+The Clue Slots are placed uniquely within each incomplete message.  If the player's mouse hovers over then, that specific Slot will be saved in the globe ClueDatabase.
+If the player hovers off a Slot, the entry in the ClueDatabase will be restored to null   
+
+### [Puzzle](https://github.com/nwong7/GameJam2026_FATHOM/blob/30b9667ac159397ba4eb04c4efcc423f73e638f9/Game/Fathom_Game/deduction/puzzles/puzzle.gd)
+Since the Corkboard and broken message will change depending on how many Clues and Evidence items are needed for a puzzle, those two aspects are grouped together in a separate scene.   
+To easily create additional puzzles, any of the other puzzle scene can be duplicated and then the placement of their Pins and Clue Slots can be modified.
+More of both these can be added or the existing ones can be removed, as long as they are kept under their respective parent nodes.  
 
 ### Expansion
-Originally, I had envisioned a set of 6 
+Originally, I had envisioned a set of 6 puzzles that would all build in length and complexity.   
+All we had time to implement in the end was a single puzzle, but I still began the process of supporting multiple.   
+I created [right](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L83) and [left](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L87) arrow buttons to swap which puzzle was displayed on the window.  These arrows will [automatically hide](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L123) if there is not a next or previous puzzle to swap to.   
+When the current puzzle was solved, [the next would unlock](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L64).  When the final puzzle was complete, [the best ending would be triggered](https://github.com/nwong7/GameJam2026_FATHOM/blob/6c36e5866a9556d2322cc16c7d790c9a27b33f03/Game/Fathom_Game/deduction/detective_window.gd#L62) from the main scene.   
 
 ## AI and Behavior Design [Noah Wong]
 
